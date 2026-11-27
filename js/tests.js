@@ -175,7 +175,7 @@
     if (host.querySelector('.explain')) return;
     const d = document.createElement('div');
     d.className = 'explain';
-    d.innerHTML = '<div class="blk-label">Поясни своїми словами: що робить твій код? (1–2 речення, ніхто не перевіряє)</div><textarea rows="2" style="width:100%;font:inherit;padding:8px"></textarea><small class="saved"></small>';
+    d.innerHTML = '<div class="blk-label">Поясни своїми словами: що робить твій код? (1–2 речення, ніхто не перевіряє)</div><textarea rows="2" style="width:100%;height:64px;min-height:0;font:inherit;padding:8px"></textarea><small class="saved"></small>';
     const ta = d.querySelector('textarea'); ta.value = old;
     ta.oninput = () => { try { localStorage.setItem(key, ta.value); d.querySelector('.saved').textContent = ' збережено'; } catch {} };
     host.appendChild(d);
