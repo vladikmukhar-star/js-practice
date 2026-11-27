@@ -108,9 +108,9 @@
     {
      "id": "3-4a-3",
      "level": "Складніше",
-     "description": "Збираємо числа циклом.\n1. Оголоси через const масив source зі значеннями 3, 8, 1, 9, 4, 12.\n2. Оголоси через const порожній масив big.\n3. Пройди по source циклом for...of.\n4. Якщо число більше 5, додай його в big через push.\n5. Виведи big.\n6. Виведи big.length.",
+     "description": "Додаємо за умовою.\n1. Оголоси через const масив cart зі значенням \"хліб\".\n2. Оголоси через let змінну money зі значенням 50.\n3. Якщо money >= 30, додай у cart через push \"молоко\".\n4. Якщо money >= 100, додай у cart через push \"сир\".\n5. Виведи cart.\n6. Виведи cart.length.",
      "starter": "// Твій код тут",
-     "example": "const all = [2, 7, 4];\nconst result = [];\nfor (const n of all) {\n  if (n > 3) {\n    result.push(n);\n  }\n}\nconsole.log(result);   // числа, що більші за 3"
+     "example": "const bag = ['ручка'];\nlet coins = 20;\nif (coins >= 10) {\n  bag.push('зошит');\n}\nif (coins >= 50) {\n  bag.push('пенал');\n}\nconsole.log(bag);          // що лежить у bag\nconsole.log(bag.length);"
     }
    ]
   },
