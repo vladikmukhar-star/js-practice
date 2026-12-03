@@ -155,6 +155,7 @@ function predictCard(g, id, st, doneAlready) {
     const got = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
     const nz = x => String(x).replace(/\s+/g, '').replace(/'/g, '"');
     const ok = got.length === g.out.length && got.every((x, i) => nz(x) === nz(g.out[i]));
+    window.JSPTime && JSPTime.mark(ok);
     if (ok) {
       res.style.color = '#15803d'; res.textContent = '✓ Правильно!';
       if (!el.dataset.marked) { el.dataset.marked = 1; mark(st, id); refreshHead(st); el.querySelector('.tdone').textContent = '✓ зроблено'; }

@@ -208,6 +208,7 @@ async function main() {
         let st; try { st = JSON.parse(store.get(K('tstat'), '{}')); } catch { st = {}; }
         const ok = !r.err && r.pass === r.total;
         t0();
+        window.JSPTime && JSPTime.mark(ok);
         if (ok && !st.passed) { // перший успіх після невдач/початку: рахуємо час (ігноруємо > 2 год: схоже, ти відходив)
           const sec = (Date.now() - (+store.get(K('t0'), '') || Date.now())) / 1000;
           if (sec > 5 && sec < 7200) { st.times = (st.times || []).concat(Math.round(sec)).slice(-5); }

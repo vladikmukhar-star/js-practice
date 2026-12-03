@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статистика часу — JS Practice</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/practice.css">
+  <script src="js/timetrack.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>JS Practice <span>— статистика часу</span></h1>
+    <nav><a href="train.html">🏋 Тренажер</a> &nbsp; <a href="review.html">🔁 Повторення</a> &nbsp; <a href="index.html">← Головна</a></nav>
+  </header>
+  <main class="container" id="st"></main>
+<script>
+(function () {
+  const T = JSPTime.totals(), o = T.o, f = JSPTime.fmt, now = new Date(), t0 = new Date(now); t0.setHours(0, 0, 0, 0);
+  const g = JSPTime.goalMin();
+  const avg = T.l30.days ? T.l30.s / T.l30.days : 0;
+  const day = d => o[JSPTime.dkey(d)] || { s: 0, n: 0, ok: 0 };
+  const WD = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+
+  // 30 днів
+  const days = []; for (let i = 29; i >= 0; i--) days.push(JSPTime.addDays(t0, -i));
+  const max = Math.max(g * 60, ...days.map(d => day(d).s), 1);
+  const bars = days.map((d, i) => { const r = day(d), h = Math.round(r.s / max * 100);
+    return `<div class="bar" title="${d.getDate()}.${d.getMonth() + 1} — ${f(r.s)}${r.n ? ' · перевірок: ' + r.ok + '/' + r.n : ''}"><i class="${r.s >= g * 60 ? 'hit' : ''}" style="height:${h}%"></i><span>${i % 5 === 0 || i === 29 ? d.getDate() : ''}</span></div>`; }).join('');
+  const goalLine = Math.round(g * 60 / max * 100);
+
+  // 8 тижнів
+  const wk = []; for (let i = 0; i < 8; i++) { const mon = JSPTime.addDays(JSPTime.monday(now), -7 * i), end = JSPTime.addDays(mon, 6);
+    let s = 0, n = 0, ok = 0, ad = 0; for (let d = new Date(mon); d <= end && d <= now; d = JSPTime.addDays(d, 1)) { const r = day(d); s += r.s; n += r.n || 0; ok += r.ok || 0; if (r.s >= 60) ad++; }
+    wk.push({ mon, s, n, ok, ad }); }
+  const rows = wk.map((w, i) => `<tr><td>${w.mon.getDate()}.${w.mon.getMonth() + 1}${i === 0 ? ' (цей)' : ''}</td><td>${f(w.s)}</td><td>${w.ad}/7</td><td>${w.ok}/${w.n}</td></tr>`).join('');
+
+  // чи є толк
+  const a = T.l7, b = (function () { let s = 0, n = 0, ok = 0; for (let i = 7; i < 14; i++) { const r = day(JSPTime.addDays(t0, -i)); s += r.s; n += r.n || 0; ok += r.ok || 0; } return { s, n, ok }; })();
+  const firstDay = Object.keys(o).filter(k => (o[k].s || 0) > 0).sort()[0];
+  const span = firstDay ? Math.round((t0 - new Date(firstDay + 'T00:00:00')) / 86400000) + 1 : 0;
+  let verdict;
+  if (span < 14) verdict = `Даних поки мало (${span} дн.). Потрібно хоча б 2 тижні, тоді буде що порівнювати.`;
+  else {
+    const dm = Math.round((a.s - b.s) / 60), dok = a.ok - b.ok;
+    verdict = `Останні 7 днів: ${f(a.s)}, успішних перевірок ${a.ok}. Попередні 7 днів: ${f(b.s)}, успішних ${b.ok}.<br>` +
+      (dm > 0 && dok > 0 ? 'Часу більше і результат кращий — так тримати.' : dm > 0 && dok <= 0 ? 'Часу більше, а результатів не більше: сидиш, але не вирішуєш. Роби більше задач руками, менше читай.' : dm <= 0 && dok > 0 ? 'Часу менше, а результат кращий — ти став ефективнішим.' : 'Часу менше і результатів менше. Повернись до щоденних 30–45 хв.');
+  }
+  const perHour = T.all.s >= 1800 ? (T.all.ok / (T.all.s / 3600)).toFixed(1) : null;
+
+  document.getElementById('st').innerHTML = `
+  <h2>⏱ Скільки я вчуся</h2>
+  <p class="tc-note">Рахується лише <b>активний</b> час: вкладка відкрита і ти щось робив (друкував, клікав, скролив) за останні 2 хвилини. Відкрита вкладка без дій не рахується.</p>
+  <div class="tc-grid big">
+    <div><b>${f(T.today)}</b><small>сьогодні</small></div>
+    <div><b>${f(T.wk.s)}</b><small>цей тиждень (з пн)</small></div>
+    <div><b>${f(T.m.s)}</b><small>цей місяць</small></div>
+    <div><b>${f(T.l7.s)}</b><small>останні 7 днів</small></div>
+    <div><b>${f(T.l30.s)}</b><small>останні 30 днів</small></div>
+    <div><b>${f(T.all.s)}</b><small>усього</small></div>
+    <div><b>${T.l30.days}</b><small>днів з навчанням (30 дн.)</small></div>
+    <div><b>${f(avg)}</b><small>у середньому за такий день</small></div>
+    <div><b>${T.streak}</b><small>днів поспіль</small></div>
+  </div>
+
+  <h3>🎯 Ціль на день</h3>
+  <p>Ціль: <input type="number" id="goal" min="5" max="480" value="${g}" style="width:70px"> хв
+     <button id="gsave" class="chkbtn" style="padding:4px 12px">Зберегти</button>
+     <small>Зелені стовпчики нижче — дні, коли ціль виконана.</small></p>
+
+  <h3>📊 Останні 30 днів</h3>
+  <div class="chart"><div class="goal" style="bottom:${18 + goalLine * 1.42}px"></div>${bars}</div>
+
+  <h3>📅 По тижнях</h3>
+  <table class="wtab"><tr><th>Тиждень з</th><th>Час</th><th>Днів</th><th>Перевірок ✔/усього</th></tr>${rows}</table>
+
+  <h3>🤔 Чи є з цього толк?</h3>
+  <p>${verdict}</p>
+  ${perHour ? `<p>Загалом: ~${perHour} успішних перевірок за годину навчання.</p>` : ''}
+  <p class="tc-note">Дані лежать у цьому браузері. Вони входять у «💾 Резервну копію» на головній. Очистиш браузер без копії — статистика зникне.</p>`;
+  document.getElementById('gsave').onclick = () => { const v = +document.getElementById('goal').value; if (v >= 5 && v <= 480) { JSPTime.setGoal(v); location.reload(); } };
+})();
+</script>
+</body>
+</html>
