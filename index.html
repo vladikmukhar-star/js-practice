@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/practice.css">
   <script src="js/timetrack.js"></script>
+  <script src="js/autosave.js"></script>
   <script src="js/progress.js"></script>
 </head>
 <body>
@@ -112,6 +113,6 @@
   <footer class="footer">
     JS Practice · Пиши JS сам · Дивись консоль (F12)
   </footer>
-<script>const h=document.getElementById("progress-host");JSPTime.card(h);JSPProgress.indexMap(h).then(()=>JSPProgress.backupPanel(h));</script>
+<script>const h=document.getElementById("progress-host");JSPTime.card(h);JSPProgress.indexMap(h).then(()=>JSPProgress.backupPanel(h)).then(()=>JSPAutosave.panel(h));</script>
 </body>
 </html>
