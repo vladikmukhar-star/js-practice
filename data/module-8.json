@@ -10,7 +10,7 @@
         {
           "id": "8-1-1",
           "level": "Легке",
-          "description": "1. Повісь на #inner слухач click, що виводить \"inner\".\n2. Повісь на #middle слухач, що виводить \"middle\".\n3. Повісь на #outer слухач, що виводить \"outer\".\n4. Передбач у коментарі до запуску порядок рядків при кліку на кнопку.\n5. Запусти, клікни кнопку у вікні сторінки, порівняй.",
+          "description": "Спливання подій.\nНа сторінці є три вкладені блоки: зовнішній #outer, всередині #middle, а в ньому кнопка #inner.\nНагадую: коли клікаєш по внутрішньому елементу, подія «спливає» нагору: спершу спрацьовує слухач на самому елементі, потім на батьківському, потім вище.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: document.querySelector(\"#inner\").addEventListener(\"click\", () => { console.log(\"inner\"); });\n2. Рядок: document.querySelector(\"#middle\").addEventListener(\"click\", () => { console.log(\"middle\"); });\n3. Рядок: document.querySelector(\"#outer\").addEventListener(\"click\", () => { console.log(\"outer\"); });\n4. НЕ запускай. Коментарем запиши, в якому порядку, на твою думку, вийдуть три рядки, коли клікнути по кнопці.\n5. Запусти. У вікні «Сторінка» клікни кнопку. Порівняй.\n\nПриклад тієї самої форми:\nconst a = document.querySelector('#a');\nconst b = document.querySelector('#b');\na.addEventListener('click', () => console.log('a'));\nb.addEventListener('click', () => console.log('b'));",
           "starter": "// Твій код тут",
           "example": "const a = document.querySelector('#a');\nconst b = document.querySelector('#b');\na.addEventListener('click', () => console.log('a'));\nb.addEventListener('click', () => console.log('b'));",
           "html": "<div id=\"outer\" style=\"padding:16px;background:#e2e8f0\"><div id=\"middle\" style=\"padding:16px;background:#cbd5e1\"><button id=\"inner\">Натисни</button></div></div>"
@@ -18,7 +18,7 @@
         {
           "id": "8-1-2",
           "level": "Середнє",
-          "description": "1. Ті самі три слухачі, як у попередньому завданні.\n2. Клікни по кнопці, потім по середньому (сірому) блоку поза кнопкою, потім по зовнішньому.\n3. До запуску запиши в коментарі, що буде для кожного з трьох кліків.\n4. Додай слухач click на document, що виводить \"document\". Що змінилось у порядку?",
+          "description": "Клік по різних місцях.\nТі самі три блоки: #outer, #middle, #inner (кнопка).\n1. Залиш три слухачі з попереднього завдання (inner, middle, outer) і запусти.\n2. НЕ клікай ще. Коментарем запиши, що, на твою думку, вийде для трьох кліків: по кнопці, по сірому #middle (поза кнопкою), по зовнішньому #outer.\n3. Клікни по всіх трьох у вікні «Сторінка». Порівняй.\n4. Додай ще один слухач: document.addEventListener(\"click\", () => { console.log(\"document\"); });\n5. Запусти ще раз, клікни по кнопці. Коментарем запиши, що змінилось у порядку.\n\nПриклад тієї самої форми:\ndocument.addEventListener('click', () => console.log('doc'));",
           "starter": "// Твій код тут",
           "example": "document.addEventListener('click', () => console.log('doc'));",
           "html": "<div id=\"outer\" style=\"padding:16px;background:#e2e8f0\"><div id=\"middle\" style=\"padding:16px;background:#cbd5e1\"><button id=\"inner\">Натисни</button></div></div>"
@@ -41,7 +41,7 @@
         {
           "id": "8-2-1",
           "level": "Легке",
-          "description": "1. Повісь на #list один слухач click.\n2. Виведи event.target.tagName та event.currentTarget.id.\n3. Клікай по тексту li, по кнопці x і по порожньому місцю списку. Запиши в коментарі, що виводиться в кожному випадку.",
+          "description": "Один слухач на список.\nНа сторінці є: <ul id=\"list\"> з трьома <li data-id=\"1/2/3\">, у кожного кнопка <button class=\"del\">x</button>.\nНагадую: подія спливає, тому один слухач на списку ловить кліки по всіх li і кнопках усередині. event.target — на чому клікнули, event.currentTarget — на чому повішено слухач (список).\nКод пиши в порожньому редакторі зверху вниз.\n1. Слухач: document.querySelector(\"#list\").addEventListener(\"click\", (event) => { });\n2. ВСЕРЕДИНІ { }: console.log(event.target.tagName, event.currentTarget.id);\n3. Запусти. Клікай у вікні «Сторінка» по тексту li, по кнопці x і по порожньому місцю списку.\n4. Коментарем запиши, що виводиться в кожному з трьох випадків.\n\nПриклад тієї самої форми:\nconst ul = document.querySelector('ul');\nul.addEventListener('click', (e) => console.log(e.target.tagName));",
           "starter": "// Твій код тут",
           "example": "const ul = document.querySelector('ul');\nul.addEventListener('click', (e) => console.log(e.target.tagName));",
           "html": "<ul id=\"list\" style=\"padding:12px;background:#e2e8f0\"><li data-id=\"1\">Один <button class=\"del\">x</button></li><li data-id=\"2\">Два <button class=\"del\">x</button></li><li data-id=\"3\">Три <button class=\"del\">x</button></li></ul>"
@@ -49,7 +49,7 @@
         {
           "id": "8-2-2",
           "level": "Середнє",
-          "description": "closest.\n1. У слухачі на #list знайди li = event.target.closest('li').\n2. Якщо li нема, виведи \"Поза елементами\" і return.\n3. Інакше виведи li.dataset.id.\n4. Клікни по тексту, по кнопці, по відступу списку.",
+          "description": "closest.\nНа сторінці той самий список: <ul id=\"list\"> з трьома <li data-id>.\nНагадую: elem.closest(\"li\") шукає найближчий li, піднімаючись від елемента вгору (сам елемент теж перевіряється). Якщо такого немає, повертає null. Тому клік по кнопці всередині li знайде цей li.\nКод пиши в порожньому редакторі зверху вниз.\n1. Слухач: document.querySelector(\"#list\").addEventListener(\"click\", (event) => { });\n2. ВСЕРЕДИНІ { }: const li = event.target.closest(\"li\");\n3. Далі: if (!li) { console.log(\"Поза елементами\"); return; } (return виходить з функції, далі код не йде).\n4. Далі: console.log(li.dataset.id);\n5. Запусти. Клікни у вікні «Сторінка» по тексту, по кнопці, по відступу списку.\n\nПриклад тієї самої форми:\nconst ul = document.querySelector('ul');\nul.addEventListener('click', (e) => {\n  const li = e.target.closest('li');\n  if (!li) return;\n  console.log(li.dataset.id);\n});",
           "starter": "// Твій код тут",
           "example": "const ul = document.querySelector('ul');\nul.addEventListener('click', (e) => {\n  const li = e.target.closest('li');\n  if (!li) return;\n  console.log(li.dataset.id);\n});",
           "html": "<ul id=\"list\" style=\"padding:12px;background:#e2e8f0\"><li data-id=\"1\">Один <button class=\"del\">x</button></li><li data-id=\"2\">Два <button class=\"del\">x</button></li><li data-id=\"3\">Три <button class=\"del\">x</button></li></ul>"
@@ -72,7 +72,7 @@
         {
           "id": "8-3-1",
           "level": "Легке",
-          "description": "1. Повісь на #modal слухач, що виводить \"modal\".\n2. Повісь на #close слухач, що виводить \"close\".\n3. Клікни кнопку. Що в консолі?\n4. Додай у слухач #close виклик event.stopPropagation(). Запусти ще раз і клікни. Що змінилось?",
+          "description": "stopPropagation.\nНа сторінці є: <div id=\"modal\"> з кнопкою <button id=\"close\">, і <div id=\"overlay\">.\nНагадую: event.stopPropagation() зупиняє спливання: батьківські слухачі вже не спрацюють.\nКод пиши в порожньому редакторі зверху вниз.\n1. Слухач: document.querySelector(\"#modal\").addEventListener(\"click\", () => { console.log(\"modal\"); });\n2. Слухач: document.querySelector(\"#close\").addEventListener(\"click\", () => { console.log(\"close\"); });\n3. Запусти. Клікни у вікні «Сторінка» кнопку «Закрити». Подивись, що в консолі.\n4. У слухачі #close додай першим рядком параметр (event) і виклик event.stopPropagation(); Приклад: (event) => { event.stopPropagation(); console.log(\"close\"); }\n5. Запусти ще раз, клікни. Коментарем запиши, що змінилось.\n\nПриклад тієї самої форми:\nconst a = document.querySelector('div');\nconst b = document.querySelector('button');\na.addEventListener('click', () => console.log('div'));\nb.addEventListener('click', (e) => {\n  e.stopPropagation();\n  console.log('btn');\n});",
           "starter": "// Твій код тут",
           "example": "const a = document.querySelector('div');\nconst b = document.querySelector('button');\na.addEventListener('click', () => console.log('div'));\nb.addEventListener('click', (e) => {\n  e.stopPropagation();\n  console.log('btn');\n});",
           "html": "<div id=\"modal\" style=\"padding:20px;background:#fee2e2\"><p>Вікно</p><button id=\"close\">Закрити</button></div><div id=\"overlay\" style=\"padding:20px;background:#e2e8f0;margin-top:8px\">Фон</div>"
@@ -103,7 +103,7 @@
         {
           "id": "8-4-1",
           "level": "Легке",
-          "description": "Видалення.\n1. Повісь ОДИН слухач click на #list.\n2. Якщо клікнули по кнопці .del, видали її li (closest('li').remove()).\n3. Перевір на всіх трьох li.",
+          "description": "Видалення.\nНа сторінці є: <ul id=\"list\"> з трьома li. У кожному: <span> з текстом і кнопка <button class=\"del\">x</button>.\nЩо робимо: ОДИН слухач на весь список видаляє той li, у якому клікнули кнопку x. Клік по іншому місцю нічого не робить.\nКод пиши в порожньому редакторі зверху вниз.\n1. Слухач: document.querySelector(\"#list\").addEventListener(\"click\", (event) => { });\n2. ВСЕРЕДИНІ { }: const btn = event.target.closest(\".del\"); (чи клікнули по кнопці x, або по чомусь усередині неї).\n3. Далі: if (!btn) { return; } (клікнули не по кнопці: виходимо).\n4. Далі: btn.closest(\"li\").remove(); (знаходимо li цієї кнопки і видаляємо).\n5. Запусти. У вікні «Сторінка» клікни по тексту (нічого не має зникнути), потім по кнопках x (li зникають). Перевір на всіх трьох.\n\nПриклад тієї самої форми:\nconst ul = document.querySelector('ul');\nul.addEventListener('click', (e) => {\n  const b = e.target.closest('button');\n  if (!b) return;\n  b.closest('li').remove();\n});",
           "starter": "// Твій код тут",
           "example": "const ul = document.querySelector('ul');\nul.addEventListener('click', (e) => {\n  const b = e.target.closest('button');\n  if (!b) return;\n  b.closest('li').remove();\n});",
           "html": "<ul id=\"list\"><li><span>Один</span> <button class=\"del\">x</button></li><li><span>Два</span> <button class=\"del\">x</button></li><li><span>Три</span> <button class=\"del\">x</button></li></ul><form id=\"f\"><input id=\"t\" placeholder=\"Новий\"> <button type=\"submit\">Додати</button></form><p id=\"out\"></p>"
@@ -134,7 +134,7 @@
         {
           "id": "8-5-1",
           "level": "Легке",
-          "description": "Витягни.\n1. Оголоси const object book: title \"Кобзар\", author \"Шевченко\", year 1840, pages 300.\n2. Одним рядком витягни title та author через деструктуризацію.\n3. Виведи обидві змінні.\n4. Витягни ще year і pages іншим рядком.",
+          "description": "Витягни.\nЩо робимо: деструктуризація — спосіб витягти з об'єкта кілька значень у змінні одним рядком.\nБуло: const title = book.title; const author = book.author;\nСтало: const { title, author } = book; (імена в { } мають збігатись з ключами об'єкта).\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const book = { title: \"Кобзар\", author: \"Шевченко\", year: 1840, pages: 300 };\n2. Рядок: const { title, author } = book;\n3. Рядки: console.log(title); console.log(author);\n4. Рядок: const { year, pages } = book; і рядок console.log(year, pages);\n5. Запусти. Очікується: Кобзар, Шевченко, 1840 300.\n\nПриклад тієї самої форми:\nconst car = { brand: 'Audi', year: 2018 };\nconst { brand, year } = car;\nconsole.log(brand, year);",
           "starter": "// Твій код тут",
           "example": "const car = { brand: 'Audi', year: 2018 };\nconst { brand, year } = car;\nconsole.log(brand, year);"
         },
@@ -162,7 +162,7 @@
         {
           "id": "8-6-1",
           "level": "Легке",
-          "description": "Нова назва.\n1. Оголоси const person: name \"Влад\", age 30.\n2. Витягни name у змінну fullName, age в змінну years.\n3. Виведи fullName та years.",
+          "description": "Нова назва.\nНагадую: щоб витягнути ключ у змінну з ІНШОЮ назвою, пишуть ключ: нова_назва. { name: fullName } — візьми ключ name і поклади в змінну fullName.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const person = { name: \"Влад\", age: 30 };\n2. Рядок: const { name: fullName, age: years } = person;\n3. Рядок: console.log(fullName, years);\n4. Запусти. Очікується: Влад 30.\n\nПриклад тієї самої форми:\nconst o = { id: 5 };\nconst { id: userId } = o;\nconsole.log(userId);",
           "starter": "// Твій код тут",
           "example": "const o = { id: 5 };\nconst { id: userId } = o;\nconsole.log(userId);"
         },
@@ -176,7 +176,7 @@
         {
           "id": "8-6-3",
           "level": "Складніше",
-          "description": "Два об'єкти одного вигляду.\n1. Оголоси const a = { x: 1, y: 2 } та const b = { x: 10, y: 20 }.\n2. Витягни з a змінні ax, ay, а з b — bx, by (з перейменуванням).\n3. Обчисли відстань між точками: Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2) і виведи (округли до 2 знаків через toFixed).\n4. Передбач у коментарі до запуску результат.",
+          "description": "Два об'єкти одного вигляду.\nЩо робимо: з двох точок витягаємо координати у змінні з різними назвами і рахуємо відстань між точками.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядки: const a = { x: 1, y: 2 }; const b = { x: 10, y: 20 };\n2. Рядок: const { x: ax, y: ay } = a;\n3. Рядок: const { x: bx, y: by } = b;\n4. НЕ запускай. Коментарем запиши, яке число, на твою думку, вийде в п.5 (приблизно).\n5. Рядок: console.log(Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2).toFixed(2)); (** — степінь, sqrt — корінь, toFixed(2) — два знаки після коми).\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst p = { x: 0, y: 0 };\nconst q = { x: 3, y: 4 };\nconst { x: x1, y: y1 } = p;\nconst { x: x2, y: y2 } = q;\nconsole.log(Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2));   // 5",
           "starter": "// Твій код тут",
           "example": "const p = { x: 0, y: 0 };\nconst q = { x: 3, y: 4 };\nconst { x: x1, y: y1 } = p;\nconst { x: x2, y: y2 } = q;\nconsole.log(Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2));   // 5"
         }
@@ -190,14 +190,14 @@
         {
           "id": "8-7-1",
           "level": "Легке",
-          "description": "Запасні значення.\n1. Оголоси const options: color \"red\".\n2. Витягни color (за замовчуванням \"black\"), size (за замовчуванням 12), bold (за замовчуванням false).\n3. Виведи всі три.",
+          "description": "Запасні значення.\nНагадую: { size = 12 } означає: якщо такого ключа в об'єкті немає (undefined), візьми 12.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const options = { color: \"red\" };\n2. Рядок: const { color = \"black\", size = 12, bold = false } = options;\n3. Рядок: console.log(color, size, bold);\n4. Запусти. Очікується: red 12 false (color є в об'єкті, тому не чорний; а size і bold взялися із запасних).\n\nПриклад тієї самої форми:\nconst o = { a: 1 };\nconst { a = 0, b = 5 } = o;\nconsole.log(a, b);   // 1 5",
           "starter": "// Твій код тут",
           "example": "const o = { a: 1 };\nconst { a = 0, b = 5 } = o;\nconsole.log(a, b);   // 1 5"
         },
         {
           "id": "8-7-2",
           "level": "Середнє",
-          "description": "Різні перевірки.\n1. Оголоси const data: a 0, b null, c \"\", d undefined (цей ключ запиши явно як d: undefined).\n2. Витягни кожен з запасним значенням 99: { a = 99, b = 99, c = 99, d = 99, e = 99 }.\n3. Виведи всі п'ять.\n4. Передбач у коментарі до запуску, які будуть 99, а які ні, і чому.",
+          "description": "Різні перевірки.\nНагадую: запасне значення береться ТІЛЬКИ коли значення undefined (ключа немає або вказано undefined). Для 0, null, \"\" запасне НЕ береться: вони ж значення.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const data = { a: 0, b: null, c: \"\", d: undefined };\n2. Рядок: const { a = 99, b = 99, c = 99, d = 99, e = 99 } = data;\n3. НЕ запускай. Коментарем запиши, які з п'яти змінних дорівнюватимуть 99, а які ні, і чому.\n4. Рядок: console.log(a, b, c, d, e);\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst o = { x: 0, y: null, z: undefined };\nconst { x = 7, y = 7, z = 7, w = 7 } = o;\nconsole.log(x, y, z, w);   // 0 null 7 7",
           "starter": "// Твій код тут",
           "example": "const o = { x: 0, y: null, z: undefined };\nconst { x = 7, y = 7, z = 7, w = 7 } = o;\nconsole.log(x, y, z, w);   // 0 null 7 7"
         },
@@ -218,14 +218,14 @@
         {
           "id": "8-8-1",
           "level": "Легке",
-          "description": "Один рівень углиб.\n1. Оголоси const order: id 1, customer { name \"Марта\", phone \"123\" }, total 500.\n2. Одним рядком витягни id, total та name з customer.\n3. Виведи.\n4. Спробуй вивести змінну customer і запиши, що вийшло.",
+          "description": "Один рівень углиб.\nНагадую: щоб витягнути з вкладеного об'єкта, пишуть вкладені фігурні дужки: { customer: { name } }. Слово customer тут лише «шлях», окремої змінної customer не буде.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const order = { id: 1, customer: { name: \"Марта\", phone: \"123\" }, total: 500 };\n2. Рядок: const { id, total, customer: { name } } = order;\n3. Рядок: console.log(id, total, name);\n4. Рядок: console.log(customer); Запусти. Буде помилка (такої змінної немає). Запиши в коментар, що вийшло.\n\nПриклад тієї самої форми:\nconst o = { a: { b: 5 } };\nconst { a: { b } } = o;\nconsole.log(b);   // 5",
           "starter": "// Твій код тут",
           "example": "const o = { a: { b: 5 } };\nconst { a: { b } } = o;\nconsole.log(b);"
         },
         {
           "id": "8-8-2",
           "level": "Середнє",
-          "description": "Два рівні.\n1. Оголоси const company: title \"Дім\", office { city \"Київ\", floor { number 5, rooms 12 } }.\n2. Витягни title, city, number, rooms одним рядком.\n3. Виведи.\n4. Витягни number з перейменуванням у floorNumber. Виведи.",
+          "description": "Два рівні.\nНагадую: ще один рівень углиб — ще одна пара фігурних дужок.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const company = { title: \"Дім\", office: { city: \"Київ\", floor: { number: 5, rooms: 12 } } };\n2. Рядок: const { title, office: { city, floor: { number, rooms } } } = company;\n3. Рядок: console.log(title, city, number, rooms);\n4. Рядок: const { office: { floor: { number: floorNumber } } } = company; (витягуємо number у змінну з іншою назвою).\n5. Рядок: console.log(floorNumber);\n6. Запусти. Очікується: Дім Київ 5 12, потім 5.\n\nПриклад тієї самої форми:\nconst o = { x: { y: { z: 'глибоко' } } };\nconst { x: { y: { z } } } = o;\nconsole.log(z);   // глибоко",
           "starter": "// Твій код тут",
           "example": "const o = { x: { y: { z: 'глибоко' } } };\nconst { x: { y: { z } } } = o;\nconsole.log(z);"
         },
@@ -246,7 +246,7 @@
         {
           "id": "8-9-1",
           "level": "Легке",
-          "description": "У дужках функції.\n1. Напиши функцію showBook({ title, author }), що повертає \"<title> - <author>\".\n2. Виведи showBook({ title: \"Кобзар\", author: \"Шевченко\" }).\n3. Виведи showBook({ author: \"Леся\", title: \"Лісова пісня\" }).",
+          "description": "У дужках функції.\nНагадую: деструктуризацію можна писати прямо в дужках функції. Тоді в функцію передаєш об'єкт, а вона бере з нього потрібні ключі за назвою, порядок не важливий.\nКод пиши в порожньому редакторі зверху вниз.\n1. Функція: function showBook({ title, author }) { return `${title} - ${author}`; } Косі лапки.\n2. Рядок: console.log(showBook({ title: \"Кобзар\", author: \"Шевченко\" }));\n3. Рядок: console.log(showBook({ author: \"Леся\", title: \"Лісова пісня\" })); (порядок ключів інший, результат правильний).\n4. Запусти. Очікується: Кобзар - Шевченко, Лісова пісня - Леся.\n\nПриклад тієї самої форми:\nfunction f({ a, b }) { return a + b; }\nconsole.log(f({ b: 2, a: 1 }));   // 3",
           "starter": "// Твій код тут",
           "example": "function f({ a, b }) { return a + b; }\nconsole.log(f({ b: 2, a: 1 }));"
         },
@@ -274,14 +274,14 @@
         {
           "id": "8-10-1",
           "level": "Легке",
-          "description": "map.\n1. Оголоси const масив products: { title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Сік\", price: 60 }.\n2. Через map з деструктуризацією в параметрі отримай масив назв.\n3. Через map отримай масив рядків \"Чай: 80 грн\".",
+          "description": "map з деструктуризацією.\nНагадую: у стрілки map замість p => p.title можна відразу витягти ключі в дужках: ({ title }) => title.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const products = [{ title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Сік\", price: 60 }];\n2. Рядок: const titles = products.map(({ title }) => title);\n3. Рядок: console.log(titles);\n4. Рядок: const lines = products.map(({ title, price }) => `${title}: ${price} грн`); Косі лапки.\n5. Рядок: console.log(lines);\n6. Запусти. Очікується: [Чай, Кава, Сік] і [Чай: 80 грн, Кава: 150 грн, Сік: 60 грн].\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x', v: 1 }];\nconsole.log(a.map(({ n, v }) => `${n}${v}`));",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x', v: 1 }];\nconsole.log(a.map(({ n, v }) => `${n}${v}`));"
         },
         {
           "id": "8-10-2",
           "level": "Середнє",
-          "description": "filter, find, forEach.\n1. Використай масив products.\n2. Через filter із деструктуризацією залиш дорожчі за 70.\n3. Через find знайди товар за title \"Сік\" (деструктуризація в параметрі) і виведи його.\n4. Через forEach виведи кожен товар у форматі \"Чай - 80\".\n5. Передбач п.2 до запуску.",
+          "description": "filter, find, forEach.\nКод пиши в порожньому редакторі зверху вниз.\n1. Скопіюй масив products з попереднього завдання (Чай 80, Кава 150, Сік 60).\n2. НЕ запускай. Коментарем запиши, що буде в п.3.\n3. Рядок: console.log(products.filter(({ price }) => price > 70));\n4. Рядок: console.log(products.find(({ title }) => title === \"Сік\"));\n5. Рядок: products.forEach(({ title, price }) => console.log(`${title} - ${price}`)); Косі лапки.\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x', v: 1 }, { n: 'y', v: 9 }];\nconsole.log(a.filter(({ v }) => v > 5));\nconsole.log(a.find(({ n }) => n === 'x'));",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x', v: 1 }, { n: 'y', v: 9 }];\nconsole.log(a.filter(({ v }) => v > 5));\nconsole.log(a.find(({ n }) => n === 'x'));"
         },
@@ -302,14 +302,14 @@
         {
           "id": "8-11-1",
           "level": "Легке",
-          "description": "Перші елементи.\n1. Оголоси const масив fruits: \"яблуко\", \"груша\", \"слива\", \"вишня\".\n2. Витягни перші два в змінні a, b.\n3. Виведи.\n4. Витягни третій і четвертий (пропустивши два перших).",
+          "description": "Перші елементи.\nЩо робимо: деструктуризація масиву. Витягаємо елементи за ПОЗИЦІЄЮ, а не за назвою. Квадратні дужки зліва: const [a, b] = масив;\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const fruits = [\"яблуко\", \"груша\", \"слива\", \"вишня\"];\n2. Рядок: const [a, b] = fruits; (a — перший, b — другий).\n3. Рядок: console.log(a, b);\n4. Рядок: const [, , c, d] = fruits; (дві коми на початку пропускають два перших елементи).\n5. Рядок: console.log(c, d);\n6. Запусти. Очікується: яблуко груша, слива вишня.\n\nПриклад тієї самої форми:\nconst x = [10, 20, 30];\nconst [p, q] = x;\nconsole.log(p, q);   // 10 20",
           "starter": "// Твій код тут",
           "example": "const x = [10, 20, 30];\nconst [p, q] = x;\nconsole.log(p, q);"
         },
         {
           "id": "8-11-2",
           "level": "Середнє",
-          "description": "Запасні значення та split.\n1. Оголоси const рядок date = \"2026-10-30\".\n2. Розріж через split(\"-\") і витягни [year, month, day].\n3. Виведи кожне. Перетвори на числа через Number і виведи суму.\n4. Витягни [a, b, c = \"немає\"] з масиву [1, 2]. Виведи c.",
+          "description": "Запасні значення та split.\nНагадую: split(\"-\") ріже рядок на масив шматків. Запасне значення в масиві пишеться так само, як в об'єкті: [a, b, c = \"немає\"].\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const date = \"2026-10-30\";\n2. Рядок: const [year, month, day] = date.split(\"-\");\n3. Рядок: console.log(year, month, day);\n4. Рядок: console.log(Number(year) + Number(month) + Number(day)); (текст перетворюємо на числа і додаємо).\n5. Рядок: const [a, b, c = \"немає\"] = [1, 2]; (в масиві лише два елементи, тож c візьме запасне).\n6. Рядок: console.log(c);\n7. Запусти. Очікується: 2026 10 30, потім 2066, потім немає.\n\nПриклад тієї самої форми:\nconst [h, m] = '12:45'.split(':');\nconsole.log(Number(h) * 60 + Number(m));   // 765",
           "starter": "// Твій код тут",
           "example": "const [h, m] = '12:45'.split(':');\nconsole.log(Number(h) * 60 + Number(m));"
         },
@@ -330,7 +330,7 @@
         {
           "id": "8-12-1",
           "level": "Легке",
-          "description": "Spread у виклик.\n1. Оголоси const масив nums: 12, 5, 30, 8.\n2. Виведи Math.max(...nums) та Math.min(...nums).\n3. Виведи Math.max(nums) і запиши в коментарі, що вийшло і чому.",
+          "description": "Spread у виклик.\nНагадую: ...nums «розсипає» масив у окремі значення. Math.max(12, 5, 30, 8) бере числа через кому, а не масив.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const nums = [12, 5, 30, 8];\n2. Рядки: console.log(Math.max(...nums)); console.log(Math.min(...nums));\n3. Рядок: console.log(Math.max(nums)); (масив без ...). Біля рядка коментарем запиши, що вийшло і чому.\n4. Запусти. Очікується: 30, 5, NaN.\n\nПриклад тієї самої форми:\nconst a = [3, 7, 1];\nconsole.log(Math.min(...a));   // 1",
           "starter": "// Твій код тут",
           "example": "const a = [3, 7, 1];\nconsole.log(Math.min(...a));"
         },
@@ -358,14 +358,14 @@
         {
           "id": "8-13-1",
           "level": "Легке",
-          "description": "Справжня копія.\n1. Оголоси const original: 1, 2, 3.\n2. const same = original; const copy = [...original].\n3. Додай 99 в same і 100 в copy (push).\n4. Виведи original, same, copy. Передбач до запуску.",
+          "description": "Справжня копія.\nНагадую: const same = original — не копія, а друге ім'я того ж масиву. [...original] — створює справжній новий масив з тими ж елементами.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const original = [1, 2, 3];\n2. Рядки: const same = original; і const copy = [...original];\n3. Рядки: same.push(99); і copy.push(100);\n4. НЕ запускай. Коментарем запиши, що, на твою думку, буде в original, same, copy.\n5. Рядки: console.log(original); console.log(same); console.log(copy);\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [1];\nconst c = [...a];\nc.push(2);\nconsole.log(a, c);   // [1] [1, 2]",
           "starter": "// Твій код тут",
           "example": "const a = [1];\nconst c = [...a];\nc.push(2);\nconsole.log(a, c);"
         },
         {
           "id": "8-13-2",
           "level": "Середнє",
-          "description": "Об'єднання.\n1. Оголоси const a = [1, 2], b = [3, 4], c = [5].\n2. Створи all = [...a, ...b, ...c].\n3. Створи withEdges = [0, ...a, 99, ...b].\n4. Створи reversed копію через [...all].reverse() і виведи all (чи змінився?).\n5. Додай новий елемент у початок масиву без push/unshift: const next = [-1, ...all].",
+          "description": "Об'єднання.\nНагадую: у квадратних дужках можна змішувати ...масиви і звичайні числа: [0, ...a, 99].\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const a = [1, 2], b = [3, 4], c = [5];\n2. Рядок: const all = [...a, ...b, ...c]; Виведи: console.log(all);\n3. Рядок: const withEdges = [0, ...a, 99, ...b]; Виведи.\n4. Рядок: const reversed = [...all].reverse(); (reverse перевертає масив, тому спершу робимо копію). Виведи reversed і all: чи змінився all?\n5. Рядок: const next = [-1, ...all]; (новий масив з -1 на початку, без push/unshift). Виведи next.\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst x = [1, 2];\nconst y = [3];\nconsole.log([...x, ...y], [0, ...x]);",
           "starter": "// Твій код тут",
           "example": "const x = [1, 2];\nconst y = [3];\nconsole.log([...x, ...y], [0, ...x]);"
         },
@@ -386,7 +386,7 @@
         {
           "id": "8-14-1",
           "level": "Легке",
-          "description": "Копія об'єкта.\n1. Оголоси const original: name \"Влад\", age 30.\n2. const same = original; const copy = { ...original }.\n3. Зміни same.age на 31 і copy.name на \"Копія\".\n4. Виведи всі три. Передбач до запуску.",
+          "description": "Копія об'єкта.\nНагадую: { ...original } створює новий об'єкт з тими ж ключами. const same = original — друге ім'я того ж об'єкта.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const original = { name: \"Влад\", age: 30 };\n2. Рядки: const same = original; і const copy = { ...original };\n3. Рядки: same.age = 31; і copy.name = \"Копія\";\n4. НЕ запускай. Коментарем запиши, що, на твою думку, буде в original, same, copy.\n5. Рядки: console.log(original); console.log(same); console.log(copy);\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = { x: 1 };\nconst b = { ...a };\nb.x = 5;\nconsole.log(a, b);   // x: 1 і x: 5",
           "starter": "// Твій код тут",
           "example": "const a = { x: 1 };\nconst b = { ...a };\nb.x = 5;\nconsole.log(a, b);"
         },
@@ -414,14 +414,14 @@
         {
           "id": "8-15-1",
           "level": "Легке",
-          "description": "Перший геттер.\n1. Оголоси const rect: w 3, h 4 і getter area, що повертає w * h.\n2. Виведи rect.area (без дужок).\n3. Зміни rect.w на 10 і виведи rect.area ще раз.",
+          "description": "Перший геттер.\nЩо робимо: геттер — «обчислювана властивість». Пишеться як метод зі словом get, а читається без дужок, як звичайний ключ.\nКод пиши в порожньому редакторі зверху вниз.\n1. Рядок: const rect = { w: 3, h: 4, get area() { return this.w * this.h; } };\n2. Рядок: console.log(rect.area); (без дужок, це не виклик функції).\n3. Рядок: rect.w = 10;\n4. Рядок: console.log(rect.area); (геттер порахував наново: 40).\n5. Запусти. Очікується: 12, 40.\n\nПриклад тієї самої форми:\nconst c = { r: 2, get d() { return this.r * 2; } };\nconsole.log(c.d);   // 4",
           "starter": "// Твій код тут",
           "example": "const c = { r: 2, get d() { return this.r * 2; } };\nconsole.log(c.d);"
         },
         {
           "id": "8-15-2",
           "level": "Середнє",
-          "description": "Геттер у класі.\n1. Оголоси class Person: constructor(first, last, birthYear), getter fullName (\"Ім'я Прізвище\"), getter age (2026 - birthYear).\n2. Створи двох людей і виведи fullName та age.\n3. Спробуй присвоїти person.fullName = \"Хтось\" і виведи fullName. Запиши в коментарі до запуску, чи зміниться.",
+          "description": "Геттер у класі.\nНагадую: геттер у класі пишеться так само: get назва() { return ...; }. Читається без дужок. Присвоїти йому значення не можна (у нього немає сеттера).\nКод пиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Person {\n     constructor(first, last, birthYear) {\n       this.first = first;\n       this.last = last;\n       this.birthYear = birthYear;\n     }\n     get fullName() { return `${this.first} ${this.last}`; }\n     get age() { return 2026 - this.birthYear; }\n   }\n   Косі лапки в fullName.\n2. Рядки: const p1 = new Person(\"Ася\", \"Лис\", 1995); const p2 = new Person(\"Боря\", \"Кіт\", 2000);\n3. Рядки: console.log(p1.fullName, p1.age); console.log(p2.fullName, p2.age);\n4. НЕ запускай далі. Коментарем запиши, чи зміниться fullName після присвоєння.\n5. Рядок: p1.fullName = \"Хтось\"; і console.log(p1.fullName);\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass T {\n  constructor(a, b) { this.a = a; this.b = b; }\n  get sum() { return this.a + this.b; }\n}\nconsole.log(new T(1, 2).sum);   // 3",
           "starter": "// Твій код тут",
           "example": "class T {\n  constructor(a, b) { this.a = a; this.b = b; }\n  get sum() { return this.a + this.b; }\n}\nconsole.log(new T(1, 2).sum);"
         },
