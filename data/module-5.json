@@ -10,21 +10,21 @@
         {
           "id": "5-1-1",
           "level": "Легке",
-          "description": "Перший колбек.\n1. Оголоси функцію sayHi, що виводить \"Привіт\".\n2. Оголоси функцію callTwice(cb), яка викликає cb() двічі.\n3. Виклич callTwice(sayHi).",
+          "description": "Перший колбек.\nЩо робимо: передаємо одну функцію в іншу як аргумент, і та друга її викликає.\nНагадую: ім'я функції БЕЗ дужок — це сама функція (її можна передати). З дужками — це її виклик.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function sayHi() { console.log(\"Привіт\"); }\n2. Функція: function callTwice(cb) { cb(); cb(); } (cb — параметр, у нього приїде функція; cb() — її виклик).\n3. Рядок: callTwice(sayHi); (sayHi без дужок: передаємо саму функцію).\n4. Запусти. Має бути два рази Привіт.\n\nПриклад тієї самої форми:\nfunction ping() { console.log('ping'); }\nfunction thrice(cb) { cb(); cb(); cb(); }\nthrice(ping);   // три рази ping",
           "starter": "// Твій код тут",
           "example": "function ping() { console.log('ping'); }\nfunction thrice(cb) { cb(); cb(); cb(); }\nthrice(ping);   // три рази ping"
         },
         {
           "id": "5-1-2",
           "level": "Середнє",
-          "description": "Колбек з аргументами.\n1. Оголоси функцію double(n), що повертає n * 2.\n2. Оголоси функцію applyTo(value, cb), що повертає cb(value).\n3. Виведи applyTo(5, double).\n4. Оголоси функцію square(n) (n * n) і виведи applyTo(5, square).\n5. Виведи applyTo(\"ab\", функція, що повертає довжину рядка) — оголоси її окремо як getLen.",
+          "description": "Колбек з аргументами.\nЩо робимо: applyTo бере значення і функцію, і повертає те, що ця функція зробила зі значенням.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function double(n) { return n * 2; }\n2. Функція: function applyTo(value, cb) { return cb(value); }\n3. Рядок: console.log(applyTo(5, double)); Має бути 10.\n4. Функція: function square(n) { return n * n; } і рядок console.log(applyTo(5, square)); Має бути 25.\n5. Функція: function getLen(s) { return s.length; } і рядок console.log(applyTo(\"ab\", getLen)); Має бути 2.\n6. Запусти: 10, 25, 2.\n\nПриклад тієї самої форми:\nfunction inc(n) { return n + 1; }\nfunction doIt(v, cb) { return cb(v); }\nconsole.log(doIt(10, inc));   // 11",
           "starter": "// Твій код тут",
           "example": "function inc(n) { return n + 1; }\nfunction doIt(v, cb) { return cb(v); }\nconsole.log(doIt(10, inc));   // 11"
         },
         {
           "id": "5-1-3",
           "level": "Складніше",
-          "description": "З дужками і без.\n1. Оголоси функцію getName(), що повертає \"Ася\".\n2. Оголоси функцію show(x), що виводить typeof x і сам x.\n3. Виклич show(getName) та show(getName()).\n4. Запиши в коментарі до запуску, що буде в кожному випадку, і поясни різницю.\n5. Запусти і порівняй.",
+          "description": "З дужками і без.\nНагадую: getName — це сама функція. getName() — вона викликана, і ми отримали її результат.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function getName() { return \"Ася\"; }\n2. Функція: function show(x) { console.log(typeof x, x); }\n3. Два рядки: show(getName); і show(getName());\n4. НЕ запускай. Коментарем запиши, що виведе кожен виклик, і поясни різницю.\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction f() { return 7; }\nfunction show(x) { console.log(typeof x, x); }\nshow(f);\nshow(f());",
           "starter": "// Твій код тут",
           "example": "function f() { return 7; }\nfunction show(x) { console.log(typeof x, x); }\nshow(f);\nshow(f());"
         }
@@ -38,14 +38,14 @@
         {
           "id": "5-2-1",
           "level": "Легке",
-          "description": "Вивід.\n1. Оголоси const масив colors: \"red\", \"green\", \"blue\".\n2. Через forEach виведи кожен колір.\n3. Тим же forEach виведи у форматі \"1: red\" (індекс + 1).",
+          "description": "Вивід через forEach.\nЩо робимо: проходимо по масиву без циклу for. forEach викликає твою функцію для кожного елемента по черзі.\nНагадую: масив.forEach(функція): функція отримує елемент першим параметром, а номер елемента другим.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const colors = [\"red\", \"green\", \"blue\"];\n2. Рядок: colors.forEach(function (color) { console.log(color); }); (на кожному колі color — поточний колір).\n3. Рядок: colors.forEach(function (color, i) { console.log(`${i + 1}: ${color}`); }); Косі лапки. i — номер з 0, тому +1.\n4. Запусти. Очікується red, green, blue, потім 1: red, 2: green, 3: blue.\n\nПриклад тієї самої форми:\nconst a = ['x', 'y'];\na.forEach(function (v) { console.log(v); });",
           "starter": "// Твій код тут",
           "example": "const a = ['x', 'y'];\na.forEach(function (v) { console.log(v); });"
         },
         {
           "id": "5-2-2",
           "level": "Середнє",
-          "description": "Сума і лічильник.\n1. Оголоси const масив prices: 120, 45, 300, 80.\n2. Оголоси let total = 0.\n3. Через forEach додай кожну ціну до total.\n4. Виведи total.\n5. Оголоси let expensive = 0 і через forEach порахуй, скільки цін більші за 100. Виведи.",
+          "description": "Сума і лічильник.\nЩо робимо: через forEach додаємо в коробку суму, і окремою коробкою рахуємо дорогі ціни.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const prices = [120, 45, 300, 80];\n2. Рядок: let total = 0;\n3. Рядок: prices.forEach(function (p) { total += p; });\n4. Рядок: console.log(total); Має бути 545.\n5. Рядок: let expensive = 0;\n6. Рядок: prices.forEach(function (p) { if (p > 100) { expensive++; } }); (++ додає 1).\n7. Рядок: console.log(expensive); Має бути 2.\n\nПриклад тієї самої форми:\nconst a = [1, 2, 3];\nlet t = 0;\na.forEach(function (n) { t += n; });\nconsole.log(t);   // 6",
           "starter": "// Твій код тут",
           "example": "const a = [1, 2, 3];\nlet t = 0;\na.forEach(function (n) { t += n; });\nconsole.log(t);   // 6"
         },
@@ -66,14 +66,14 @@
         {
           "id": "5-3-1",
           "level": "Легке",
-          "description": "Перепиши.\n1. Оголоси звичайну функцію square(n) з return n * n.\n2. Оголоси const square2 як стрілочну функцію з тим самим результатом.\n3. Виведи square(6) та square2(6).",
+          "description": "Перепиши в стрілочну.\nНагадую: стрілочна функція — коротший запис: const імя = (параметр) => { return ...; };\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function square(n) { return n * n; }\n2. Рядок: const square2 = (n) => { return n * n; };\n3. Рядок: console.log(square(6)); і рядок console.log(square2(6)); Обидва 36.\n4. Запусти.\n\nПриклад тієї самої форми:\nconst dbl = n => {\n  return n * 2;\n};\nconsole.log(dbl(8));   // 16",
           "starter": "// Твій код тут",
           "example": "const dbl = n => {\n  return n * 2;\n};\nconsole.log(dbl(8));   // 16"
         },
         {
           "id": "5-3-2",
           "level": "Середнє",
-          "description": "Три стрілки.\n1. Оголоси const стрілочні функції: add(a, b), isEven(n) (повертає true/false), greet(name) (повертає рядок \"Привіт, <ім'я>!\").\n2. Виведи add(4, 9), isEven(7), isEven(10), greet(\"Влад\").",
+          "description": "Три стрілки.\nНагадую: стрілка з двома параметрами: (a, b) => { ... }. З одним: n => { ... }.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const add = (a, b) => { return a + b; };\n2. Рядок: const isEven = n => { return n % 2 === 0; }; (% — залишок від ділення, парне, якщо 0).\n3. Рядок: const greet = name => { return `Привіт, ${name}!`; }; Косі лапки.\n4. Рядки: console.log(add(4, 9)); console.log(isEven(7)); console.log(isEven(10)); console.log(greet(\"Влад\"));\n5. Запусти: 13, false, true, Привіт, Влад!\n\nПриклад тієї самої форми:\nconst full = (a, b) => {\n  return `${a} ${b}`;\n};\nconsole.log(full('Іван', 'Петренко'));",
           "starter": "// Твій код тут",
           "example": "const full = (a, b) => {\n  return `${a} ${b}`;\n};\nconsole.log(full('Іван', 'Петренко'));"
         },
@@ -94,7 +94,7 @@
         {
           "id": "5-4-1",
           "level": "Легке",
-          "description": "Скороти.\n1. Оголоси const square = n => { return n * n; } .\n2. Оголоси const square2 з тим же результатом, але без { } та return.\n3. Виведи обидва для числа 7.",
+          "description": "Скороти.\nНагадую: якщо у стрілки тіло — один return, дужки { } і слово return можна прибрати: n => n * n.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const square = n => { return n * n; };\n2. Рядок: const square2 = n => n * n; (те саме, коротше).\n3. Рядки: console.log(square(7)); console.log(square2(7)); Обидва 49.\n\nПриклад тієї самої форми:\nconst f = n => { return n + 1; };\nconst g = n => n + 1;\nconsole.log(f(1), g(1));   // 2 2",
           "starter": "// Твій код тут",
           "example": "const f = n => { return n + 1; };\nconst g = n => n + 1;\nconsole.log(f(1), g(1));   // 2 2"
         },
@@ -108,7 +108,7 @@
         {
           "id": "5-4-3",
           "level": "Складніше",
-          "description": "Пастка.\n1. Скопіюй код.\n2. Не запускаючи, запиши в коментарі, що виведе кожен з трьох console.log, який ти напишеш для a(5), b(5), c(5).\n3. Напиши console.log сам, запусти, порівняй.\n4. Коментарем поясни, чому одне з трьох вийшло \"дивним\".",
+          "description": "Пастка.\nНагадую: якщо в стрілки є { }, то без слова return вона нічого не повертає (undefined). Без { } результат повертається сам.\n1. Скопіюй код нижче в редактор (три функції a, b, c).\n2. НЕ запускай. Коментарем запиши, що виведуть a(5), b(5), c(5).\n3. Напиши під кодом три console.log: console.log(a(5)); console.log(b(5)); console.log(c(5));\n4. Запусти і порівняй.\n5. Коментарем поясни, чому одне з трьох «дивне».\n\nПриклад тієї самої форми:\nconst x = n => { n * 2 };\nconst y = n => n * 2;\nconst z = n => { return n * 2 };\nconsole.log(x(4), y(4), z(4));   // undefined 8 8",
           "starter": "const a = n => { n + 1 };\nconst b = n => n + 1;\nconst c = n => { return n + 1 };\n\n// Мої передбачення:\n\n",
           "example": "const x = n => { n * 2 };\nconst y = n => n * 2;\nconst z = n => { return n * 2 };\nconsole.log(x(4), y(4), z(4));   // undefined 8 8"
         }
@@ -122,21 +122,21 @@
         {
           "id": "5-5-1",
           "level": "Легке",
-          "description": "Передай стрілку.\n1. Оголоси функцію apply(value, cb) { return cb(value); }.\n2. Виведи apply(10, n => n + 5).\n3. Виведи apply(\"js\", s => s.toUpperCase()).",
+          "description": "Передай стрілку.\nЩо робимо: замість окремої функції з іменем передаємо стрілку прямо в дужки виклику.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function apply(value, cb) { return cb(value); }\n2. Рядок: console.log(apply(10, n => n + 5)); (стрілка n => n + 5 — безіменна функція, що додає 5). Має бути 15.\n3. Рядок: console.log(apply(\"js\", s => s.toUpperCase())); Має бути JS.\n4. Запусти.\n\nПриклад тієї самої форми:\nfunction run(v, f) { return f(v); }\nconsole.log(run(3, n => n * n));   // 9",
           "starter": "// Твій код тут",
           "example": "function run(v, f) { return f(v); }\nconsole.log(run(3, n => n * n));   // 9"
         },
         {
           "id": "5-5-2",
           "level": "Середнє",
-          "description": "Дві функції в аргументах.\n1. Оголоси функцію combine(a, b, cb), що повертає cb(a, b).\n2. Виведи combine(4, 5, (x, y) => x + y).\n3. Виведи combine(4, 5, (x, y) => x * y).\n4. Виведи combine(\"Ася\", \"Лис\", (x, y) => `${x} ${y}`).\n5. Виведи combine(10, 3, (x, y) => x > y ? x : y).",
+          "description": "Дві функції в аргументах.\nЩо робимо: combine бере два значення і функцію, яка вирішує, що з ними робити.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function combine(a, b, cb) { return cb(a, b); }\n2. Рядок: console.log(combine(4, 5, (x, y) => x + y)); (9)\n3. Рядок: console.log(combine(4, 5, (x, y) => x * y)); (20)\n4. Рядок: console.log(combine(\"Ася\", \"Лис\", (x, y) => `${x} ${y}`)); (Ася Лис)\n5. Рядок: console.log(combine(10, 3, (x, y) => x > y ? x : y)); (10, бо взяли більше)\n6. Запусти: 9, 20, Ася Лис, 10.\n\nПриклад тієї самої форми:\nfunction join2(a, b, f) { return f(a, b); }\nconsole.log(join2(2, 3, (a, b) => a - b));   // -1",
           "starter": "// Твій код тут",
           "example": "function join2(a, b, f) { return f(a, b); }\nconsole.log(join2(2, 3, (a, b) => a - b));   // -1"
         },
         {
           "id": "5-5-3",
           "level": "Складніше",
-          "description": "Повтор дії.\n1. Оголоси функцію repeat(times, action), яка в циклі for викликає action(i) для i від 0 до times - 1.\n2. Виклич repeat(3, i => console.log(\"Крок\", i)).\n3. Створи const масив squares = [] і виклич repeat(5, i => squares.push(i * i)). Виведи squares.\n4. Передбач у коментарі, що буде в squares, до запуску.",
+          "description": "Повтор дії.\nЩо робимо: функція repeat запускає передану їй дію кілька разів і щоразу передає їй номер кола.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function repeat(times, action) { }\n2. ВСЕРЕДИНІ { }: for (let i = 0; i < times; i++) { action(i); }\n3. Рядок: repeat(3, i => console.log(\"Крок\", i)); Має бути Крок 0, Крок 1, Крок 2.\n4. Рядок: const squares = [];\n5. Рядок: repeat(5, i => squares.push(i * i));\n6. НЕ запускай. Коментарем запиши, що буде в squares (квадрат кожного номера 0..4).\n7. Рядок: console.log(squares); Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction rep(n, f) {\n  for (let i = 0; i < n; i++) f(i);\n}\nconst acc = [];\nrep(4, i => acc.push(i + 10));\nconsole.log(acc);   // 10, 11, 12, 13",
           "starter": "// Твій код тут",
           "example": "function rep(n, f) {\n  for (let i = 0; i < n; i++) f(i);\n}\nconst acc = [];\nrep(4, i => acc.push(i + 10));\nconsole.log(acc);   // 10, 11, 12, 13"
         }
@@ -150,14 +150,14 @@
         {
           "id": "5-6-1",
           "level": "Легке",
-          "description": "Перебери.\n1. Оголоси const масив cities: \"Київ\", \"Львів\", \"Одеса\".\n2. Через forEach зі стрілкою виведи кожне місто.\n3. Через forEach із (city, i) виведи \"1) Київ\" і так далі.",
+          "description": "Перебери стрілкою.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const cities = [\"Київ\", \"Львів\", \"Одеса\"];\n2. Рядок: cities.forEach(city => console.log(city)); (стрілка замість function).\n3. Рядок: cities.forEach((city, i) => console.log(`${i + 1}) ${city}`)); Косі лапки. Другий параметр i — номер з 0.\n4. Запусти: Київ, Львів, Одеса, потім 1) Київ, 2) Львів, 3) Одеса.\n\nПриклад тієї самої форми:\nconst a = [1, 2];\na.forEach(n => console.log(n * 10));   // 10, 20",
           "starter": "// Твій код тут",
           "example": "const a = [1, 2];\na.forEach(n => console.log(n * 10));   // 10, 20"
         },
         {
           "id": "5-6-2",
           "level": "Середнє",
-          "description": "Збір даних.\n1. Оголоси const масив marks: 5, 3, 4, 5, 2.\n2. Оголоси let fives = 0 і через forEach порахуй п'ятірки.\n3. Оголоси let min = marks[0] і через forEach знайди найменшу оцінку.\n4. Виведи обидва числа.",
+          "description": "Збір даних.\nЩо робимо: двома forEach рахуємо п'ятірки і шукаємо найменшу оцінку.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const marks = [5, 3, 4, 5, 2];\n2. Рядок: let fives = 0;\n3. Рядок: marks.forEach(m => { if (m === 5) { fives++; } });\n4. Рядок: let min = marks[0]; (стартуємо з першої оцінки).\n5. Рядок: marks.forEach(m => { if (m < min) { min = m; } });\n6. Рядки: console.log(fives); і console.log(min); Має бути 2 і 2.\n\nПриклад тієї самої форми:\nconst a = [3, 9, 1];\nlet max = a[0];\na.forEach(n => {\n  if (n > max) max = n;\n});\nconsole.log(max);   // 9",
           "starter": "// Твій код тут",
           "example": "const a = [3, 9, 1];\nlet max = a[0];\na.forEach(n => {\n  if (n > max) max = n;\n});\nconsole.log(max);   // 9"
         },
@@ -178,14 +178,14 @@
         {
           "id": "5-7-1",
           "level": "Легке",
-          "description": "Перший map.\n1. Оголоси const масив prices: 100, 250, 80.\n2. Через map зроби новий масив withTax, де кожна ціна збільшена на 20% (price * 1.2).\n3. Виведи prices і withTax.",
+          "description": "Перший map.\nЩо робимо: map бере масив і створює НОВИЙ масив такої ж довжини, де кожен елемент змінено функцією. Старий не змінюється.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const prices = [100, 250, 80];\n2. Рядок: const withTax = prices.map(price => price * 1.2); (кожну ціну множимо на 1.2).\n3. Рядки: console.log(prices); і console.log(withTax);\n4. Запусти. Першим старий масив, другим [120, 300, 96].\n\nПриклад тієї самої форми:\nconst a = [1, 2];\nconst b = a.map(n => n + 100);\nconsole.log(a, b);   // [1, 2] [101, 102]",
           "starter": "// Твій код тут",
           "example": "const a = [1, 2];\nconst b = a.map(n => n + 100);\nconsole.log(a, b);"
         },
         {
           "id": "5-7-2",
           "level": "Середнє",
-          "description": "Різні перетворення.\n1. Оголоси const масив words: \"js\", \"html\", \"css\".\n2. Через map зроби масив lengths (довжини слів).\n3. Зроби масив upper (слова великими).\n4. Зроби масив labels з рядків \"#js\", \"#html\", \"#css\".\n5. Зроби масив indexed з \"0: js\", \"1: html\", \"2: css\" (використай індекс другим параметром).\n6. Виведи все.",
+          "description": "Різні перетворення.\nНагадую: у map другим параметром можна взяти номер елемента: (s, i) => ...\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const words = [\"js\", \"html\", \"css\"];\n2. Рядок: const lengths = words.map(w => w.length);\n3. Рядок: const upper = words.map(w => w.toUpperCase());\n4. Рядок: const labels = words.map(w => \"#\" + w);\n5. Рядок: const indexed = words.map((w, i) => `${i}: ${w}`); Косі лапки.\n6. Рядки: console.log(lengths); console.log(upper); console.log(labels); console.log(indexed);\n7. Запусти: [2, 4, 3], потім великі, потім #js..., потім 0: js...\n\nПриклад тієї самої форми:\nconst a = ['a', 'bb'];\nconsole.log(a.map(s => s.length));   // 1, 2\nconsole.log(a.map((s, i) => i + s)); // 0a, 1bb",
           "starter": "// Твій код тут",
           "example": "const a = ['a', 'bb'];\nconsole.log(a.map(s => s.length));   // 1, 2\nconsole.log(a.map((s, i) => i + s)); // 0a, 1bb"
         },
@@ -206,14 +206,14 @@
         {
           "id": "5-8-1",
           "level": "Легке",
-          "description": "Вибери одне поле.\n1. Оголоси const масив products: { title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }.\n2. Через map зроби масив titles (лише назви).\n3. Через map зроби масив prices.\n4. Виведи обидва.",
+          "description": "Вибери одне поле.\nЩо робимо: з масиву об'єктів робимо масив лише одного поля.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const products = [{ title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }];\n2. Рядок: const titles = products.map(p => p.title); (p — поточний об'єкт, беремо з нього title).\n3. Рядок: const prices = products.map(p => p.price);\n4. Рядки: console.log(titles); і console.log(prices);\n5. Запусти: [Чай, Кава, Какао] і [80, 150, 110].\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x', v: 1 }, { n: 'y', v: 2 }];\nconsole.log(a.map(o => o.n));   // x, y",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x', v: 1 }, { n: 'y', v: 2 }];\nconsole.log(a.map(o => o.n));   // x, y"
         },
         {
           "id": "5-8-2",
           "level": "Середнє",
-          "description": "Нові об'єкти.\n1. Використай масив products з попереднього завдання (скопіюй).\n2. Через map зроби масив sale: кожен об'єкт має ключі title та salePrice (price * 0.9).\n3. Через map зроби масив labels з рядків \"Чай - 80 грн\".\n4. Виведи products (чи змінились?) та sale.",
+          "description": "Нові об'єкти.\nЩо робимо: map повертає не одне поле, а цілий новий об'єкт.\nНагадую: якщо стрілка одразу повертає об'єкт, його обгортають у круглі дужки: p => ({ title: p.title }). Без дужок JS подумає, що { } — тіло функції.\nПиши в порожньому редакторі зверху вниз.\n1. Скопіюй масив products з попереднього завдання (три товари: Чай 80, Кава 150, Какао 110).\n2. Рядок: const sale = products.map(p => ({ title: p.title, salePrice: p.price * 0.9 }));\n3. Рядок: const labels = products.map(p => `${p.title} - ${p.price} грн`); Косі лапки.\n4. Рядки: console.log(products); і console.log(sale); і console.log(labels);\n5. Подивись: products не змінився, sale новий.\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x', p: 100 }];\nconst b = a.map(o => ({ n: o.n, p: o.p / 2 }));\nconsole.log(a, b);   // a без змін",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x', p: 100 }];\nconst b = a.map(o => ({ n: o.n, p: o.p / 2 }));\nconsole.log(a, b);   // a без змін"
         },
@@ -234,21 +234,21 @@
         {
           "id": "5-9-1",
           "level": "Легке",
-          "description": "Парні.\n1. Оголоси const масив nums: 1, 2, 3, 4, 5, 6, 7, 8.\n2. Через filter створи evens (парні).\n3. Створи big (більші за 5).\n4. Виведи обидва.",
+          "description": "Парні.\nЩо робимо: filter бере масив і повертає НОВИЙ, де лишились тільки ті елементи, для яких функція повернула true.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const nums = [1, 2, 3, 4, 5, 6, 7, 8];\n2. Рядок: const evens = nums.filter(n => n % 2 === 0);\n3. Рядок: const big = nums.filter(n => n > 5);\n4. Рядки: console.log(evens); і console.log(big);\n5. Запусти: [2, 4, 6, 8] і [6, 7, 8].\n\nПриклад тієї самої форми:\nconst a = [1, 5, 10];\nconsole.log(a.filter(n => n >= 5));   // 5, 10",
           "starter": "// Твій код тут",
           "example": "const a = [1, 5, 10];\nconsole.log(a.filter(n => n >= 5));   // 5, 10"
         },
         {
           "id": "5-9-2",
           "level": "Середнє",
-          "description": "Слова.\n1. Оголоси const масив words: \"apple\", \"kiwi\", \"banana\", \"fig\", \"avocado\".\n2. Створи long (довжина більша за 4).\n3. Створи withA (слова, що починаються на \"a\", через startsWith).\n4. Створи noI (слова, де немає літери \"i\", через includes і !).\n5. Виведи все. Запиши в коментарі до запуску, що очікуєш.",
+          "description": "Слова.\nНагадую: startsWith(\"a\") — чи починається на a. includes(\"i\") — чи є літера i. ! перед виразом — «не».\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const words = [\"apple\", \"kiwi\", \"banana\", \"fig\", \"avocado\"];\n2. Рядок: const long = words.filter(w => w.length > 4);\n3. Рядок: const withA = words.filter(w => w.startsWith(\"a\"));\n4. Рядок: const noI = words.filter(w => !w.includes(\"i\"));\n5. НЕ запускай. Коментарем запиши, що очікуєш в long, withA, noI.\n6. Рядки: console.log(long); console.log(withA); console.log(noI);\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst w = ['ab', 'cde', 'a'];\nconsole.log(w.filter(s => s.length === 1));   // a",
           "starter": "// Твій код тут",
           "example": "const w = ['ab', 'cde', 'a'];\nconsole.log(w.filter(s => s.length === 1));   // a"
         },
         {
           "id": "5-9-3",
           "level": "Складніше",
-          "description": "Filter повертає масив.\n1. Оголоси const масив nums: 3, 8, 15.\n2. Зроби const r1 = nums.filter(n => n > 100); виведи r1 і r1.length.\n3. Зроби const r2 = nums.filter(n => n); виведи r2.\n4. Зроби const r3 = [0, 1, '', 'a', null, 5].filter(x => x); виведи r3.\n5. До запуску запиши в коментарі r1, r2, r3 і поясни, чому r3 такий.",
+          "description": "Filter повертає масив.\nНагадую: filter залишає елемент, якщо функція повернула «правду» (true або будь-що непорожнє, не 0, не '', не null). Навіть якщо нічого не підійшло, filter повертає порожній масив [].\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const nums = [3, 8, 15];\n2. Рядок: const r1 = nums.filter(n => n > 100); потім console.log(r1, r1.length);\n3. Рядок: const r2 = nums.filter(n => n); потім console.log(r2);\n4. Рядок: const r3 = [0, 1, '', 'a', null, 5].filter(x => x); потім console.log(r3);\n5. НЕ запускай. Коментарем запиши, що буде в r1, r2, r3, і чому r3 такий.\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [0, 'x', false, 7];\nconsole.log(a.filter(v => v));   // x, 7\nconsole.log([1].filter(n => n > 5).length);   // 0",
           "starter": "// Твій код тут",
           "example": "const a = [0, 'x', false, 7];\nconsole.log(a.filter(v => v));   // x, 7\nconsole.log([1].filter(n => n > 5).length);   // 0"
         }
@@ -262,7 +262,7 @@
         {
           "id": "5-10-1",
           "level": "Легке",
-          "description": "Дорогі товари.\n1. Оголоси const масив goods: { title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }, { title: \"Сік\", price: 60 }.\n2. Через filter створи expensive (price > 100).\n3. Створи cheap (price <= 100).\n4. Виведи обидва.",
+          "description": "Дорогі товари.\nЩо робимо: filter по масиву об'єктів, умова по ключу price.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const goods = [{ title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }, { title: \"Сік\", price: 60 }];\n2. Рядок: const expensive = goods.filter(g => g.price > 100);\n3. Рядок: const cheap = goods.filter(g => g.price <= 100);\n4. Рядки: console.log(expensive); і console.log(cheap);\n5. Запусти. Дорогі: Кава і Какао. Дешеві: Чай і Сік.\n\nПриклад тієї самої форми:\nconst a = [{ v: 1 }, { v: 9 }];\nconsole.log(a.filter(o => o.v > 5));",
           "starter": "// Твій код тут",
           "example": "const a = [{ v: 1 }, { v: 9 }];\nconsole.log(a.filter(o => o.v > 5));"
         },
@@ -290,7 +290,7 @@
         {
           "id": "5-11-1",
           "level": "Легке",
-          "description": "Find.\n1. Оголоси const масив users: { id: 1, name: \"Ася\" }, { id: 2, name: \"Борис\" }, { id: 3, name: \"Віка\" }.\n2. Через find знайди користувача з id 2 і виведи.\n3. Знайди користувача з id 9 і виведи, запиши в коментарі що вийшло.",
+          "description": "Find.\nЩо робимо: find повертає ПЕРШИЙ елемент, що підійшов, а не масив. Нічого не знайшов — undefined.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const users = [{ id: 1, name: \"Ася\" }, { id: 2, name: \"Борис\" }, { id: 3, name: \"Віка\" }];\n2. Рядок: console.log(users.find(u => u.id === 2)); Має бути об'єкт Бориса.\n3. Рядок: console.log(users.find(u => u.id === 9)); Біля рядка коментарем допиши, що вийшло.\n4. Запусти.\n\nПриклад тієї самої форми:\nconst a = [{ id: 5 }, { id: 6 }];\nconsole.log(a.find(o => o.id === 6), a.find(o => o.id === 1));",
           "starter": "// Твій код тут",
           "example": "const a = [{ id: 5 }, { id: 6 }];\nconsole.log(a.find(o => o.id === 6), a.find(o => o.id === 1));"
         },
@@ -318,14 +318,14 @@
         {
           "id": "5-12-1",
           "level": "Легке",
-          "description": "За ціною.\n1. Оголоси const масив goods: { title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Сік\", price: 60 }.\n2. Створи cheapFirst (копія slice(), відсортована за зростанням ціни).\n3. Створи expensiveFirst (за спаданням).\n4. Виведи обидва і goods.",
+          "description": "За ціною.\nНагадую: sort змінює сам масив, тому спершу робимо копію: goods.slice(). Функція (x, y) => x.price - y.price сортує за зростанням ціни, а y.price - x.price за спаданням (різниця: від'ємна — x раніше, додатна — x пізніше).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const goods = [{ title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Сік\", price: 60 }];\n2. Рядок: const cheapFirst = goods.slice().sort((x, y) => x.price - y.price);\n3. Рядок: const expensiveFirst = goods.slice().sort((x, y) => y.price - x.price);\n4. Рядки: console.log(cheapFirst); console.log(expensiveFirst); console.log(goods);\n5. Запусти. goods лишається в початковому порядку.\n\nПриклад тієї самої форми:\nconst a = [{ v: 3 }, { v: 1 }];\nconsole.log(a.slice().sort((x, y) => x.v - y.v));",
           "starter": "// Твій код тут",
           "example": "const a = [{ v: 3 }, { v: 1 }];\nconsole.log(a.slice().sort((x, y) => x.v - y.v));"
         },
         {
           "id": "5-12-2",
           "level": "Середнє",
-          "description": "За текстом.\n1. Оголоси const масив people: { name: \"Богдан\", age: 25 }, { name: \"Аня\", age: 31 }, { name: \"Віка\", age: 19 }.\n2. Відсортуй копію за ім'ям (localeCompare).\n3. Відсортуй копію за віком від старшого до молодшого.\n4. Виведи назви в порядку обох сортувань через map. Передбач у коментарі до запуску.",
+          "description": "За текстом.\nНагадую: для тексту різницю не віднімеш. Порівняння рядків: x.name.localeCompare(y.name) (за алфавітом). Копію робимо через slice(), щоб не змінити оригінал.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const people = [{ name: \"Богдан\", age: 25 }, { name: \"Аня\", age: 31 }, { name: \"Віка\", age: 19 }];\n2. Рядок: const byName = people.slice().sort((x, y) => x.name.localeCompare(y.name));\n3. Рядок: const byAge = people.slice().sort((x, y) => y.age - x.age); (від старшого до молодшого).\n4. НЕ запускай. Коментарем запиши, в якому порядку підуть імена в обох випадках.\n5. Рядки: console.log(byName.map(p => p.name)); і console.log(byAge.map(p => p.name));\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [{ n: 'б' }, { n: 'а' }];\nconsole.log(a.slice().sort((x, y) => x.n.localeCompare(y.n)).map(o => o.n));",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'б' }, { n: 'а' }];\nconsole.log(a.slice().sort((x, y) => x.n.localeCompare(y.n)).map(o => o.n));"
         },
@@ -346,7 +346,7 @@
         {
           "id": "5-13-1",
           "level": "Легке",
-          "description": "filter + map.\n1. Оголоси const масив goods: { title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }, { title: \"Сік\", price: 60 }.\n2. Одним ланцюжком отримай назви товарів дорожчих за 100.\n3. Виведи.",
+          "description": "filter + map.\nЩо робимо: ланцюжок: спершу відфільтрували, потім з результату взяли лише назви.\nНагадую: після filter одразу ставимо крапку і пишемо map: масив.filter(...).map(...).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const goods = [{ title: \"Чай\", price: 80 }, { title: \"Кава\", price: 150 }, { title: \"Какао\", price: 110 }, { title: \"Сік\", price: 60 }];\n2. Рядок: const names = goods.filter(g => g.price > 100).map(g => g.title);\n3. Рядок: console.log(names);\n4. Запусти. Має бути [Кава, Какао].\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x', v: 1 }, { n: 'y', v: 9 }];\nconsole.log(a.filter(o => o.v > 5).map(o => o.n));",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x', v: 1 }, { n: 'y', v: 9 }];\nconsole.log(a.filter(o => o.v > 5).map(o => o.n));"
         },
@@ -374,7 +374,7 @@
         {
           "id": "5-14-1",
           "level": "Легка",
-          "description": "Оцінки.\n1. Оголоси const масив marks: 5, 3, 4, 2, 5, 4.\n2. Виведи тільки позитивні (>= 3).\n3. Виведи суму всіх.\n4. Виведи середнє.\n5. Виведи масив, де кожна оцінка збільшена на 1, але не більше 5.",
+          "description": "Оцінки.\nЩо робимо: усе вивчене в одному: filter, forEach (або цикл), map.\nНагадую: середнє = сума / кількість. Math.min(a, b) повертає менше з двох.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const marks = [5, 3, 4, 2, 5, 4];\n2. Рядок: console.log(marks.filter(m => m >= 3)); Має бути [5, 3, 4, 5, 4].\n3. Рядок: let sum = 0; потім marks.forEach(m => { sum += m; }); потім console.log(sum); Має бути 23.\n4. Рядок: console.log(sum / marks.length); Середнє (3.8333333333333335).\n5. Рядок: console.log(marks.map(m => Math.min(m + 1, 5))); (кожна +1, але не більше 5). Має бути [5, 4, 5, 3, 5, 5].\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [1, 5];\nconsole.log(a.map(n => Math.min(n + 1, 5)));   // 2, 5",
           "starter": "// Твій код тут",
           "example": "const a = [1, 5];\nconsole.log(a.map(n => Math.min(n + 1, 5)));   // 2, 5"
         },
