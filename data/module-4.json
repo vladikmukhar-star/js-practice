@@ -10,21 +10,21 @@
         {
           "id": "4-1-1",
           "level": "Легке",
-          "description": "Картка студента.\n1. Оголоси через const об'єкт student з ключами name (\"Олена\"), age (19), isActive (true).\n2. Виведи student.\n3. Виведи окремо name, age та isActive через крапку.",
+          "description": "Картка студента.\nЩо робимо: збираємо дані про одну людину в одну «коробку з підписаними кишенями» (об'єкт).\nНагадую: об'єкт пишеться у фігурних дужках. Усередині пари «ключ: значення» через кому. Щоб дістати одне значення: об'єкт.ключ.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const student = { name: \"Олена\", age: 19, isActive: true };\n2. Рядок: console.log(student); (виведе весь об'єкт).\n3. Рядок: console.log(student.name);\n4. Рядок: console.log(student.age);\n5. Рядок: console.log(student.isActive);\n6. Запусти. Спершу весь об'єкт, потім Олена, 19, true.\n\nПриклад тієї самої форми:\nconst car = { brand: 'Audi', year: 2018 };\nconsole.log(car);         // весь об'єкт\nconsole.log(car.brand);   // Audi",
           "starter": "// Твій код тут",
           "example": "const car = { brand: 'Audi', year: 2018 };\nconsole.log(car.brand);   // Audi\nconsole.log(car);"
         },
         {
           "id": "4-1-2",
           "level": "Середнє",
-          "description": "Товар у магазині.\n1. Оголоси через const об'єкт product з ключами title (\"Кава\"), price (150), inStock (true), weight (250).\n2. Виведи рядок через шаблонний рядок у форматі: \"Кава коштує 150 грн\" (значення бери з об'єкта).\n3. Виведи product.discount і запиши в коментарі, що отримав і чому.\n4. Виведи суму price + weight.",
+          "description": "Товар у магазині.\nНагадую: значення з об'єкта вставляється в текст через ${}, у косих лапках (бектіках). Якщо такого ключа в об'єкті немає, отримаєш undefined («нічого»), помилки не буде.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const product = { title: \"Кава\", price: 150, inStock: true, weight: 250 };\n2. Рядок: console.log(`${product.title} коштує ${product.price} грн`); Має вивести: Кава коштує 150 грн.\n3. Рядок: console.log(product.discount); Ключа discount немає. Біля рядка коментарем допиши, що вийшло і чому.\n4. Рядок: console.log(product.price + product.weight); Два числа, тож додасться: 400.\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst pet = { name: 'Рекс', age: 3 };\nconsole.log(`${pet.name}, ${pet.age} роки`);   // Рекс, 3 роки\nconsole.log(pet.color);                         // undefined",
           "starter": "// Твій код тут",
           "example": "const pet = { name: 'Рекс', age: 3 };\nconsole.log(`${pet.name}, ${pet.age} роки`);   // Рекс, 3 роки\nconsole.log(pet.color);                         // undefined"
         },
         {
           "id": "4-1-3",
           "level": "Складніше",
-          "description": "Передбач, потім перевір: що виведе.\n1. Скопіюй код.\n2. Не запускаючи, запиши в коментарі передбачення для: info.a + info.b, info.c, info.a + info.c.\n3. Напиши console.log для кожного сам.\n4. Запусти і порівняй.",
+          "description": "Передбач, потім перевір: що виведе.\nНагадую: число + число додає. Число + текст склеює (текст у лапках).\n1. Скопіюй код нижче в редактор.\n2. НЕ запускай. Під «Мої передбачення» запиши, що виведуть три вирази: info.a + info.b, info.c, info.a + info.c.\n3. Нижче напиши три рядки console.log, по одному на кожен вираз. Приклад першого: console.log(info.a + info.b);\n4. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst o = { x: 1, y: '2' };\nconsole.log(o.x + o.y);   // 12 (число + текст склеюються)",
           "starter": "const info = { a: 5, b: 10, c: '7' };\n\n// Мої передбачення:\n\n",
           "example": "const o = { x: 1, y: '2' };\nconsole.log(o.x + o.y);   // 12 (число + рядок)"
         }
@@ -38,21 +38,21 @@
         {
           "id": "4-2-1",
           "level": "Легке",
-          "description": "Адреса.\n1. Оголоси через const об'єкт person: name \"Іван\", contacts — об'єкт з email \"ivan@mail.com\" та phone \"12345\".\n2. Виведи person.contacts.\n3. Виведи окремо email і phone.",
+          "description": "Адреса.\nЩо робимо: об'єкт усередині іншого об'єкта. Щоб дістатись до внутрішнього значення, йдемо по крапках: person.contacts.email.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const person = { name: \"Іван\", contacts: { email: \"ivan@mail.com\", phone: \"12345\" } };\n   Тут contacts — це ключ, значення якого теж об'єкт.\n2. Рядок: console.log(person.contacts);\n3. Рядок: console.log(person.contacts.email);\n4. Рядок: console.log(person.contacts.phone);\n5. Запусти. Спершу внутрішній об'єкт, потім ivan@mail.com, потім 12345.\n\nПриклад тієї самої форми:\nconst o = { n: 1, inner: { k: 'v' } };\nconsole.log(o.inner.k);   // v",
           "starter": "// Твій код тут",
           "example": "const o = { n: 1, inner: { k: 'v' } };\nconsole.log(o.inner.k);   // v"
         },
         {
           "id": "4-2-2",
           "level": "Середнє",
-          "description": "Три рівні.\n1. Оголоси через const об'єкт company: title \"Дім\", office — об'єкт з city \"Київ\" і floor — об'єкт з number 5 та rooms 12.\n2. Виведи city.\n3. Виведи номер поверху.\n4. Виведи рядок: \"Дім, Київ, поверх 5\" з даних об'єкта.",
+          "description": "Три рівні.\nЩо робимо: об'єкт в об'єкті в об'єкті. Дістаємо значення по ланцюжку крапок, щоразу заходячи на рівень глибше.\nПиши так, щоб усе вмістилось в один const (можна на кількох рядках):\n1. const company = { title: \"Дім\", office: { city: \"Київ\", floor: { number: 5, rooms: 12 } } };\n   Три рівні: company → office → floor.\n2. Рядок: console.log(company.office.city);\n3. Рядок: console.log(company.office.floor.number);\n4. Рядок: console.log(`${company.title}, ${company.office.city}, поверх ${company.office.floor.number}`); Косі лапки (бектіки). Має вивести: Дім, Київ, поверх 5.\n5. Запусти і порівняй: Київ, 5, Дім, Київ, поверх 5.\n\nПриклад тієї самої форми:\nconst a = { b: { c: { d: 'глибоко' } } };\nconsole.log(a.b.c.d);   // глибоко",
           "starter": "// Твій код тут",
           "example": "const a = { b: { c: { d: 'глибоко' } } };\nconsole.log(a.b.c.d);   // глибоко"
         },
         {
           "id": "4-2-3",
           "level": "Складніше",
-          "description": "Передбач, потім перевір: помилка.\n1. Скопіюй код.\n2. Напиши console.log для order.customer.name та order.customer.address.city, запиши передбачення.\n3. Напиши console.log для order.delivery.city. Запиши, що буде і чому.\n4. Запусти. Перепиши текст помилки в коментар.",
+          "description": "Передбач, потім перевір: помилка.\nНагадую: якщо взяти ключ, якого немає, вийде undefined. Але якщо дістатись всередину цього undefined (ще одна крапка), буде помилка.\n1. Скопіюй код нижче в редактор.\n2. Нижче напиши два рядки: console.log(order.customer.name); і console.log(order.customer.address.city); Перед запуском запиши коментарем, що виведуть.\n3. Потім напиши рядок: console.log(order.delivery.city); Запиши коментарем, що, на твою думку, буде і чому. Ключа delivery в order немає.\n4. Запусти. Перші два спрацюють, третій дасть червону помилку. Скопіюй текст помилки в коментар.\n\nПриклад тієї самої форми:\nconst o = { x: { y: 1 } };\nconsole.log(o.x.y);   // 1\n// console.log(o.z.y);  // помилка, бо o.z це undefined",
           "starter": "const order = {\n  id: 7,\n  customer: { name: 'Марта', address: { city: 'Одеса' } },\n};\n\n// Мої передбачення:\n\n",
           "example": "const o = { x: { y: 1 } };\nconsole.log(o.x.y);   // 1\n// console.log(o.z.y);  // TypeError, бо o.z це undefined"
         }
@@ -66,14 +66,14 @@
         {
           "id": "4-3-1",
           "level": "Легке",
-          "description": "Два способи.\n1. Оголоси const об'єкт phone: brand \"Nokia\", model \"3310\".\n2. Виведи brand крапкою.\n3. Виведи model через квадратні дужки з рядком.",
+          "description": "Два способи.\nЩо робимо: дістаємо значення з об'єкта двома способами: через крапку і через квадратні дужки з назвою в лапках.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const phone = { brand: \"Nokia\", model: \"3310\" };\n2. Рядок: console.log(phone.brand); (через крапку).\n3. Рядок: console.log(phone[\"model\"]); (через квадратні дужки, назва ключа в лапках).\n4. Запусти. Має бути Nokia, 3310.\n\nПриклад тієї самої форми:\nconst t = { a: 1 };\nconsole.log(t.a, t['a']);   // 1 1",
           "starter": "// Твій код тут",
           "example": "const t = { a: 1 };\nconsole.log(t.a, t['a']);   // 1 1"
         },
         {
           "id": "4-3-2",
           "level": "Середнє",
-          "description": "Ключ у змінній.\n1. Оголоси const об'єкт scores: anna 90, bob 75, vika 60.\n2. Оголоси const змінну who зі значенням \"bob\".\n3. Виведи scores[who].\n4. Виведи scores.who і запиши в коментарі, що вийшло і чому.\n5. Зміни who на \"vika\" і виведи ще раз scores[who].",
+          "description": "Ключ у змінній.\nЩо робимо: назву ключа тримаємо в змінній. Тоді крапка не працює, бо вона шукає ключ з буквальною назвою. Працюють тільки квадратні дужки: scores[who].\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const scores = { anna: 90, bob: 75, vika: 60 };\n2. Рядок: const who = \"bob\";\n3. Рядок: console.log(scores[who]); (бере те, що лежить у who, тобто bob: 75).\n4. Рядок: console.log(scores.who); (шукає ключ з назвою \"who\", його немає). Біля рядка коментарем допиши, що вийшло і чому.\n5. Рядок: who = \"vika\"; Тут буде помилка, бо who це const! Тому в рядку 2 пиши let who = \"bob\"; і тоді who = \"vika\" працює.\n6. Рядок: console.log(scores[who]); Має вивести 60.\n7. Запусти. Очікується: 75, undefined, 60.\n\nПриклад тієї самої форми:\nconst age = { max: 20, ira: 25 };\nlet key = 'ira';\nconsole.log(age[key]);   // 25\nconsole.log(age.key);    // undefined",
           "starter": "// Твій код тут",
           "example": "const age = { max: 20, ira: 25 };\nconst key = 'ira';\nconsole.log(age[key]);   // 25\nconsole.log(age.key);    // undefined"
         },
@@ -94,21 +94,21 @@
         {
           "id": "4-4-1",
           "level": "Легке",
-          "description": "Оновлення профілю.\n1. Оголоси const об'єкт profile: nick \"max\", level 1.\n2. Зміни nick на \"maxim\".\n3. Зміни level на 2.\n4. Виведи об'єкт.",
+          "description": "Оновлення профілю.\nНагадую: щоб змінити значення, пиши об'єкт.ключ = нове значення. Сам об'єкт при цьому const, бо ми міняємо його вміст, а не коробку.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const profile = { nick: \"max\", level: 1 };\n2. Рядок: profile.nick = \"maxim\";\n3. Рядок: profile.level = 2;\n4. Рядок: console.log(profile);\n5. Запусти. Має вивести об'єкт з nick: maxim і level: 2.\n\nПриклад тієї самої форми:\nconst o = { v: 1 };\no.v = 5;\nconsole.log(o);   // v: 5",
           "starter": "// Твій код тут",
           "example": "const o = { v: 1 };\no.v = 5;\nconsole.log(o);   // v: 5"
         },
         {
           "id": "4-4-2",
           "level": "Середнє",
-          "description": "Гра.\n1. Оголоси const об'єкт hero: name \"Лев\", hp 100, gold 0.\n2. Герой отримав удар: відніми від hp 30 (через -=).\n3. Герой знайшов скарб: додай до gold 50.\n4. Герой отримав ще один удар на 80: відніми.\n5. Виведи об'єкт. Запиши в коментарі, що очікуєш (hp може стати мінусовим, так і лишай).",
+          "description": "Гра.\nНагадую: -= віднімає від числа в ключі: hero.hp -= 30 те саме, що hero.hp = hero.hp - 30. += додає.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const hero = { name: \"Лев\", hp: 100, gold: 0 };\n2. Рядок: hero.hp -= 30; (герой отримав удар).\n3. Рядок: hero.gold += 50; (знайшов скарб).\n4. Рядок: hero.hp -= 80; (ще один удар; hp стане мінусовим, 100 - 30 - 80 = -10, так і лишай).\n5. НЕ запускай. Коментарем запиши, що очікуєш в об'єкті.\n6. Рядок: console.log(hero);\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst p = { coins: 10 };\np.coins *= 3;\np.coins -= 5;\nconsole.log(p.coins);   // 25",
           "starter": "// Твій код тут",
           "example": "const p = { coins: 10 };\np.coins *= 3;\np.coins -= 5;\nconsole.log(p.coins);   // 25"
         },
         {
           "id": "4-4-3",
           "level": "Складніше",
-          "description": "Передбач, потім перевір: const.\n1. Оголоси const об'єкт settings: theme \"light\", size 14.\n2. Зміни theme на \"dark\" і виведи об'єкт.\n3. Спробуй зробити settings = { theme: \"blue\" }. Перепиши помилку в коментар.\n4. Коментарем поясни, чому п.2 спрацював, а п.3 ні.",
+          "description": "Передбач, потім перевір: const.\nНагадую: const забороняє підмінювати саму змінну на інший об'єкт, але змінювати ключі всередині дозволено.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const settings = { theme: \"light\", size: 14 };\n2. Рядок: settings.theme = \"dark\"; і ще рядок console.log(settings);\n3. Рядок: settings = { theme: \"blue\" }; Це спроба підмінити весь об'єкт.\n4. Запусти. Вилізе червона помилка. Скопіюй її текст коментарем.\n5. Коментарем поясни: чому п.2 спрацював, а п.3 ні (одне речення).\n\nПриклад тієї самої форми:\nconst o = { a: 1 };\no.a = 2;       // можна\n// o = { a: 3 };   // помилка",
           "starter": "// Твій код тут",
           "example": "const o = { a: 1 };\no.a = 2;       // можна\n// o = { a: 3 };   // TypeError"
         }
@@ -122,14 +122,14 @@
         {
           "id": "4-5-1",
           "level": "Легке",
-          "description": "Розширення картки.\n1. Оголоси const порожній об'єкт card = {}.\n2. Додай через крапку title \"Задача\".\n3. Додай через квадратні дужки done false.\n4. Виведи card.",
+          "description": "Розширення картки.\nЩо робимо: починаємо з порожнього об'єкта і додаємо в нього ключі двома способами.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const card = {}; (порожній об'єкт).\n2. Рядок: card.title = \"Задача\"; (додали ключ через крапку).\n3. Рядок: card[\"done\"] = false; (додали ключ через квадратні дужки).\n4. Рядок: console.log(card);\n5. Запусти. Має бути title: Задача, done: false.\n\nПриклад тієї самої форми:\nconst o = {};\no.a = 1;\no['b'] = 2;\nconsole.log(o);   // a: 1, b: 2",
           "starter": "// Твій код тут",
           "example": "const o = {};\no.a = 1;\no['b'] = 2;\nconsole.log(o);   // a, b"
         },
         {
           "id": "4-5-2",
           "level": "Середнє",
-          "description": "Реєстрація.\n1. Оголоси const об'єкт user: name \"Тоня\".\n2. Додай email \"t@mail.com\" і role \"guest\".\n3. Виведи 'email' in user та 'phone' in user.\n4. Зміни role на \"admin\".\n5. Видали email через delete.\n6. Виведи об'єкт і 'email' in user.",
+          "description": "Реєстрація.\nНагадую: 'ключ' in об'єкт — чи є такий ключ (true/false). delete об'єкт.ключ — видаляє ключ.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const user = { name: \"Тоня\" };\n2. Рядки: user.email = \"t@mail.com\"; і user.role = \"guest\";\n3. Рядки: console.log('email' in user); і console.log('phone' in user);\n4. Рядок: user.role = \"admin\";\n5. Рядок: delete user.email;\n6. Рядки: console.log(user); і console.log('email' in user);\n7. Запусти. Очікується: true, false, об'єкт {name: Тоня, role: admin}, false.\n\nПриклад тієї самої форми:\nconst u = { n: 'x' };\nu.age = 5;\nu.age = 6;\ndelete u.n;\nconsole.log(u, 'n' in u);   // age: 6, false",
           "starter": "// Твій код тут",
           "example": "const u = { n: 'x' };\nu.age = 5;\nu.age = 6;\ndelete u.n;\nconsole.log(u, 'n' in u);   // age 6, false"
         },
@@ -150,14 +150,14 @@
         {
           "id": "4-6-1",
           "level": "Легке",
-          "description": "Коротко.\n1. Оголоси const title = \"Книга\" та const pages = 200.\n2. Створи const об'єкт book: з цими двома ключами, використавши короткий запис.\n3. Виведи book.",
+          "description": "Коротко.\nНагадую: якщо назва змінної збігається з назвою ключа, можна писати лише раз: { title, pages } замість { title: title, pages: pages }.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const title = \"Книга\"; і const pages = 200;\n2. Рядок: const book = { title, pages }; (короткий запис: ключ title зі значенням зі змінної title, і так само pages).\n3. Рядок: console.log(book);\n4. Запусти. Має бути title: Книга, pages: 200.\n\nПриклад тієї самої форми:\nconst a = 1;\nconst b = 'two';\nconsole.log({ a, b });   // a: 1, b: two",
           "starter": "// Твій код тут",
           "example": "const a = 1;\nconst b = 'two';\nconsole.log({ a, b });   // a: 1, b: two"
         },
         {
           "id": "4-6-2",
           "level": "Середнє",
-          "description": "Функція створює об'єкт.\n1. Оголоси функцію createUser(name, age), яка повертає об'єкт з name та age (короткий запис).\n2. Виклич двічі: createUser(\"Ася\", 22) і createUser(\"Боря\", 31), результати зберіж у const user1, user2.\n3. Виведи обидва.\n4. Виведи user1.age + user2.age.",
+          "description": "Функція створює об'єкт.\nНагадую: return може повертати й об'єкт. Короткий запис { name, age } бере значення з параметрів з такою самою назвою.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function createUser(name, age) { return { name, age }; }\n2. Під нею: const user1 = createUser(\"Ася\", 22);\n3. Ще рядок: const user2 = createUser(\"Боря\", 31);\n4. Рядки: console.log(user1); і console.log(user2);\n5. Рядок: console.log(user1.age + user2.age); Має бути 53.\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction createPoint(x, y) {\n  return { x, y };\n}\nconsole.log(createPoint(3, 4));   // x: 3, y: 4",
           "starter": "// Твій код тут",
           "example": "function createPoint(x, y) {\n  return { x, y };\n}\nconsole.log(createPoint(3, 4));   // x: 3, y: 4"
         },
@@ -178,21 +178,21 @@
         {
           "id": "4-7-1",
           "level": "Легке",
-          "description": "Ключ із змінної.\n1. Оголоси const key = \"language\".\n2. Створи const об'єкт settings, в якому ключ береться з key, а значення \"uk\".\n3. Виведи settings.",
+          "description": "Ключ із змінної.\nНагадую: щоб ключ у об'єкті брався зі змінної, його пишуть у квадратних дужках: { [key]: значення }. Без дужок ключ буде називатися буквально \"key\".\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const key = \"language\";\n2. Рядок: const settings = { [key]: \"uk\" };\n3. Рядок: console.log(settings);\n4. Запусти. Має бути language: uk.\n\nПриклад тієї самої форми:\nconst k = 'size';\nconsole.log({ [k]: 42 });   // size: 42",
           "starter": "// Твій код тут",
           "example": "const k = 'size';\nconsole.log({ [k]: 42 });   // size: 42"
         },
         {
           "id": "4-7-2",
           "level": "Середнє",
-          "description": "Функція-конструктор пар.\n1. Оголоси функцію makePair(key, value), яка повертає об'єкт з одним ключем: назва береться з key, значення з value.\n2. Виведи makePair(\"age\", 25) і makePair(\"city\", \"Київ\").\n3. Виведи, чим відрізняється результат від { key: value } (запиши в коментарі, що вийде при такому записі).",
+          "description": "Функція-конструктор пар.\nЩо робимо: функція будує об'єкт з одним ключем, назву якого їй передають.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function makePair(key, value) { return { [key]: value }; } Квадратні дужки навколо key: назва береться зі змінної.\n2. Рядки: console.log(makePair(\"age\", 25)); і console.log(makePair(\"city\", \"Київ\"));\n3. Запусти. Очікується age: 25 і city: Київ.\n4. Коментарем запиши: що вийшло б, якби в функції написати { key: value } без квадратних дужок.\n\nПриклад тієї самої форми:\nfunction one(k, v) {\n  return { [k]: v };\n}\nconsole.log(one('x', 1));   // x: 1",
           "starter": "// Твій код тут",
           "example": "function one(k, v) {\n  return { [k]: v };\n}\nconsole.log(one('x', 1));   // x: 1"
         },
         {
           "id": "4-7-3",
           "level": "Складніше",
-          "description": "Ключі з префіксом.\n1. Оголоси const prefix = \"user_\".\n2. Створи const об'єкт data з ключами: prefix + \"id\" (значення 1) та prefix + \"name\" (значення \"Дана\").\n3. Виведи data.\n4. Виведи data.user_id та data[prefix + \"name\"].\n5. Не запускаючи, запиши в коментарі, що буде в data.",
+          "description": "Ключі з префіксом.\nНагадую: у квадратних дужках можна склеювати: [prefix + \"id\"] дасть ключ user_id.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const prefix = \"user_\";\n2. Рядок: const data = { [prefix + \"id\"]: 1, [prefix + \"name\"]: \"Дана\" };\n3. НЕ запускай. Коментарем запиши, що буде в data (які ключі).\n4. Рядок: console.log(data);\n5. Рядок: console.log(data.user_id);\n6. Рядок: console.log(data[prefix + \"name\"]);\n7. Запусти і порівняй: об'єкт, 1, Дана.\n\nПриклад тієї самої форми:\nconst p = 'item_';\nconst o = { [p + 'a']: 1, [p + 'b']: 2 };\nconsole.log(o.item_a, o[p + 'b']);   // 1 2",
           "starter": "// Твій код тут",
           "example": "const p = 'item_';\nconst o = { [p + 'a']: 1, [p + 'b']: 2 };\nconsole.log(o.item_a, o[p + 'b']);   // 1 2"
         }
@@ -206,14 +206,14 @@
         {
           "id": "4-8-1",
           "level": "Легке",
-          "description": "Перелік.\n1. Оголоси const об'єкт fruits: apple 5, pear 3, plum 8.\n2. Виведи Object.keys(fruits).\n3. Виведи Object.values(fruits).\n4. Виведи кількість ключів.",
+          "description": "Перелік.\nНагадую: Object.keys(об'єкт) — масив усіх ключів. Object.values(об'єкт) — масив усіх значень. У масиву є .length — скільки елементів.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const fruits = { apple: 5, pear: 3, plum: 8 };\n2. Рядок: console.log(Object.keys(fruits));\n3. Рядок: console.log(Object.values(fruits));\n4. Рядок: console.log(Object.keys(fruits).length); (скільки ключів).\n5. Запусти. Очікується [apple, pear, plum], [5, 3, 8], 3.\n\nПриклад тієї самої форми:\nconst o = { x: 1, y: 2 };\nconsole.log(Object.keys(o));     // x, y\nconsole.log(Object.values(o));   // 1, 2",
           "starter": "// Твій код тут",
           "example": "const o = { x: 1, y: 2 };\nconsole.log(Object.keys(o), Object.values(o));"
         },
         {
           "id": "4-8-2",
           "level": "Середнє",
-          "description": "Сума і перебір.\n1. Оголоси const об'єкт sales: mon 120, tue 90, wed 200, thu 150.\n2. У for...of по Object.values(sales) порахуй суму і виведи.\n3. У for...of по Object.keys(sales) виведи рядки \"mon: 120\" через sales[key].\n4. Виведи Object.keys(sales).includes(\"fri\").",
+          "description": "Сума і перебір.\nЩо робимо: двічі проходимо по об'єкту: спершу складаємо значення, потім друкуємо пари «ключ: значення».\nНагадую: for (const x of масив) бере елементи по одному. Object.values дає масив значень, Object.keys масив ключів. Значення за ключем: sales[key].\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const sales = { mon: 120, tue: 90, wed: 200, thu: 150 };\n2. Рядок: let sum = 0; (коробка для суми).\n3. Цикл: for (const v of Object.values(sales)) { sum += v; } (кожне значення додається до sum).\n4. Рядок: console.log(sum); Має бути 560.\n5. Цикл: for (const key of Object.keys(sales)) { console.log(`${key}: ${sales[key]}`); } Косі лапки. Має бути mon: 120, tue: 90, wed: 200, thu: 150.\n6. Рядок: console.log(Object.keys(sales).includes(\"fri\")); Має бути false.\n\nПриклад тієї самої форми:\nconst o = { a: 1, b: 2 };\nlet t = 0;\nfor (const v of Object.values(o)) {\n  t += v;\n}\nconsole.log(t);   // 3",
           "starter": "// Твій код тут",
           "example": "const o = { a: 1, b: 2 };\nlet t = 0;\nfor (const v of Object.values(o)) {\n  t += v;\n}\nconsole.log(t);   // 3"
         },
@@ -234,7 +234,7 @@
         {
           "id": "4-9-1",
           "level": "Легке",
-          "description": "Список.\n1. Оголоси const масив cars з трьома об'єктами: { brand, year } (Audi 2015, BMW 2019, Kia 2022).\n2. Виведи cars[1].brand.\n3. У for...of виведи кожен brand.",
+          "description": "Список.\nЩо робимо: масив, у якому лежать об'єкти. Перший елемент cars[0] — об'єкт, а його ключ беремо ще однією крапкою: cars[0].brand.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const cars = [{ brand: \"Audi\", year: 2015 }, { brand: \"BMW\", year: 2019 }, { brand: \"Kia\", year: 2022 }];\n2. Рядок: console.log(cars[1].brand); Другий елемент (нумерація з 0), тобто BMW.\n3. Цикл: for (const car of cars) { console.log(car.brand); } (car — поточний об'єкт на кожному колі).\n4. Запусти. Очікується: BMW, потім Audi, BMW, Kia.\n\nПриклад тієї самої форми:\nconst a = [{ n: 'x' }, { n: 'y' }];\nfor (const o of a) {\n  console.log(o.n);   // x, y\n}",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 'x' }, { n: 'y' }];\nfor (const o of a) {\n  console.log(o.n);   // x, y\n}"
         },
@@ -248,7 +248,7 @@
         {
           "id": "4-9-3",
           "level": "Складніше",
-          "description": "Передбач.\n1. Скопіюй код.\n2. Не запускаючи, запиши в коментарі, що буде виведено кількома рядками, якщо в циклі для кожного student виводити: student.name, student.marks.length, student.marks[0].\n3. Напиши цикл і console.log сам. Запусти і порівняй.",
+          "description": "Передбач.\nЩо робимо: гадаємо, що виведе цикл по масиву об'єктів, де в кожному ще й масив.\nНагадую: student.marks — масив, у нього є .length і перший елемент [0].\n1. Скопіюй код нижче в редактор.\n2. НЕ запускай. Під «Мої передбачення» запиши, що виведеться для кожного студента на трьох рядках: name, кількість оцінок, перша оцінка.\n3. Напиши цикл: for (const student of students) { } — всередині { } три console.log: student.name, student.marks.length, student.marks[0].\n4. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = [{ id: 1, tags: ['x', 'y'] }];\nfor (const o of a) {\n  console.log(o.id, o.tags.length, o.tags[0]);   // 1 2 x\n}",
           "starter": "const students = [\n  { name: 'Ася', marks: [5, 4, 5] },\n  { name: 'Борис', marks: [3] },\n  { name: 'Віка', marks: [] },\n];\n\n// Мої передбачення:\n\n",
           "example": "const a = [{ id: 1, tags: ['x', 'y'] }];\nfor (const o of a) {\n  console.log(o.id, o.tags.length, o.tags[0]);   // 1 2 x\n}"
         }
@@ -262,7 +262,7 @@
         {
           "id": "4-10-1",
           "level": "Легке",
-          "description": "Знайти за ім'ям.\n1. Оголоси const масив people: { name: \"Аня\", age: 20 }, { name: \"Богдан\", age: 25 }, { name: \"Віка\", age: 30 }.\n2. Оголоси функцію findByName(list, name), що повертає об'єкт із збігом name, або null.\n3. Виведи findByName(people, \"Віка\") і findByName(people, \"Зоя\").",
+          "description": "Знайти за ім'ям.\nЩо робимо: функція шукає в масиві об'єктів потрібного за ім'ям. Знайшла — повертає об'єкт, ні — null («нічого»).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const people = [{ name: \"Аня\", age: 20 }, { name: \"Богдан\", age: 25 }, { name: \"Віка\", age: 30 }];\n2. Функція: function findByName(list, name) { } (list — масив, name — що шукаємо).\n3. ВСЕРЕДИНІ { }: for (const p of list) { if (p.name === name) { return p; } } (return виходить з функції одразу, як тільки знайшли).\n4. ВСЕРЕДИНІ { } ПІСЛЯ циклу: return null; (дійшли сюди, тільки якщо нікого не знайшли).\n5. Під функцією, поза { }: console.log(findByName(people, \"Віка\")); і console.log(findByName(people, \"Зоя\"));\n6. Запусти. Очікується: об'єкт Віки, і null.\n\nПриклад тієї самої форми:\nconst a = [{ k: 1 }, { k: 2 }];\nfunction byK(list, k) {\n  for (const o of list) {\n    if (o.k === k) return o;\n  }\n  return null;\n}\nconsole.log(byK(a, 2), byK(a, 5));",
           "starter": "// Твій код тут",
           "example": "const a = [{ k: 1 }, { k: 2 }];\nfunction byK(list, k) {\n  for (const o of list) {\n    if (o.k === k) return o;\n  }\n  return null;\n}\nconsole.log(byK(a, 2), byK(a, 5));"
         },
@@ -290,21 +290,21 @@
         {
           "id": "4-11-1",
           "level": "Легке",
-          "description": "Перший метод.\n1. Оголоси const об'єкт robot з ключем name \"R2\" та методом sayHi, що виводить \"Привіт!\".\n2. Виклич robot.sayHi().\n3. Виклич ще раз двічі.",
+          "description": "Перший метод.\nЩо робимо: функція всередині об'єкта називається методом. Викликається з дужками: robot.sayHi().\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const robot = { name: \"R2\", sayHi() { console.log(\"Привіт!\"); } };\n   sayHi() { ... } — це і є метод: ім'я, дужки, тіло в { }.\n2. Рядок: robot.sayHi();\n3. Ще два рядки: robot.sayHi(); robot.sayHi();\n4. Запусти. Має бути три рази Привіт!\n\nПриклад тієї самої форми:\nconst cat = {\n  meow() { console.log('Няв'); },\n};\ncat.meow();   // Няв",
           "starter": "// Твій код тут",
           "example": "const cat = {\n  meow() { console.log('Няв'); },\n};\ncat.meow();   // Няв"
         },
         {
           "id": "4-11-2",
           "level": "Середнє",
-          "description": "Калькулятор.\n1. Оголоси const об'єкт calc з методами: sum(a, b), minus(a, b), mul(a, b), що повертають результат.\n2. Виведи calc.sum(10, 5), calc.minus(10, 5), calc.mul(10, 5).\n3. Виведи calc.sum(calc.mul(2, 3), calc.minus(9, 4)). Запиши в коментарі до запуску очікуване число.",
+          "description": "Калькулятор.\nЩо робимо: об'єкт з трьома методами, які повертають результат.\nПиши в порожньому редакторі зверху вниз.\n1. Створи const calc = { } з трьома методами (через кому):\n   sum(a, b) { return a + b; },\n   minus(a, b) { return a - b; },\n   mul(a, b) { return a * b; }\n2. Рядки: console.log(calc.sum(10, 5)); console.log(calc.minus(10, 5)); console.log(calc.mul(10, 5)); Очікується 15, 5, 50.\n3. НЕ запускай останній крок. Спершу запиши коментарем, що виведе: console.log(calc.sum(calc.mul(2, 3), calc.minus(9, 4))); Підказка: спершу рахується те, що в дужках.\n4. Додай цей рядок, запусти і порівняй. Має бути 11.\n\nПриклад тієї самої форми:\nconst m = {\n  half(n) { return n / 2; },\n  neg(n) { return -n; },\n};\nconsole.log(m.half(m.neg(10)));   // -5",
           "starter": "// Твій код тут",
           "example": "const m = {\n  half(n) { return n / 2; },\n  neg(n) { return -n; },\n};\nconsole.log(m.half(m.neg(10)));   // -5"
         },
         {
           "id": "4-11-3",
           "level": "Складніше",
-          "description": "Метод у масиві об'єктів.\n1. Оголоси const масив animals з двома об'єктами, кожен має name і метод speak(), що виводить звук (ключі різні: \"Мяу\", \"Гав\").\n2. У for...of викличи speak() для кожного.\n3. Виведи typeof animals[0].speak.\n4. Не запускаючи, запиши в коментарі, що виведе typeof.",
+          "description": "Метод у масиві об'єктів.\nЩо робимо: масив з двома об'єктами, у кожного свій метод speak. Викликаємо їх по черзі циклом.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const animals = [{ name: \"Кіт\", speak() { console.log(\"Мяу\"); } }, { name: \"Пес\", speak() { console.log(\"Гав\"); } }];\n2. Цикл: for (const a of animals) { a.speak(); }\n3. НЕ запускай. Коментарем запиши, що виведе console.log(typeof animals[0].speak); (typeof каже тип значення).\n4. Додай цей рядок, запусти і порівняй. Очікується: Мяу, Гав, function.\n\nПриклад тієї самої форми:\nconst a = [\n  { n: 1, run() { console.log('біг', this.n); } },\n];\nfor (const o of a) o.run();",
           "starter": "// Твій код тут",
           "example": "const a = [\n  { n: 1, run() { console.log('біг', this.n); } },\n];\nfor (const o of a) o.run();"
         }
@@ -318,14 +318,14 @@
         {
           "id": "4-12-1",
           "level": "Легке",
-          "description": "Привітання від імені.\n1. Оголоси const об'єкт user: name \"Влад\", метод greet(), що виводить `Привіт, ${this.name}`.\n2. Виклич user.greet().\n3. Зміни user.name на \"Макс\" і виклич ще раз.",
+          "description": "Привітання від імені.\nНагадую: this всередині методу — це сам об'єкт, у якого цей метод викликали. this.name — його ключ name.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const user = { name: \"Влад\", greet() { console.log(`Привіт, ${this.name}`); } };\n   Косі лапки (бектіки).\n2. Рядок: user.greet(); Має вивести Привіт, Влад.\n3. Рядок: user.name = \"Макс\";\n4. Рядок: user.greet(); Тепер Привіт, Макс.\n\nПриклад тієї самої форми:\nconst p = {\n  n: 'Ол',\n  hi() { console.log(`Я ${this.n}`); },\n};\np.hi();   // Я Ол",
           "starter": "// Твій код тут",
           "example": "const p = {\n  n: 'Ол',\n  hi() { console.log(`Я ${this.n}`); },\n};\np.hi();   // Я Ол"
         },
         {
           "id": "4-12-2",
           "level": "Середнє",
-          "description": "Лічильник.\n1. Оголоси const об'єкт counter: value 0, методи increment() (value + 1), decrement() (value - 1), reset() (value = 0), show() (виводить value).\n2. Виклич: increment тричі, show, decrement, show, reset, show.\n3. Запиши в коментарі до запуску три числа, які очікуєш.",
+          "description": "Лічильник.\nЩо робимо: об'єкт, який сам змінює свій ключ value через методи. Усередині методів звертаємось до ключа через this.value.\nПиши в порожньому редакторі зверху вниз.\n1. Створи const counter = { value: 0, ... } з чотирма методами:\n   increment() { this.value = this.value + 1; },\n   decrement() { this.value = this.value - 1; },\n   reset() { this.value = 0; },\n   show() { console.log(this.value); }\n2. Під об'єктом, поза { }, викликай по порядку: counter.increment(); тричі, counter.show(); counter.decrement(); counter.show(); counter.reset(); counter.show();\n3. Перед запуском коментарем запиши три числа, які, на твою думку, виведуться.\n4. Запусти і порівняй: 3, 2, 0.\n\nПриклад тієї самої форми:\nconst c = {\n  n: 10,\n  up() { this.n += 5; },\n  show() { console.log(this.n); },\n};\nc.up();\nc.show();   // 15",
           "starter": "// Твій код тут",
           "example": "const c = {\n  n: 10,\n  up() { this.n += 5; },\n  show() { console.log(this.n); },\n};\nc.up();\nc.show();   // 15"
         },
@@ -346,7 +346,7 @@
         {
           "id": "4-13-1",
           "level": "Легке",
-          "description": "Дві назви.\n1. Оголоси const об'єкт first: title \"Перший\", likes 0.\n2. Оголоси const second = first.\n3. Збільш second.likes на 5.\n4. Виведи first.likes і second.likes.\n5. Виведи first === second.\n6. Запиши в коментарі до запуску передбачення.",
+          "description": "Дві назви.\nЩо робимо: показуємо, що const second = first не робить копію, а дає другу назву тому самому об'єкту.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const first = { title: \"Перший\", likes: 0 };\n2. Рядок: const second = first; (не копія, а друге ім'я для того ж об'єкта).\n3. Рядок: second.likes += 5;\n4. НЕ запускай. Коментарем запиши, що виведуть три рядки з пунктів 5-6.\n5. Рядки: console.log(first.likes); і console.log(second.likes);\n6. Рядок: console.log(first === second);\n7. Запусти і порівняй: 5, 5, true.\n\nПриклад тієї самої форми:\nconst x = { k: 1 };\nconst y = x;\ny.k = 7;\nconsole.log(x.k, x === y);   // 7 true",
           "starter": "// Твій код тут",
           "example": "const x = { k: 1 };\nconst y = x;\ny.k = 7;\nconsole.log(x.k, x === y);   // 7 true"
         },
@@ -374,7 +374,7 @@
         {
           "id": "4-14-1",
           "level": "Легке",
-          "description": "Навички.\n1. Оголоси const об'єкт dev: name \"Ната\", skills — масив \"html\", \"css\".\n2. Виведи dev.skills.\n3. Виведи перший скіл.\n4. Додай \"js\" через push і виведи кількість.",
+          "description": "Навички.\nЩо робимо: об'єкт, у якому один ключ — масив.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const dev = { name: \"Ната\", skills: [\"html\", \"css\"] };\n2. Рядок: console.log(dev.skills); (весь масив).\n3. Рядок: console.log(dev.skills[0]); (перший елемент: html).\n4. Рядок: dev.skills.push(\"js\"); (додаємо \"js\" в кінець масиву).\n5. Рядок: console.log(dev.skills.length); Має бути 3.\n6. Запусти. Очікується [html, css], html, 3.\n\nПриклад тієї самої форми:\nconst o = { tags: ['a'] };\no.tags.push('b');\nconsole.log(o.tags.length);   // 2",
           "starter": "// Твій код тут",
           "example": "const o = { tags: ['a'] };\no.tags.push('b');\nconsole.log(o.tags.length);   // 2"
         },
@@ -402,14 +402,14 @@
         {
           "id": "4-15-1",
           "level": "Легке",
-          "description": "Позначити виконаним.\n1. Оголоси const масив tasks: { id: 1, title: \"Помити посуд\", done: false }, { id: 2, title: \"Купити хліб\", done: false }.\n2. Через індекс постав tasks[0].done = true.\n3. Виведи tasks.",
+          "description": "Позначити виконаним.\nНагадую: tasks[0] — перший об'єкт масиву. Щоб змінити в ньому ключ: tasks[0].done = true.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const tasks = [{ id: 1, title: \"Помити посуд\", done: false }, { id: 2, title: \"Купити хліб\", done: false }];\n2. Рядок: tasks[0].done = true;\n3. Рядок: console.log(tasks);\n4. Запусти. У першого done: true, у другого false.\n\nПриклад тієї самої форми:\nconst a = [{ n: 1, ok: false }];\na[0].ok = true;\nconsole.log(a);",
           "starter": "// Твій код тут",
           "example": "const a = [{ n: 1, ok: false }];\na[0].ok = true;\nconsole.log(a);"
         },
         {
           "id": "4-15-2",
           "level": "Середнє",
-          "description": "Функція оновлення.\n1. Масив users: { id: 1, name: \"Ася\", age: 20 }, { id: 2, name: \"Ігор\", age: 25 }, { id: 3, name: \"Ліна\", age: 30 }.\n2. Функція birthday(list, id): знаходить користувача за id і збільшує age на 1. Якщо не знайшла, виводить \"Немає такого\".\n3. Виклич birthday(users, 2), birthday(users, 9).\n4. Виведи users.",
+          "description": "Функція оновлення.\nЩо робимо: функція шукає користувача за id і збільшує його age на 1. Не знайшла — друкує «Немає такого».\nНагадую: return без значення просто виходить з функції.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const users = [{ id: 1, name: \"Ася\", age: 20 }, { id: 2, name: \"Ігор\", age: 25 }, { id: 3, name: \"Ліна\", age: 30 }];\n2. Функція: function birthday(list, id) { }\n3. ВСЕРЕДИНІ { }: for (const u of list) { if (u.id === id) { u.age += 1; return; } } (знайшли, збільшили, вийшли).\n4. ВСЕРЕДИНІ { } ПІСЛЯ циклу: console.log(\"Немає такого\"); (сюди дійдемо, тільки якщо нікого не знайшли).\n5. Під функцією: birthday(users, 2); і birthday(users, 9);\n6. Рядок: console.log(users);\n7. Запусти. Очікується: Немає такого, і масив, де в Ігоря age 26.\n\nПриклад тієї самої форми:\nfunction raise(list, id) {\n  for (const o of list) {\n    if (o.id === id) {\n      o.pay += 100;\n      return;\n    }\n  }\n  console.log('нема');\n}\nconst w = [{ id: 1, pay: 500 }];\nraise(w, 1);\nraise(w, 5);\nconsole.log(w);   // нема, і pay: 600",
           "starter": "// Твій код тут",
           "example": "function raise(list, id) {\n  for (const o of list) {\n    if (o.id === id) {\n      o.pay += 100;\n      return;\n    }\n  }\n  console.log('нема');\n}\nconst w = [{ id: 1, pay: 500 }];\nraise(w, 1);\nraise(w, 5);\nconsole.log(w);   // pay: 600, а перед тим 'нема'"
         },
@@ -430,7 +430,7 @@
         {
           "id": "4-16-1",
           "level": "Легка",
-          "description": "Профіль.\n1. Оголоси const об'єкт profile: name \"Влад\", city \"Відень\", skills — масив \"html\", \"css\", \"js\".\n2. Додай ключ age зі значенням 30 (твій).\n3. Додай у skills \"git\".\n4. Виведи рядок: \"Влад з Відня знає 4 технології\" (значення з об'єкта).\n5. Видали ключ age і виведи 'age' in profile.",
+          "description": "Профіль.\nЩо робимо: збираємо все вивчене разом: об'єкт, масив у ньому, додавання, видалення, рядок із значень.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const profile = { name: \"Влад\", city: \"Відень\", skills: [\"html\", \"css\", \"js\"] };\n2. Рядок: profile.age = 30; (додаємо ключ age).\n3. Рядок: profile.skills.push(\"git\"); (додаємо елемент у масив всередині).\n4. Рядок: console.log(`${profile.name} з ${profile.city} знає ${profile.skills.length} технології`); Косі лапки. Має вийти: Влад з Відня знає 4 технології.\n5. Рядок: delete profile.age; (видаляємо ключ).\n6. Рядок: console.log('age' in profile); Має бути false.\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst o = { n: 'x', list: [1] };\no.list.push(2);\nconsole.log(`${o.n}: ${o.list.length}`);   // x: 2",
           "starter": "// Твій код тут",
           "example": "const o = { n: 'x', list: [1] };\no.list.push(2);\nconsole.log(`${o.n}: ${o.list.length}`);   // x: 2"
         },
