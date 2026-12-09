@@ -10,7 +10,7 @@
         {
           "id": "6-1-1",
           "level": "Легке",
-          "description": "Хто викликає.\n1. Оголоси const об'єкт dog: name \"Рекс\", метод say(), що виводить `Я ${this.name}`.\n2. Оголоси const об'єкт cat: name \"Мурка\" і запиши в нього ключ say: dog.say.\n3. Виклич dog.say() та cat.say().",
+          "description": "Хто викликає.\nНагадую: this всередині методу — це той об'єкт, що стоїть ПЕРЕД крапкою при виклику. dog.say() — this це dog. cat.say() — this це cat.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const dog = { name: \"Рекс\", say() { console.log(`Я ${this.name}`); } }; Косі лапки.\n2. Рядок: const cat = { name: \"Мурка\", say: dog.say }; (у cat кладемо ту саму функцію з dog).\n3. Рядки: dog.say(); і cat.say();\n4. Запусти. Очікується: Я Рекс, Я Мурка. Функція одна, а this різний.\n\nПриклад тієї самої форми:\nconst x = { n: 1, show() { console.log(this.n); } };\nconst y = { n: 2, show: x.show };\nx.show();   // 1\ny.show();   // 2",
           "starter": "// Твій код тут",
           "example": "const x = { n: 1, show() { console.log(this.n); } };\nconst y = { n: 2, show: x.show };\nx.show();   // 1\ny.show();   // 2"
         },
@@ -24,7 +24,7 @@
         {
           "id": "6-1-3",
           "level": "Складніше",
-          "description": "Втрата this.\n1. Оголоси const user: name \"Влад\", метод hi(), що виводить `Привіт, ${this.name}`.\n2. Виклич user.hi().\n3. Запиши const f = user.hi; і виклич f(). Скопіюй в коментар, що вийшло (undefined або помилка).\n4. Коментарем поясни, чому в f() немає user перед крапкою.\n5. Передбач до запуску, що буде в п.3.",
+          "description": "Втрата this.\nНагадую: якщо метод викликати без «об'єкт.» перед крапкою, this не буде цим об'єктом.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const user = { name: \"Влад\", hi() { console.log(`Привіт, ${this.name}`); } };\n2. Рядок: user.hi(); Має бути Привіт, Влад.\n3. НЕ запускай далі. Коментарем запиши, що, на твою думку, буде в п.4-5.\n4. Рядок: const f = user.hi; (копіюємо метод в окрему змінну, без об'єкта).\n5. Рядок: f(); Запусти. Скопіюй в коментар, що вийшло (undefined або помилка).\n6. Коментарем поясни одним реченням: чому в f() перед крапкою немає user.\n\nПриклад тієї самої форми:\nconst o = { n: 'x', get() { return this && this.n; } };\nconsole.log(o.get());   // x\nconst g = o.get;\nconsole.log(g());       // undefined",
           "starter": "// Твій код тут",
           "example": "const o = { n: 'x', get() { return this && this.n; } };\nconsole.log(o.get());\nconst g = o.get;\nconsole.log(g());   // undefined"
         }
@@ -38,21 +38,21 @@
         {
           "id": "6-2-1",
           "level": "Легке",
-          "description": "Глобальний this.\n1. Виведи this === globalThis.\n2. Оголоси звичайну функцію check(), що повертає this === globalThis.\n3. Виведи check().\n4. До запуску запиши передбачення обох.",
+          "description": "Глобальний this.\nНагадую: globalThis — найголовніший «глобальний» об'єкт середовища. У звичайної функції без «об'єкт.» перед крапкою this дорівнює йому.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: console.log(this === globalThis);\n2. Функція: function check() { return this === globalThis; }\n3. Рядок: console.log(check());\n4. НЕ запускай. Коментарем запиши передбачення обох результатів.\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction t() { return this === globalThis; }\nconsole.log(t());   // true",
           "starter": "// Твій код тут",
           "example": "function t() { return this === globalThis; }\nconsole.log(t());   // true"
         },
         {
           "id": "6-2-2",
           "level": "Середнє",
-          "description": "Строгий режим.\n1. Оголоси функцію a(), що повертає typeof this.\n2. Оголоси функцію b() з 'use strict' першим рядком, що повертає typeof this.\n3. Виведи a() та b().\n4. Запиши в коментарі до запуску передбачення.\n5. Поясни одним реченням, чому вони різні.",
+          "description": "Строгий режим.\nНагадую: 'use strict' (з лапками, першим рядком функції) вмикає суворі правила. Тоді this у простої функції не globalThis, а undefined.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function a() { return typeof this; }\n2. Функція: function b() { 'use strict'; return typeof this; } ('use strict' — перший рядок усередині { }).\n3. Рядки: console.log(a()); і console.log(b());\n4. НЕ запускай. Коментарем запиши передбачення.\n5. Запусти і порівняй.\n6. Одним реченням коментарем поясни, чому вони різні.\n\nПриклад тієї самої форми:\nfunction s() {\n  'use strict';\n  return typeof this;\n}\nconsole.log(s());   // undefined",
           "starter": "// Твій код тут",
           "example": "function s() {\n  'use strict';\n  return typeof this;\n}\nconsole.log(s());   // undefined"
         },
         {
           "id": "6-2-3",
           "level": "Складніше",
-          "description": "Метод і функція.\n1. Оголоси const obj: label \"об'єкт\", метод m(), що повертає this === obj.\n2. Оголоси const standalone = obj.m.\n3. Виведи obj.m() і standalone().\n4. Передбач обидва до запуску. Поясни в коментарі.",
+          "description": "Метод і функція.\nНагадую: obj.m() — this це obj. А якщо метод скопіювати в змінну і викликати без obj, this вже не obj.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const obj = { label: \"об'єкт\", m() { return this === obj; } };\n2. Рядок: const standalone = obj.m;\n3. НЕ запускай. Коментарем запиши передбачення для двох результатів.\n4. Рядок: console.log(obj.m()); і рядок console.log(standalone());\n5. Запусти і порівняй.\n6. Коментарем поясни різницю.\n\nПриклад тієї самої форми:\nconst o = { m() { return this === o; } };\nconst s = o.m;\nconsole.log(o.m(), s());   // true false",
           "starter": "// Твій код тут",
           "example": "const o = { m() { return this === o; } };\nconst s = o.m;\nconsole.log(o.m(), s());   // true false"
         }
@@ -66,14 +66,14 @@
         {
           "id": "6-3-1",
           "level": "Легке",
-          "description": "Метод зі стрілкою всередині.\n1. Оголоси const team: name \"Альфа\", members масив \"Ол\", \"Ін\", метод show().\n2. У show через members.forEach зі стрілкою виведи `${this.name}: ${member}`.\n3. Виклич show().",
+          "description": "Метод зі стрілкою всередині.\nНагадую: стрілочна функція не має власного this, вона бере this з місця, де вона записана. Тому всередині методу стрілка бачить this того об'єкта.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const team = { name: \"Альфа\", members: [\"Ол\", \"Ін\"], show() { } };\n   Метод show поки порожній (між { } нічого).\n2. ВСЕРЕДИНІ { } методу show: this.members.forEach(member => console.log(`${this.name}: ${member}`)); Косі лапки. this тут — team, бо стрілка його не міняє.\n3. Під об'єктом: team.show();\n4. Запусти. Очікується: Альфа: Ол, Альфа: Ін.\n\nПриклад тієї самої форми:\nconst o = {\n  t: 'T',\n  a: [1, 2],\n  go() { this.a.forEach(n => console.log(this.t, n)); },\n};\no.go();",
           "starter": "// Твій код тут",
           "example": "const o = {\n  t: 'T',\n  a: [1, 2],\n  go() { this.a.forEach(n => console.log(this.t, n)); },\n};\no.go();"
         },
         {
           "id": "6-3-2",
           "level": "Середнє",
-          "description": "Стрілка як метод.\n1. Оголоси const user: name \"Влад\", метод regular() (звичайний, повертає this.name), метод arrow як стрілка () => this.name.\n2. Виведи user.regular() та user.arrow().\n3. До запуску запиши передбачення і поясни, чому arrow не зміг взяти name.",
+          "description": "Стрілка як метод.\nНагадую: якщо стрілка записана як метод прямо в об'єкті, вона не бачить цей об'єкт як this, бо бере this з зовнішнього місця (там немає name).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const user = { name: \"Влад\", regular() { return this.name; }, arrow: () => this.name };\n   regular — звичайний метод, arrow — стрілка.\n2. НЕ запускай. Коментарем запиши передбачення для user.regular() і user.arrow().\n3. Рядки: console.log(user.regular()); і console.log(user.arrow());\n4. Запусти і порівняй.\n5. Коментарем поясни, чому arrow не взяв name.\n\nПриклад тієї самої форми:\nconst o = {\n  n: 'x',\n  r() { return this.n; },\n  a: () => typeof this,\n};\nconsole.log(o.r(), o.a());",
           "starter": "// Твій код тут",
           "example": "const o = {\n  n: 'x',\n  r() { return this.n; },\n  a: () => typeof this,\n};\nconsole.log(o.r(), o.a());"
         },
@@ -94,21 +94,21 @@
         {
           "id": "6-4-1",
           "level": "Легке",
-          "description": "Визнач.\n1. Скопіюй код.\n2. Не запускаючи, запиши в коментарі, що виведе кожен виклик: a.say(), b.say(), c().\n3. Додай console.log сам для кожного.\n4. Запусти і порівняй.",
+          "description": "Визнач.\nПравило: дивись, що стоїть перед крапкою при виклику. a.say() — this це a. Якщо крапки перед викликом немає (просто c()), this не об'єкт.\n1. Скопіюй код нижче в редактор.\n2. НЕ запускай. Коментарем запиши, що виведе кожен виклик: a.say(), b.say(), c().\n3. Напиши три console.log: console.log(a.say()); console.log(b.say()); console.log(c());\n4. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst x = { n: 1, f() { return this && this.n; } };\nconst y = { n: 2, f: x.f };\nconsole.log(x.f(), y.f());   // 1 2",
           "starter": "const a = { name: 'A', say() { return this && this.name; } };\nconst b = { name: 'B', say: a.say };\nconst c = a.say;\n\n// Мої передбачення:\n\n",
           "example": "const x = { n: 1, f() { return this && this.n; } };\nconst y = { n: 2, f: x.f };\nconsole.log(x.f(), y.f());   // 1 2"
         },
         {
           "id": "6-4-2",
           "level": "Середнє",
-          "description": "Ланцюг об'єктів.\n1. Оголоси const outer: name \"outer\", inner — об'єкт з name \"inner\" і методом get() { return this.name; }.\n2. Виведи outer.inner.get().\n3. Запиши в коментарі до запуску, чому це \"inner\", а не \"outer\" (що стоїть прямо перед крапкою).",
+          "description": "Ланцюг об'єктів.\nНагадую: при виклику outer.inner.get() this — це те, що стоїть ПРЯМО перед останньою крапкою, тобто inner, а не outer.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const outer = { name: \"outer\", inner: { name: \"inner\", get() { return this.name; } } };\n2. НЕ запускай. Коментарем запиши, чому результат буде \"inner\", а не \"outer\".\n3. Рядок: console.log(outer.inner.get());\n4. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = { n: 'a', b: { n: 'b', g() { return this.n; } } };\nconsole.log(a.b.g());   // b",
           "starter": "// Твій код тут",
           "example": "const a = { n: 'a', b: { n: 'b', g() { return this.n; } } };\nconsole.log(a.b.g());   // b"
         },
         {
           "id": "6-4-3",
           "level": "Складніше",
-          "description": "Усе разом.\n1. Скопіюй код.\n2. Не запускаючи, запиши в коментарі, що виведуть виклики o.reg(), loose(), o.arr(), o.nested().\n3. Для кожного вкажи правило: стрілка, obj.method або просто f().\n4. Напиши console.log сам, запусти, порівняй, поясни помилки.",
+          "description": "Усе разом.\nПравила: obj.method() — this це obj. Просто f() — this не об'єкт. Стрілка бере this з місця, де записана.\n1. Скопіюй код нижче в редактор.\n2. НЕ запускай. Коментарем запиши, що виведуть o.reg(), loose(), o.arr(), o.nested().\n3. Біля кожного вкажи, яке правило тут працює: стрілка, obj.method чи просто f().\n4. Напиши console.log для кожного, запусти, порівняй, коментарем поясни, де помилився.\n\nПриклад тієї самої форми:\nconst o = {\n  n: 'o',\n  reg() { return this && this.n; },\n  nested() { return [1].map(() => this.n)[0]; },\n};\nconsole.log(o.reg(), o.nested());   // o o",
           "starter": "const o = {\n  n: 'o',\n  reg() { return this && this.n; },\n  arr: () => typeof this,\n  nested() { return [1].map(() => this.n)[0]; },\n};\nconst loose = o.reg;\n\n// Мої передбачення:\n\n",
           "example": "const o = {\n  n: 'o',\n  reg() { return this && this.n; },\n  arr: () => typeof this,\n  nested() { return [1].map(() => this.n)[0]; },\n};\nconsole.log(o.reg(), o.nested());   // o o"
         }
@@ -122,21 +122,21 @@
         {
           "id": "6-5-1",
           "level": "Легке",
-          "description": "Успадкуй.\n1. Оголоси const base: kind \"тварина\", метод info(), що повертає `Це ${this.kind}`.\n2. Створи const cat = Object.create(base).\n3. Виведи cat.kind та cat.info().\n4. Дай cat власне kind \"кіт\" і виведи cat.info().",
+          "description": "Успадкуй.\nЩо робимо: створюємо об'єкт, який «позичає» ключі й методи в іншого. Object.create(base) — новий порожній об'єкт, у якого base — «батько» (прототип). Чого немає в ньому, шукається в батька.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const base = { kind: \"тварина\", info() { return `Це ${this.kind}`; } }; Косі лапки.\n2. Рядок: const cat = Object.create(base);\n3. Рядки: console.log(cat.kind); і console.log(cat.info()); Взято з base: тварина, Це тварина.\n4. Рядок: cat.kind = \"кіт\"; (cat тепер має власний kind).\n5. Рядок: console.log(cat.info()); Має бути Це кіт.\n\nПриклад тієї самої форми:\nconst p = { c: 'p', who() { return this.c; } };\nconst k = Object.create(p);\nconsole.log(k.who());   // p\nk.c = 'k';\nconsole.log(k.who());   // k",
           "starter": "// Твій код тут",
           "example": "const p = { c: 'p', who() { return this.c; } };\nconst k = Object.create(p);\nconsole.log(k.who());   // p\nk.c = 'k';\nconsole.log(k.who());   // k"
         },
         {
           "id": "6-5-2",
           "level": "Середнє",
-          "description": "Власне проти прототипного.\n1. Оголоси const proto: a 1, b 2.\n2. Створи const obj = Object.create(proto) і запиши obj.b = 20, obj.c = 30.\n3. Виведи obj.a, obj.b, obj.c.\n4. Виведи Object.keys(obj) та 'a' in obj.\n5. Виведи obj.hasOwnProperty('a') і obj.hasOwnProperty('b').\n6. Запиши передбачення до запуску.",
+          "description": "Власне проти прототипного.\nНагадую: 'a' in obj — чи є ключ (і власний, і в батька). hasOwnProperty('a') — чи є ключ саме в самого obj. Object.keys — лише власні.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const proto = { a: 1, b: 2 };\n2. Рядки: const obj = Object.create(proto); obj.b = 20; obj.c = 30;\n3. НЕ запускай. Коментарем запиши передбачення для п.4-6.\n4. Рядок: console.log(obj.a, obj.b, obj.c);\n5. Рядки: console.log(Object.keys(obj)); і console.log('a' in obj);\n6. Рядки: console.log(obj.hasOwnProperty('a')); і console.log(obj.hasOwnProperty('b'));\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst p = { x: 1 };\nconst o = Object.create(p);\no.y = 2;\nconsole.log(Object.keys(o), 'x' in o, o.hasOwnProperty('x'));   // y, true, false",
           "starter": "// Твій код тут",
           "example": "const p = { x: 1 };\nconst o = Object.create(p);\no.y = 2;\nconsole.log(Object.keys(o), 'x' in o, o.hasOwnProperty('x'));   // y, true, false"
         },
         {
           "id": "6-5-3",
           "level": "Складніше",
-          "description": "Ланцюжок прототипів.\n1. Оголоси const a: name \"A\", hi() { return 'hi ' + this.name; }.\n2. Створи const b = Object.create(a), b.name = \"B\".\n3. Створи const c = Object.create(b), c.name = \"C\".\n4. Виведи c.hi(), b.hi(), a.hi().\n5. Видали c.name через delete і виведи c.hi() ще раз.\n6. Передбач усі чотири до запуску.",
+          "description": "Ланцюжок прототипів.\nНагадую: пошук ключа йде вгору по ланцюжку: сам об'єкт, потім його батько, потім дідусь. this у методі — той, перед ким крапка.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const a = { name: \"A\", hi() { return 'hi ' + this.name; } };\n2. Рядки: const b = Object.create(a); b.name = \"B\";\n3. Рядки: const c = Object.create(b); c.name = \"C\";\n4. НЕ запускай. Коментарем запиши передбачення для п.5-6.\n5. Рядки: console.log(c.hi()); console.log(b.hi()); console.log(a.hi());\n6. Рядок: delete c.name; і ще рядок console.log(c.hi()); (після видалення власного name у c, name береться вище, у b).\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst a = { n: 'a', g() { return this.n; } };\nconst b = Object.create(a);\nb.n = 'b';\nconst c = Object.create(b);\nconsole.log(c.g());   // b\nc.n = 'c';\nconsole.log(c.g());   // c",
           "starter": "// Твій код тут",
           "example": "const a = { n: 'a', g() { return this.n; } };\nconst b = Object.create(a);\nb.n = 'b';\nconst c = Object.create(b);\nconsole.log(c.g());   // b\nc.n = 'c';\nconsole.log(c.g());   // c"
         }
@@ -150,7 +150,7 @@
         {
           "id": "6-6-1",
           "level": "Легке",
-          "description": "Перепиши в об'єкт.\n1. Є змінна let hp = 100 і функція hit(n) { hp -= n; }.\n2. Створи const hero: hp 100 і метод hit(n), що користується this.hp.\n3. Виклич hero.hit(30), hero.hit(25) і виведи hero.hp.",
+          "description": "Перепиши в об'єкт.\nЩо робимо: замість окремої змінної і функції збираємо їх разом в об'єкт: дані і метод, що з ними працює, лежать в одному місці.\nБуло: let hp = 100; function hit(n) { hp -= n; }\nСтало: об'єкт, де hp — ключ, а hit — метод, що змінює this.hp.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const hero = { hp: 100, hit(n) { this.hp -= n; } };\n2. Рядки: hero.hit(30); hero.hit(25);\n3. Рядок: console.log(hero.hp); Має бути 45.\n\nПриклад тієї самої форми:\nconst car = {\n  speed: 0,\n  go(n) { this.speed += n; },\n};\ncar.go(50);\nconsole.log(car.speed);   // 50",
           "starter": "// Твій код тут",
           "example": "const car = {\n  speed: 0,\n  go(n) { this.speed += n; },\n};\ncar.go(50);\nconsole.log(car.speed);   // 50"
         },
@@ -178,21 +178,21 @@
         {
           "id": "6-7-1",
           "level": "Легке",
-          "description": "Перший клас.\n1. Оголоси class Cat з методом meow(), що виводить \"Няв\".\n2. Створи const c1 = new Cat() та c2 = new Cat().\n3. Виклич c1.meow() і c2.meow().\n4. Виведи c1 === c2.",
+          "description": "Перший клас.\nЩо робимо: клас — «форма», з якої можна робити багато об'єктів. new Cat() створює новий об'єкт з цієї форми.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class Cat { meow() { console.log(\"Няв\"); } }\n   meow() всередині класу — метод, пишеться без слова function.\n2. Рядки: const c1 = new Cat(); const c2 = new Cat();\n3. Рядки: c1.meow(); c2.meow();\n4. Рядок: console.log(c1 === c2); Це два різних об'єкти, тож false.\n5. Запусти. Очікується: Няв, Няв, false.\n\nПриклад тієї самої форми:\nclass A {\n  hi() { console.log('hi'); }\n}\nnew A().hi();",
           "starter": "// Твій код тут",
           "example": "class A {\n  hi() { console.log('hi'); }\n}\nnew A().hi();"
         },
         {
           "id": "6-7-2",
           "level": "Середнє",
-          "description": "Клас-калькулятор.\n1. Оголоси class Calc з методами sum(a, b), minus(a, b), mul(a, b).\n2. Створи const calc = new Calc().\n3. Виведи calc.sum(2, 3), calc.mul(4, 5), calc.minus(10, 7).\n4. Виведи typeof Calc та typeof calc. Запиши передбачення до запуску.",
+          "description": "Клас-калькулятор.\nПиши в порожньому редакторі зверху вниз.\n1. Клас з трьома методами, пишуться без коми між ними:\n   class Calc {\n     sum(a, b) { return a + b; }\n     minus(a, b) { return a - b; }\n     mul(a, b) { return a * b; }\n   }\n2. Рядок: const calc = new Calc();\n3. Рядки: console.log(calc.sum(2, 3)); console.log(calc.mul(4, 5)); console.log(calc.minus(10, 7));\n4. НЕ запускай. Коментарем запиши, що виведуть console.log(typeof Calc); і console.log(typeof calc);\n5. Додай ці два рядки, запусти і порівняй.\n\nПриклад тієї самої форми:\nclass M {\n  twice(n) { return n * 2; }\n}\nconst m = new M();\nconsole.log(m.twice(4), typeof M, typeof m);   // 8 function object",
           "starter": "// Твій код тут",
           "example": "class M {\n  twice(n) { return n * 2; }\n}\nconst m = new M();\nconsole.log(m.twice(4), typeof M, typeof m);   // 8 function object"
         },
         {
           "id": "6-7-3",
           "level": "Складніше",
-          "description": "Без new.\n1. Оголоси class Box { hello() { return 1; } }.\n2. Спробуй виклик Box() без new. Перепиши помилку в коментар.\n3. Спробуй викликати метод напряму: Box.hello(). Запиши в коментар, що вийшло.\n4. Передбач обидва до запуску.",
+          "description": "Без new.\nНагадую: клас треба викликати тільки через new. А метод — це не властивість самого класу, а властивість створених з нього об'єктів.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class Box { hello() { return 1; } }\n2. НЕ запускай. Коментарем запиши передбачення для двох спроб нижче.\n3. Рядок: Box(); (виклик без new). Запусти, скопіюй текст помилки в коментар. Потім цей рядок закоментуй (поставь // перед ним).\n4. Рядок: Box.hello(); (метод напряму з класу). Запусти, запиши в коментар, що вийшло.\n\nПриклад тієї самої форми:\nclass Z {\n  go() { return 1; }\n}\n// Z();        // помилка: клас без new\n// Z.go();     // помилка: go немає у самого класу\nconsole.log(new Z().go());   // 1",
           "starter": "// Твій код тут",
           "example": "class Z {\n  go() { return 1; }\n}\n// Z();        // TypeError: Class constructor Z cannot be invoked without 'new'\n// Z.go();     // TypeError: Z.go is not a function\nconsole.log(new Z().go());   // 1"
         }
@@ -206,14 +206,14 @@
         {
           "id": "6-8-1",
           "level": "Легке",
-          "description": "Конструктор.\n1. Оголоси class Book з constructor(title, pages), що записує обидва значення в this.\n2. Створи const b1 = new Book(\"Кобзар\", 300) та b2 = new Book(\"Лісова пісня\", 150).\n3. Виведи b1, b2 та b1.title.",
+          "description": "Конструктор.\nЩо робимо: constructor — спеціальний метод, який сам запускається при new і записує початкові дані в новий об'єкт через this.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Book {\n     constructor(title, pages) {\n       this.title = title;\n       this.pages = pages;\n     }\n   }\n   (this.title = title: у новий об'єкт кладемо ключ title зі значення параметра).\n2. Рядки: const b1 = new Book(\"Кобзар\", 300); і const b2 = new Book(\"Лісова пісня\", 150);\n3. Рядки: console.log(b1); console.log(b2); console.log(b1.title);\n4. Запусти. Два об'єкти і Кобзар.\n\nПриклад тієї самої форми:\nclass P {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n}\nconsole.log(new P(1, 2));",
           "starter": "// Твій код тут",
           "example": "class P {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n}\nconsole.log(new P(1, 2));"
         },
         {
           "id": "6-8-2",
           "level": "Середнє",
-          "description": "Конструктор із початковими значеннями.\n1. Оголоси class Player з constructor(name), де this.name = name, this.score = 0, this.lives = 3.\n2. Створи двох гравців.\n3. Зміни у першого score на 50 і lives на 2.\n4. Виведи обох. Запиши в коментарі до запуску, чи вплине зміна одного на іншого.",
+          "description": "Конструктор із початковими значеннями.\nЩо робимо: деякі ключі беруться з параметра, а деякі одразу мають стартове значення.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Player {\n     constructor(name) {\n       this.name = name;\n       this.score = 0;\n       this.lives = 3;\n     }\n   }\n2. Рядки: const p1 = new Player(\"Ася\"); і const p2 = new Player(\"Боря\");\n3. НЕ запускай. Коментарем запиши, чи вплине зміна одного гравця на іншого (кроки 4-5).\n4. Рядки: p1.score = 50; p1.lives = 2;\n5. Рядки: console.log(p1); console.log(p2);\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass C {\n  constructor(n) {\n    this.n = n;\n    this.hits = 0;\n  }\n}\nconst a = new C('a');\nconst b = new C('b');\na.hits = 9;\nconsole.log(a.hits, b.hits);   // 9 0",
           "starter": "// Твій код тут",
           "example": "class C {\n  constructor(n) {\n    this.n = n;\n    this.hits = 0;\n  }\n}\nconst a = new C('a');\nconst b = new C('b');\na.hits = 9;\nconsole.log(a.hits, b.hits);   // 9 0"
         },
@@ -234,21 +234,21 @@
         {
           "id": "6-9-1",
           "level": "Легке",
-          "description": "Один об'єкт замість трьох аргументів.\n1. Оголоси class Product з constructor(params), що записує params.title, params.price, params.qty.\n2. Створи const p = new Product({ title: \"Чай\", price: 80, qty: 3 }).\n3. Виведи p.\n4. Створи ще один з іншим порядком ключів у об'єкті.",
+          "description": "Один об'єкт замість трьох аргументів.\nЩо робимо: замість трьох параметрів (які легко переплутати за порядком) передаємо в конструктор один об'єкт, і з нього беремо ключі за назвою.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Product {\n     constructor(params) {\n       this.title = params.title;\n       this.price = params.price;\n       this.qty = params.qty;\n     }\n   }\n2. Рядок: const p = new Product({ title: \"Чай\", price: 80, qty: 3 });\n3. Рядок: console.log(p);\n4. Рядки: const p2 = new Product({ qty: 5, title: \"Кава\", price: 150 }); (інший порядок ключів) і console.log(p2); Працює так само, бо ключі беруться за назвою.\n\nПриклад тієї самої форми:\nclass A {\n  constructor(o) {\n    this.x = o.x;\n    this.y = o.y;\n  }\n}\nconsole.log(new A({ y: 2, x: 1 }));",
           "starter": "// Твій код тут",
           "example": "class A {\n  constructor(o) {\n    this.x = o.x;\n    this.y = o.y;\n  }\n}\nconsole.log(new A({ y: 2, x: 1 }));"
         },
         {
           "id": "6-9-2",
           "level": "Середнє",
-          "description": "Значення за замовчуванням.\n1. Оголоси class Settings з constructor(params), де this.theme = params.theme || \"light\", this.size = params.size || 14, this.lang = params.lang || \"uk\".\n2. Створи: new Settings({}), new Settings({ theme: \"dark\" }), new Settings({ size: 20, lang: \"en\" }).\n3. Виведи всі три.\n4. Передбач їх до запуску.",
+          "description": "Значення за замовчуванням.\nНагадую: a || b дає a, якщо a «правда» (є значення), інакше b. Якщо ключа в params немає, params.theme це undefined, і береться значення після ||.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Settings {\n     constructor(params) {\n       this.theme = params.theme || \"light\";\n       this.size = params.size || 14;\n       this.lang = params.lang || \"uk\";\n     }\n   }\n2. НЕ запускай. Коментарем запиши, що буде в трьох об'єктах нижче.\n3. Рядки: console.log(new Settings({})); console.log(new Settings({ theme: \"dark\" })); console.log(new Settings({ size: 20, lang: \"en\" }));\n4. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass S {\n  constructor(p) {\n    this.mode = p.mode || 'easy';\n  }\n}\nconsole.log(new S({}), new S({ mode: 'hard' }));",
           "starter": "// Твій код тут",
           "example": "class S {\n  constructor(p) {\n    this.mode = p.mode || 'easy';\n  }\n}\nconsole.log(new S({}), new S({ mode: 'hard' }));"
         },
         {
           "id": "6-9-3",
           "level": "Складніше",
-          "description": "Пастка нуля.\n1. Оголоси class Item з constructor(params), де this.count = params.count || 10.\n2. Створи new Item({ count: 5 }) і new Item({ count: 0 }). Виведи обидва.\n3. Запиши в коментарі до запуску, що буде для count: 0 і чому це може бути неправильно.\n4. Виправ через ?? (this.count = params.count ?? 10) і запусти ще раз.",
+          "description": "Пастка нуля.\nНагадую: 0 теж «неправда», тому 0 || 10 дає 10, а не 0. Оператор ?? бере значення праворуч лише якщо зліва undefined або null.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class Item { constructor(params) { this.count = params.count || 10; } }\n2. НЕ запускай. Коментарем запиши, що буде в count для count: 0, і чому це може бути неправильно.\n3. Рядки: console.log(new Item({ count: 5 })); console.log(new Item({ count: 0 }));\n4. Запусти і порівняй.\n5. Заміни у класі || на ?? (this.count = params.count ?? 10;). Запусти ще раз.\n\nПриклад тієї самої форми:\nclass I {\n  constructor(p) {\n    this.a = p.a || 10;\n    this.b = p.b ?? 10;\n  }\n}\nconsole.log(new I({ a: 0, b: 0 }));   // a: 10, b: 0",
           "starter": "// Твій код тут",
           "example": "class I {\n  constructor(p) {\n    this.a = p.a || 10;\n    this.b = p.b ?? 10;\n  }\n}\nconsole.log(new I({ a: 0, b: 0 }));   // a:10 b:0"
         }
@@ -262,14 +262,14 @@
         {
           "id": "6-10-1",
           "level": "Легке",
-          "description": "Лічильник-клас.\n1. Оголоси class Counter: constructor з this.value = 0, методи inc(), dec(), reset(), show() (виводить value).\n2. Створи const c = new Counter().\n3. Виклич inc тричі, show, dec, show, reset, show.",
+          "description": "Лічильник-клас.\nЩо робимо: той самий лічильник, що ми робили в об'єкті, але тепер у класі, і можна створити скільки завгодно лічильників.\nПиши в порожньому редакторі зверху вниз.\n1. Клас з конструктором і чотирма методами:\n   class Counter {\n     constructor() { this.value = 0; }\n     inc() { this.value++; }\n     dec() { this.value--; }\n     reset() { this.value = 0; }\n     show() { console.log(this.value); }\n   }\n2. Рядок: const c = new Counter();\n3. Рядки по порядку: c.inc(); c.inc(); c.inc(); c.show(); c.dec(); c.show(); c.reset(); c.show();\n4. Запусти. Очікується: 3, 2, 0.\n\nПриклад тієї самої форми:\nclass L {\n  constructor() { this.n = 0; }\n  up() { this.n++; }\n}\nconst l = new L();\nl.up(); l.up();\nconsole.log(l.n);   // 2",
           "starter": "// Твій код тут",
           "example": "class L {\n  constructor() { this.n = 0; }\n  up() { this.n++; }\n}\nconst l = new L();\nl.up(); l.up();\nconsole.log(l.n);   // 2"
         },
         {
           "id": "6-10-2",
           "level": "Середнє",
-          "description": "Прямокутник.\n1. Оголоси class Rect: constructor(w, h), методи area(), perimeter(), isSquare() (true/false), scale(k) (множить w і h на k).\n2. Створи r = new Rect(3, 4).\n3. Виведи area, perimeter, isSquare.\n4. Виклич scale(2) і виведи area та w, h.\n5. Створи new Rect(5, 5) і виведи isSquare. Передбач усі числа до запуску.",
+          "description": "Прямокутник.\nНагадую: площа = w * h, периметр = 2 * (w + h), квадрат — коли w дорівнює h.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Rect {\n     constructor(w, h) { this.w = w; this.h = h; }\n     area() { return this.w * this.h; }\n     perimeter() { return 2 * (this.w + this.h); }\n     isSquare() { return this.w === this.h; }\n     scale(k) { this.w *= k; this.h *= k; }\n   }\n2. Рядок: const r = new Rect(3, 4);\n3. НЕ запускай. Коментарем запиши передбачення для всіх чисел нижче.\n4. Рядки: console.log(r.area()); console.log(r.perimeter()); console.log(r.isSquare());\n5. Рядки: r.scale(2); console.log(r.area()); console.log(r.w, r.h);\n6. Рядок: console.log(new Rect(5, 5).isSquare());\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass R {\n  constructor(a) { this.a = a; }\n  sq() { return this.a * this.a; }\n}\nconsole.log(new R(3).sq());   // 9",
           "starter": "// Твій код тут",
           "example": "class R {\n  constructor(a) { this.a = a; }\n  sq() { return this.a * this.a; }\n}\nconsole.log(new R(3).sq());   // 9"
         },
@@ -290,21 +290,21 @@
         {
           "id": "6-11-1",
           "level": "Легке",
-          "description": "Де лежить метод.\n1. Оголоси class Dog: constructor(name) { this.name = name; }, метод bark().\n2. Створи d1 = new Dog(\"Рекс\"), d2 = new Dog(\"Бім\").\n3. Виведи Object.keys(d1).\n4. Виведи d1.bark === d2.bark.\n5. Передбач обидва до запуску.",
+          "description": "Де лежить метод.\nНагадую: ключі, які ми записали через this у конструкторі, лежать у самому об'єкті. А методи класу лежать один раз у «спільній коробці» (прототипі) і діляться між усіма об'єктами.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class Dog { constructor(name) { this.name = name; } bark() { console.log(\"Гав\"); } }\n2. Рядки: const d1 = new Dog(\"Рекс\"); і const d2 = new Dog(\"Бім\");\n3. НЕ запускай. Коментарем запиши передбачення для двох рядків нижче.\n4. Рядок: console.log(Object.keys(d1)); (чи є там bark?)\n5. Рядок: console.log(d1.bark === d2.bark); (одна й та сама функція?)\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass K {\n  constructor() { this.v = 1; }\n  m() {}\n}\nconst a = new K();\nconsole.log(Object.keys(a), a.m === new K().m);",
           "starter": "// Твій код тут",
           "example": "class K {\n  constructor() { this.v = 1; }\n  m() {}\n}\nconst a = new K();\nconsole.log(Object.keys(a), a.m === new K().m);"
         },
         {
           "id": "6-11-2",
           "level": "Середнє",
-          "description": "Прототип класу.\n1. Оголоси class User з constructor(name) і методом hello().\n2. Створи u = new User(\"Влад\").\n3. Виведи Object.getPrototypeOf(u) === User.prototype.\n4. Виведи u.hasOwnProperty('name') та u.hasOwnProperty('hello').\n5. Виведи 'hello' in u.\n6. Передбач усі до запуску.",
+          "description": "Прототип класу.\nНагадую: Object.getPrototypeOf(u) — «батько» об'єкта. У об'єкта з класу це User.prototype, де лежать методи.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class User { constructor(name) { this.name = name; } hello() { return \"Привіт\"; } }\n2. Рядок: const u = new User(\"Влад\");\n3. НЕ запускай. Коментарем запиши передбачення для всіх чотирьох виводів нижче.\n4. Рядок: console.log(Object.getPrototypeOf(u) === User.prototype);\n5. Рядки: console.log(u.hasOwnProperty('name')); console.log(u.hasOwnProperty('hello'));\n6. Рядок: console.log('hello' in u);\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass U { constructor() { this.a = 1; } f() {} }\nconst u = new U();\nconsole.log(u.hasOwnProperty('a'), u.hasOwnProperty('f'), 'f' in u);   // true false true",
           "starter": "// Твій код тут",
           "example": "class U { constructor() { this.a = 1; } f() {} }\nconst u = new U();\nconsole.log(u.hasOwnProperty('a'), u.hasOwnProperty('f'), 'f' in u);   // true false true"
         },
         {
           "id": "6-11-3",
           "level": "Складніше",
-          "description": "Додати метод у прототип.\n1. Оголоси class Num з constructor(v) { this.v = v; }.\n2. Створи n1 = new Num(5), n2 = new Num(10).\n3. Додай в Num.prototype метод double() { return this.v * 2; } (через присвоєння функції, не в тілі класу).\n4. Виведи n1.double() та n2.double().\n5. Передбач до запуску, чи спрацює для вже створених.",
+          "description": "Додати метод у прототип.\nЩо робимо: додаємо метод до класу вже після створення об'єктів, через Num.prototype. Нові і старі об'єкти його одразу отримують.\nПиши в порожньому редакторі зверху вниз.\n1. Клас: class Num { constructor(v) { this.v = v; } }\n2. Рядки: const n1 = new Num(5); const n2 = new Num(10);\n3. Рядок (поза класом): Num.prototype.double = function () { return this.v * 2; };\n4. НЕ запускай. Коментарем запиши, чи спрацює double для n1 і n2, які створили ДО додавання методу.\n5. Рядки: console.log(n1.double()); console.log(n2.double());\n6. Запусти і порівняй.\n\nПриклад тієї самої форми:\nclass Q { constructor(v) { this.v = v; } }\nconst q = new Q(3);\nQ.prototype.sq = function () { return this.v * this.v; };\nconsole.log(q.sq());   // 9",
           "starter": "// Твій код тут",
           "example": "class Q { constructor(v) { this.v = v; } }\nconst q = new Q(3);\nQ.prototype.sq = function () { return this.v * this.v; };\nconsole.log(q.sq());   // 9"
         }
@@ -318,7 +318,7 @@
         {
           "id": "6-12-1",
           "level": "Легке",
-          "description": "Приховати баланс.\n1. Оголоси class Wallet з приватним #balance (оголоси в тілі класу), constructor(start) ставить його, метод getBalance() повертає.\n2. Створи w = new Wallet(100).\n3. Виведи w.getBalance().\n4. Виведи w.balance та w (чи видно приватне?).",
+          "description": "Приховати баланс.\nЩо робимо: приватне поле: його видно тільки всередині класу, ззовні воно недоступне. Приватні поля починаються з #.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Wallet {\n     #balance = 0;\n     constructor(start) { this.#balance = start; }\n     getBalance() { return this.#balance; }\n   }\n   Рядок #balance = 0; оголошує приватне поле. Без цього оголошення #balance писати не можна.\n2. Рядок: const w = new Wallet(100);\n3. Рядок: console.log(w.getBalance()); Має бути 100.\n4. Рядок: console.log(w.balance); (без #, ззовні такого ключа немає).\n5. Рядок: console.log(w); Подивись, чи видно там баланс.\n6. Запусти. Коментарем запиши, що побачив.\n\nПриклад тієї самої форми:\nclass P {\n  #s = 5;\n  get() { return this.#s; }\n}\nconsole.log(new P().get());   // 5",
           "starter": "// Твій код тут",
           "example": "class P {\n  #s = 5;\n  get() { return this.#s; }\n}\nconsole.log(new P().get());   // 5"
         },
@@ -346,7 +346,7 @@
         {
           "id": "6-13-1",
           "level": "Легке",
-          "description": "Допоміжний метод.\n1. Оголоси class Temp: constructor(c) { this.c = c; }, приватний #toF() { return this.c * 9 / 5 + 32; }, публічний show() { return `${this.c}°C = ${this.#toF()}°F`; }.\n2. Створи new Temp(100) і виведи show().\n3. Спробуй t.toF() і запиши, що вийшло.",
+          "description": "Допоміжний метод.\nНагадую: приватним може бути і метод: #toF() { ... }. Викликається всередині класу як this.#toF(). Ззовні його не видно.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Temp {\n     constructor(c) { this.c = c; }\n     #toF() { return this.c * 9 / 5 + 32; }\n     show() { return `${this.c}°C = ${this.#toF()}°F`; }\n   }\n   Косі лапки (бектіки) в show.\n2. Рядки: const t = new Temp(100); console.log(t.show());\n3. Рядок: t.toF(); (ззовні такого методу немає). Запусти. Запиши в коментар, що вийшло.\n\nПриклад тієї самої форми:\nclass A {\n  #x() { return 7; }\n  y() { return this.#x(); }\n}\nconsole.log(new A().y());   // 7",
           "starter": "// Твій код тут",
           "example": "class A {\n  #x() { return 7; }\n  y() { return this.#x(); }\n}\nconsole.log(new A().y());   // 7"
         },
@@ -374,7 +374,7 @@
         {
           "id": "6-14-1",
           "level": "Легке",
-          "description": "Простий extends.\n1. Оголоси class Vehicle: constructor(brand), метод info() повертає `Транспорт: ${this.brand}`.\n2. Оголоси class Car extends Vehicle (без свого конструктора).\n3. Створи new Car(\"Audi\") і виведи info().\n4. Виведи instanceof Car і instanceof Vehicle.",
+          "description": "Простий extends.\nЩо робимо: клас Car «успадковує» все від Vehicle: усі його методи і конструктор. Слово extends.\nПиши в порожньому редакторі зверху вниз.\n1. Клас:\n   class Vehicle {\n     constructor(brand) { this.brand = brand; }\n     info() { return `Транспорт: ${this.brand}`; }\n   }\n2. Клас: class Car extends Vehicle { } (порожній: все береться з Vehicle).\n3. Рядок: const car = new Car(\"Audi\");\n4. Рядок: console.log(car.info());\n5. Рядки: console.log(car instanceof Car); console.log(car instanceof Vehicle); (instanceof — «чи створений з цього класу»).\n6. Запусти. Очікується: Транспорт: Audi, true, true.\n\nПриклад тієї самої форми:\nclass A { hi() { return 'A'; } }\nclass B extends A {}\nconsole.log(new B().hi());   // A",
           "starter": "// Твій код тут",
           "example": "class A { hi() { return 'A'; } }\nclass B extends A {}\nconsole.log(new B().hi());   // A"
         },
@@ -402,7 +402,7 @@
         {
           "id": "6-15-1",
           "level": "Легка",
-          "description": "Студент.\n1. Оголоси class Student: constructor(name), this.marks = [], методи addMark(m), average() (0 якщо немає оцінок), best().\n2. Створи студента, додай 5, 4, 3, 5.\n3. Виведи average() і best().",
+          "description": "Студент.\nЩо робимо: клас із масивом всередині. Методи додають в масив оцінки і рахують по ньому.\nПиши в порожньому редакторі зверху вниз.\n1. Клас з конструктором і трьома методами:\n   class Student {\n     constructor(name) { this.name = name; this.marks = []; }\n     addMark(m) { this.marks.push(m); }\n     average() {\n       if (this.marks.length === 0) { return 0; }\n       let sum = 0;\n       for (const m of this.marks) { sum += m; }\n       return sum / this.marks.length;\n     }\n     best() { return Math.max(...this.marks); }\n   }\n   Math.max(...this.marks) — «розсипає» масив у список і бере найбільше.\n2. Рядок: const s = new Student(\"Ася\");\n3. Рядки: s.addMark(5); s.addMark(4); s.addMark(3); s.addMark(5);\n4. Рядки: console.log(s.average()); console.log(s.best());\n5. Запусти. Очікується: 4.25, 5.\n\nПриклад тієї самої форми:\nclass X {\n  constructor() { this.a = []; }\n  add(n) { this.a.push(n); }\n}\nconst x = new X();\nx.add(1);\nconsole.log(x.a);   // [1]",
           "starter": "// Твій код тут",
           "example": "class X {\n  constructor() { this.a = []; }\n  add(n) { this.a.push(n); }\n}\nconst x = new X();\nx.add(1);\nconsole.log(x.a);"
         },
