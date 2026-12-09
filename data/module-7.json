@@ -10,7 +10,7 @@
         {
           "id": "7-1-1",
           "level": "Легке",
-          "description": "На сторінці є список фруктів і абзац.\n1. Знайди через querySelector елемент з id note і виведи його.\n2. Знайди через querySelector перший елемент з класом item і виведи.\n3. Знайди через getElementById список list і виведи.\n4. Знайди через querySelector елемент, якого нема (наприклад, #nope), і виведи результат.",
+          "description": "Пошук елементів на сторінці.\nЩо робимо: знаходимо елементи сторінки і дивимось, що JS про них знає.\nНа сторінці (її видно у вікні «Сторінка») зараз є: список <ul id=\"list\"> із трьома <li class=\"item\">, і абзац <p id=\"note\">.\nНагадую: document.querySelector(\"#note\") шукає за CSS-селектором. # — id, крапка — клас. Повертає перший знайдений елемент, а якщо немає, то null («нічого»). document.getElementById(\"list\") шукає тільки за id, без #.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: console.log(document.querySelector(\"#note\"));\n2. Рядок: console.log(document.querySelector(\".item\")); (перший елемент з класом item).\n3. Рядок: console.log(document.getElementById(\"list\")); (тут id без #).\n4. Рядок: console.log(document.querySelector(\"#nope\")); (такого немає). Біля рядка коментарем допиши, що вийшло.\n5. Запусти.\n\nПриклад тієї самої форми:\nconst el = document.querySelector('.card');\nconsole.log(el);   // перший .card або null",
           "starter": "// Твій код тут",
           "example": "const el = document.querySelector('.card');\nconsole.log(el);   // перший .card або null",
           "html": "<ul id=\"list\"><li class=\"item\">Яблуко</li><li class=\"item\">Груша</li><li class=\"item special\">Слива</li></ul><p id=\"note\">Текст</p>"
@@ -41,7 +41,7 @@
         {
           "id": "7-2-1",
           "level": "Легке",
-          "description": "1. Виведи document.readyState.\n2. Додай слухача DOMContentLoaded, який виводить \"DOM готовий\".\n3. Виведи після слухача \"Кінець скрипта\".\n4. Передбач у коментарі порядок рядків у консолі до запуску.",
+          "description": "Коли готова сторінка.\nНагадую: скрипт може запуститись, коли сторінка ще не вся завантажена. Подія DOMContentLoaded означає «сторінку (DOM) побудовано».\naddEventListener(\"подія\", функція) — «коли станеться ця подія, запусти цю функцію».\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: console.log(document.readyState); (стан сторінки).\n2. Рядок: document.addEventListener(\"DOMContentLoaded\", () => { console.log(\"DOM готовий\"); });\n3. Рядок (під слухачем): console.log(\"Кінець скрипта\");\n4. НЕ запускай. Коментарем запиши, у якому порядку, на твою думку, вийдуть три рядки в консолі.\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\ndocument.addEventListener('DOMContentLoaded', () => {\n  console.log('ready');\n});\nconsole.log('end of script');",
           "starter": "// Твій код тут",
           "example": "document.addEventListener('DOMContentLoaded', () => {\n  console.log('ready');\n});\nconsole.log('end of script');",
           "html": "<h2 id=\"title\">Заголовок</h2><p class=\"text\">Перший абзац</p><p class=\"text\">Другий абзац</p><div id=\"box\" class=\"card\">Коробка</div>"
@@ -49,7 +49,7 @@
         {
           "id": "7-2-2",
           "level": "Середнє",
-          "description": "1. Усередині DOMContentLoaded знайди #title і виведи його textContent.\n2. Там же знайди всі .text і виведи їх кількість.\n3. Поза слухачем (прямо в скрипті) теж знайди #title і виведи.\n4. Поясни коментарем, чому в цій сторінці працюють обидва варіанти (скрипт стоїть у кінці body).",
+          "description": "Робота з DOM після завантаження.\nНа сторінці є: <h2 id=\"title\">, два абзаци <p class=\"text\"> і <div id=\"box\">.\nНагадую: elem.textContent — текст усередині елемента. querySelectorAll(\".text\") повертає ВСІ елементи з цим класом, у них є .length.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: document.addEventListener(\"DOMContentLoaded\", () => { });\n2. ВСЕРЕДИНІ { }: console.log(document.querySelector(\"#title\").textContent);\n3. Ще рядок усередині { }: console.log(document.querySelectorAll(\".text\").length); Має бути 2.\n4. Поза слухачем (під ним): console.log(document.querySelector(\"#title\").textContent);\n5. Запусти. Подивись: заголовок вивівся двічі, і обидва варіанти працюють.\n6. Коментарем поясни, чому: скрипт стоїть у кінці body, тож на момент запуску сторінка вже є.\n\nПриклад тієї самої форми:\ndocument.addEventListener('DOMContentLoaded', () => {\n  console.log(document.querySelector('p').textContent);\n});",
           "starter": "// Твій код тут",
           "example": "document.addEventListener('DOMContentLoaded', () => {\n  console.log(document.querySelector('p').textContent);\n});",
           "html": "<h2 id=\"title\">Заголовок</h2><p class=\"text\">Перший абзац</p><p class=\"text\">Другий абзац</p><div id=\"box\" class=\"card\">Коробка</div>"
@@ -72,7 +72,7 @@
         {
           "id": "7-3-1",
           "level": "Легке",
-          "description": "1. Знайди #name і виведи його value.\n2. Знайди #agree і виведи checked.\n3. Знайди #btn і виведи disabled.\n4. Знайди #link і виведи href та target.",
+          "description": "Властивості елементів.\nНа сторінці є: <input id=\"name\" value=\"Влад\">, <input id=\"agree\" type=\"checkbox\">, <button id=\"btn\" disabled>, <a id=\"link\" href=\"https://example.com\" target=\"_blank\">.\nНагадую: у елемента є властивості, які можна читати: input.value, checkbox.checked (true/false), button.disabled, link.href.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: console.log(document.querySelector(\"#name\").value);\n2. Рядок: console.log(document.querySelector(\"#agree\").checked);\n3. Рядок: console.log(document.querySelector(\"#btn\").disabled);\n4. Рядки: console.log(document.querySelector(\"#link\").href); і console.log(document.querySelector(\"#link\").target);\n5. Запусти. Очікується: Влад, false, true, адреса посилання, _blank.\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\nconsole.log(i.value, i.type);",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\nconsole.log(i.value, i.type);",
           "html": "<input id=\"name\" type=\"text\" value=\"Влад\"><input id=\"agree\" type=\"checkbox\"><a id=\"link\" href=\"https://example.com\" target=\"_blank\">Посилання</a><img id=\"pic\" src=\"\" alt=\"Фото\"><button id=\"btn\" disabled>Кнопка</button>"
@@ -80,7 +80,7 @@
         {
           "id": "7-3-2",
           "level": "Середнє",
-          "description": "1. Знайди #name. Зміни його value на \"Максим\" через властивість.\n2. Знайди #agree і постав checked = true.\n3. Знайди #btn і зніми disabled (disabled = false).\n4. Зміни href у #link на \"https://google.com\" і виведи його.\n5. Виведи 'type' in name та name.type.",
+          "description": "Зміна властивостей.\nТі самі елементи: <input id=\"name\">, <input id=\"agree\" checkbox>, <button id=\"btn\" disabled>, <a id=\"link\">.\nНагадую: властивість можна не лише читати, а й записувати: input.value = \"текст\".\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: const name = document.querySelector(\"#name\"); name.value = \"Максим\";\n2. Рядок: document.querySelector(\"#agree\").checked = true;\n3. Рядок: document.querySelector(\"#btn\").disabled = false;\n4. Рядки: const link = document.querySelector(\"#link\"); link.href = \"https://google.com\"; console.log(link.href);\n5. Рядки: console.log('type' in name); console.log(name.type);\n6. Запусти. Подивись у вікні «Сторінка»: ім'я змінилось, галочка стоїть, кнопка активна.\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\ni.value = 'Нове значення';\nconsole.log(i.value);",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\ni.value = 'Нове значення';\nconsole.log(i.value);",
           "html": "<input id=\"name\" type=\"text\" value=\"Влад\"><input id=\"agree\" type=\"checkbox\"><a id=\"link\" href=\"https://example.com\" target=\"_blank\">Посилання</a><img id=\"pic\" src=\"\" alt=\"Фото\"><button id=\"btn\" disabled>Кнопка</button>"
@@ -103,7 +103,7 @@
         {
           "id": "7-4-1",
           "level": "Легке",
-          "description": "1. Заміни textContent у #title на \"Новий заголовок\".\n2. Додай #text клас \"big\" через classList.add.\n3. Виведи classList.contains('big') для #text.\n4. Зміни колір #title на червоний через style.color.",
+          "description": "Текст, класи і стиль.\nНа сторінці є: <h2 id=\"title\">Привіт</h2>, <p id=\"text\" class=\"note\">, <button id=\"btn\">, <div id=\"box\">.\nНагадую: textContent = \"...\" міняє текст. classList.add(\"big\") додає клас. classList.contains(\"big\") перевіряє, чи є клас (true/false). style.color = \"red\" міняє колір.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: const title = document.querySelector(\"#title\"); title.textContent = \"Новий заголовок\";\n2. Рядок: const text = document.querySelector(\"#text\"); text.classList.add(\"big\");\n3. Рядок: console.log(text.classList.contains(\"big\")); Має бути true.\n4. Рядок: title.style.color = \"red\";\n5. Запусти. Подивись у вікні «Сторінка»: заголовок новий і червоний.\n\nПриклад тієї самої форми:\nconst p = document.querySelector('p');\np.textContent = 'Готово';\np.style.color = 'green';",
           "starter": "// Твій код тут",
           "example": "const p = document.querySelector('p');\np.textContent = 'Готово';\np.style.color = 'green';",
           "html": "<h2 id=\"title\">Привіт</h2><p id=\"text\" class=\"note\">Звичайний текст</p><button id=\"btn\" class=\"btn\">Кнопка</button><div id=\"box\" style=\"width:60px;height:60px;background:#cbd5e1\"></div>"
@@ -134,7 +134,7 @@
         {
           "id": "7-5-1",
           "level": "Легке",
-          "description": "1. Виведи getAttribute('href') та getAttribute('target') для #link.\n2. Виведи getAttribute('alt') та getAttribute('width') для #pic.\n3. Виведи getAttribute('class') для #link (чого очікуєш?).\n4. Виведи hasAttribute('required') для #inp.",
+          "description": "Атрибути.\nНа сторінці є: <a id=\"link\" href=\"https://example.com\" target=\"_blank\" data-id=\"42\">, <img id=\"pic\" alt=\"Картинка\" width=\"80\">, <input id=\"inp\" required>.\nНагадую: getAttribute(\"назва\") повертає атрибут таким, як він написаний в HTML (текстом), а якщо його немає, null. hasAttribute(\"назва\") — чи є (true/false).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядки: const link = document.querySelector(\"#link\"); console.log(link.getAttribute(\"href\")); console.log(link.getAttribute(\"target\"));\n2. Рядки: const pic = document.querySelector(\"#pic\"); console.log(pic.getAttribute(\"alt\")); console.log(pic.getAttribute(\"width\"));\n3. Рядок: console.log(link.getAttribute(\"class\")); (в посилання клас не заданий). Біля рядка коментарем запиши, що очікуєш.\n4. Рядок: console.log(document.querySelector(\"#inp\").hasAttribute(\"required\"));\n5. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\nconsole.log(i.getAttribute('placeholder'), i.hasAttribute('disabled'));",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\nconsole.log(i.getAttribute('placeholder'), i.hasAttribute('disabled'));",
           "html": "<a id=\"link\" href=\"https://example.com\" target=\"_blank\" data-id=\"42\" data-role=\"admin\">Лінк</a><img id=\"pic\" src=\"\" alt=\"Картинка\" width=\"80\"><input id=\"inp\" type=\"text\" placeholder=\"Введи ім'я\" required>"
@@ -165,7 +165,7 @@
         {
           "id": "7-6-1",
           "level": "Легке",
-          "description": "1. Виведи innerHTML елемента #card.\n2. Заміни innerHTML у #list на \"<li>Яблуко</li><li>Груша</li>\".\n3. Виведи кількість li у #list (querySelectorAll).\n4. Очисти #card (innerHTML = \"\").",
+          "description": "innerHTML.\nНа сторінці є: <div id=\"card\"> з заголовком і абзацом, і <ul id=\"list\"> з одним li.\nНагадую: innerHTML — це весь HTML усередині елемента, текстом. Його можна читати і записувати (HTML теги в рядку перетворяться на елементи).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: console.log(document.querySelector(\"#card\").innerHTML);\n2. Рядок: document.querySelector(\"#list\").innerHTML = \"<li>Яблуко</li><li>Груша</li>\"; (старий li зникне, замість нього два нових).\n3. Рядок: console.log(document.querySelectorAll(\"#list li\").length); Має бути 2.\n4. Рядок: document.querySelector(\"#card\").innerHTML = \"\"; (очищаємо картку).\n5. Запусти. Подивись у вікні «Сторінка».\n\nПриклад тієї самої форми:\nconst l = document.querySelector('ul');\nl.innerHTML = '<li>A</li><li>B</li>';\nconsole.log(l.children.length);   // 2",
           "starter": "// Твій код тут",
           "example": "const l = document.querySelector('ul');\nl.innerHTML = '<li>A</li><li>B</li>';\nconsole.log(l.children.length);",
           "html": "<div id=\"card\"><h3>Картка</h3><p>Опис</p></div><ul id=\"list\"><li>Один</li></ul>"
@@ -196,7 +196,7 @@
         {
           "id": "7-7-1",
           "level": "Легке",
-          "description": "1. Створи через createElement елемент li з текстом \"Другий\".\n2. Вставити його в #list через append.\n3. Створи li з текстом \"Нульовий\" і вставити на початок через prepend.\n4. Виведи кількість children у #list.",
+          "description": "Створення елементів.\nНа сторінці є: <ul id=\"list\"> з одним li «Перший», і <div id=\"out\">.\nНагадую: document.createElement(\"li\") створює елемент, але на сторінці його ще немає. append(елемент) вставляє в кінець, prepend(елемент) на початок.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядки: const list = document.querySelector(\"#list\"); const second = document.createElement(\"li\"); second.textContent = \"Другий\";\n2. Рядок: list.append(second); (вставили в кінець).\n3. Рядки: const zero = document.createElement(\"li\"); zero.textContent = \"Нульовий\"; list.prepend(zero); (вставили на початок).\n4. Рядок: console.log(list.children.length); Має бути 3.\n5. Запусти. У списку мають бути: Нульовий, Перший, Другий.\n\nПриклад тієї самої форми:\nconst p = document.createElement('p');\np.textContent = 'Новий абзац';\ndocument.body.append(p);",
           "starter": "// Твій код тут",
           "example": "const p = document.createElement('p');\np.textContent = 'Новий абзац';\ndocument.body.append(p);",
           "html": "<ul id=\"list\"><li>Перший</li></ul><div id=\"out\"></div>"
@@ -204,7 +204,7 @@
         {
           "id": "7-7-2",
           "level": "Середнє",
-          "description": "Список з масиву.\n1. Оголоси масив tasks: \"Прати\", \"Готувати\", \"Вчити JS\".\n2. У for...of для кожного створи li, задай textContent, додай клас \"task\" і append у #list.\n3. Створи button з текстом \"Кнопка\", додай атрибут type = \"button\" через setAttribute і вставити в #out.\n4. Виведи list.children.length і #out.innerHTML.",
+          "description": "Список з масиву.\nНа сторінці є: <ul id=\"list\"> і <div id=\"out\">.\nЩо робимо: масив рядків перетворюємо на пункти списку на сторінці.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: const tasks = [\"Прати\", \"Готувати\", \"Вчити JS\"];\n2. Рядок: const list = document.querySelector(\"#list\");\n3. Цикл:\n   for (const t of tasks) {\n     const li = document.createElement(\"li\");\n     li.textContent = t;\n     li.classList.add(\"task\");\n     list.append(li);\n   }\n   Тобто для кожного рядка: створили li, записали текст, додали клас, вставили в список.\n4. Рядки: const btn = document.createElement(\"button\"); btn.textContent = \"Кнопка\"; btn.setAttribute(\"type\", \"button\"); document.querySelector(\"#out\").append(btn);\n5. Рядки: console.log(list.children.length); console.log(document.querySelector(\"#out\").innerHTML);\n6. Запусти. Дивись у вікні «Сторінка» і в консолі.\n\nПриклад тієї самої форми:\nconst names = ['a', 'b'];\nconst ul = document.querySelector('ul');\nfor (const n of names) {\n  const li = document.createElement('li');\n  li.textContent = n;\n  ul.append(li);\n}",
           "starter": "// Твій код тут",
           "example": "const names = ['a', 'b'];\nconst ul = document.querySelector('ul');\nfor (const n of names) {\n  const li = document.createElement('li');\n  li.textContent = n;\n  ul.append(li);\n}",
           "html": "<ul id=\"list\"><li>Перший</li></ul><div id=\"out\"></div>"
@@ -227,7 +227,7 @@
         {
           "id": "7-8-1",
           "level": "Легке",
-          "description": "1. Видали #msg зі сторінки.\n2. Знайди перший li у #list і видали його.\n3. Виведи кількість li, що залишились.",
+          "description": "Видалення елементів.\nНа сторінці є: <ul id=\"list\"> з чотирма li і <div id=\"msg\">.\nНагадую: elem.remove() видаляє елемент зі сторінки.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: document.querySelector(\"#msg\").remove();\n2. Рядок: document.querySelector(\"#list li\").remove(); (querySelector знаходить перший li, і ми його видаляємо).\n3. Рядок: console.log(document.querySelectorAll(\"#list li\").length); Має бути 3.\n4. Запусти. Подивись у вікні «Сторінка»: повідомлення і перший пункт зникли.\n\nПриклад тієї самої форми:\nconst el = document.querySelector('p');\nel.remove();",
           "starter": "// Твій код тут",
           "example": "const el = document.querySelector('p');\nel.remove();",
           "html": "<ul id=\"list\"><li>Один</li><li class=\"old\">Два</li><li>Три</li><li class=\"old\">Чотири</li></ul><div id=\"msg\">Повідомлення <button id=\"close\">x</button></div>"
@@ -235,7 +235,7 @@
         {
           "id": "7-8-2",
           "level": "Середнє",
-          "description": "1. Знайди через querySelectorAll усі .old.\n2. У for...of видали кожен.\n3. Виведи, скільки li залишилось.\n4. Видали останній li (list.lastElementChild.remove()).\n5. Поясни коментарем, чому після remove() змінна old все ще існує.",
+          "description": "Видалення групи.\nНа сторінці є: <ul id=\"list\"> з чотирма li (два з класом old) і <div id=\"msg\">.\nНагадую: querySelectorAll повертає ВСІ елементи, їх можна пройти циклом for...of.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: const old = document.querySelectorAll(\".old\");\n2. Цикл: for (const el of old) { el.remove(); }\n3. Рядок: console.log(document.querySelectorAll(\"#list li\").length); Має бути 2.\n4. Рядки: const list = document.querySelector(\"#list\"); list.lastElementChild.remove(); (видаляє останній li).\n5. Запусти. Подивись у вікні «Сторінка».\n6. Коментарем поясни: чому змінна old після remove() все ще існує (видалили елемент зі сторінки, а не з пам'яті).\n\nПриклад тієї самої форми:\nconst all = document.querySelectorAll('.x');\nfor (const el of all) el.remove();\nconsole.log(document.querySelectorAll('.x').length);   // 0",
           "starter": "// Твій код тут",
           "example": "const all = document.querySelectorAll('.x');\nfor (const el of all) el.remove();\nconsole.log(document.querySelectorAll('.x').length);   // 0",
           "html": "<ul id=\"list\"><li>Один</li><li class=\"old\">Два</li><li>Три</li><li class=\"old\">Чотири</li></ul><div id=\"msg\">Повідомлення <button id=\"close\">x</button></div>"
@@ -258,7 +258,7 @@
         {
           "id": "7-9-1",
           "level": "Легке",
-          "description": "1. Повісь на #btn слухача click, який виводить \"Клік!\".\n2. Запусти код, потім клікни кнопку у вікні \"Сторінка\" кілька разів.\n3. Повісь на #box слухач mouseenter, що виводить \"Наведено\".",
+          "description": "Перша подія.\nНа сторінці є: <button id=\"btn\">, <p id=\"out\">0</p>, <div id=\"box\">.\nНагадую: elem.addEventListener(\"подія\", функція) — «коли станеться ця подія, запусти функцію». click — клік, mouseenter — курсор зайшов на елемент.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: document.querySelector(\"#btn\").addEventListener(\"click\", () => { console.log(\"Клік!\"); });\n2. Рядок: document.querySelector(\"#box\").addEventListener(\"mouseenter\", () => { console.log(\"Наведено\"); });\n3. Запусти код. Потім у вікні «Сторінка» клікни кнопку кілька разів і наведи курсор на сірий квадрат. Дивись консоль.\n\nПриклад тієї самої форми:\nconst b = document.querySelector('button');\nb.addEventListener('click', () => console.log('hi'));",
           "starter": "// Твій код тут",
           "example": "const b = document.querySelector('button');\nb.addEventListener('click', () => console.log('hi'));",
           "html": "<button id=\"btn\">Натисни</button><p id=\"out\">0</p><div id=\"box\" style=\"width:80px;height:80px;background:#cbd5e1;margin-top:8px\"></div>"
@@ -266,7 +266,7 @@
         {
           "id": "7-9-2",
           "level": "Середнє",
-          "description": "Лічильник кліків.\n1. Оголоси let count = 0.\n2. На #btn повісь слухач click: збільшуй count і записуй його в #out через textContent.\n3. Клікни кнопку кілька разів у вікні сторінки.\n4. Повісь на #box слухач click: якщо box.style.backgroundColor дорівнює \"tomato\", постав \"#cbd5e1\", інакше постав \"tomato\".",
+          "description": "Лічильник кліків.\nНа сторінці є: <button id=\"btn\">, <p id=\"out\">0</p>, <div id=\"box\">.\nЩо робимо: кожен клік додає 1, число показуємо на сторінці; квадрат міняє колір кліком.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: let count = 0;\n2. Рядок: const out = document.querySelector(\"#out\");\n3. Слухач: document.querySelector(\"#btn\").addEventListener(\"click\", () => { count++; out.textContent = count; });\n4. Рядок: const box = document.querySelector(\"#box\");\n5. Слухач: box.addEventListener(\"click\", () => { if (box.style.backgroundColor === \"tomato\") { box.style.backgroundColor = \"#cbd5e1\"; } else { box.style.backgroundColor = \"tomato\"; } });\n6. Запусти. Клікай кнопку (число росте) і квадрат (змінює колір).\n\nПриклад тієї самої форми:\nlet n = 0;\nconst b = document.querySelector('button');\nb.addEventListener('click', () => {\n  n++;\n  console.log(n);\n});",
           "starter": "// Твій код тут",
           "example": "let n = 0;\nconst b = document.querySelector('button');\nb.addEventListener('click', () => {\n  n++;\n  console.log(n);\n});",
           "html": "<button id=\"btn\">Натисни</button><p id=\"out\">0</p><div id=\"box\" style=\"width:80px;height:80px;background:#cbd5e1;margin-top:8px\"></div>"
@@ -289,7 +289,7 @@
         {
           "id": "7-10-1",
           "level": "Легке",
-          "description": "1. Повісь на #form слухач submit.\n2. Першим рядком виклич event.preventDefault().\n3. Виведи \"Надіслано\".\n4. Введи щось у форму на сторінці й натисни кнопку. Переконайся, що сторінка не перезавантажилась.",
+          "description": "Подія submit.\nНа сторінці є: <form id=\"form\"> з двома полями і кнопкою «Надіслати».\nНагадую: при відправці форми браузер за замовчуванням перезавантажує сторінку. event.preventDefault() цьому заважає. event — об'єкт події, його браузер передає в функцію першим параметром.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Слухач: document.querySelector(\"#form\").addEventListener(\"submit\", (event) => { });\n2. ВСЕРЕДИНІ { } першим рядком: event.preventDefault();\n3. Другим рядком: console.log(\"Надіслано\");\n4. Запусти. У вікні «Сторінка» введи щось і натисни «Надіслати». У консолі має з'явитись «Надіслано», а сторінка не перезавантажуватись.\n\nПриклад тієї самої форми:\nconst f = document.querySelector('form');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('ok');\n});",
           "starter": "// Твій код тут",
           "example": "const f = document.querySelector('form');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('ok');\n});",
           "html": "<form id=\"form\"><input id=\"name\" name=\"name\" type=\"text\" placeholder=\"Ім'я\"><input id=\"age\" name=\"age\" type=\"number\" placeholder=\"Вік\"><button type=\"submit\">Надіслати</button></form><ul id=\"log\"></ul>"
@@ -297,7 +297,7 @@
         {
           "id": "7-10-2",
           "level": "Середнє",
-          "description": "Зчитування полів.\n1. У submit виведи значення name і age (form.elements.name.value, form.elements.age.value).\n2. Склади об'єкт user: { name, age } (age перетвори на число через Number).\n3. Виведи user.\n4. Після виведення очисти форму через form.reset().",
+          "description": "Зчитування полів форми.\nНа сторінці є: <form id=\"form\"> з полями name (текст) і age (число), і <ul id=\"log\">.\nНагадую: form.elements.name.value — значення поля з name=\"name\". Значення з поля завжди текст, тому число робимо через Number().\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Слухач: const form = document.querySelector(\"#form\"); form.addEventListener(\"submit\", (event) => { });\n2. ВСЕРЕДИНІ { } першим: event.preventDefault();\n3. Далі: console.log(form.elements.name.value); і console.log(form.elements.age.value);\n4. Далі: const user = { name: form.elements.name.value, age: Number(form.elements.age.value) };\n5. Далі: console.log(user);\n6. Останнім усередині: form.reset(); (очищає поля).\n7. Запусти. Введи ім'я і вік, натисни кнопку.\n\nПриклад тієї самої форми:\nconst f = document.querySelector('form');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log(f.elements.city.value);\n  f.reset();\n});",
           "starter": "// Твій код тут",
           "example": "const f = document.querySelector('form');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log(f.elements.city.value);\n  f.reset();\n});",
           "html": "<form id=\"form\"><input id=\"name\" name=\"name\" type=\"text\" placeholder=\"Ім'я\"><input id=\"age\" name=\"age\" type=\"number\" placeholder=\"Вік\"><button type=\"submit\">Надіслати</button></form><ul id=\"log\"></ul>"
@@ -320,7 +320,7 @@
         {
           "id": "7-11-1",
           "level": "Легке",
-          "description": "1. На #text повісь слухач input, що виводить поточне значення.\n2. Введи кілька літер у полі.\n3. На #sel повісь слухач change, що виводить вибране значення.\n4. Змінюй вибір у списку.",
+          "description": "Події input і change.\nНа сторінці є: <input id=\"text\">, <select id=\"sel\"> (uk/en), чекбокс, <p id=\"out\">.\nНагадую: input спрацьовує на кожну введену літеру. change спрацьовує, коли значення змінили (вибір у списку). event.target — елемент, де сталась подія, event.target.value — його значення.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Слухач: document.querySelector(\"#text\").addEventListener(\"input\", (event) => { console.log(event.target.value); });\n2. Слухач: document.querySelector(\"#sel\").addEventListener(\"change\", (event) => { console.log(event.target.value); });\n3. Запусти. У вікні «Сторінка» пиши в полі і міняй вибір у списку. Дивись консоль.\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\ni.addEventListener('input', (e) => console.log(e.target.value));",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\ni.addEventListener('input', (e) => console.log(e.target.value));",
           "html": "<input id=\"text\" type=\"text\" placeholder=\"Пиши тут\"><select id=\"sel\"><option value=\"uk\">Українська</option><option value=\"en\">English</option></select><label><input id=\"chk\" type=\"checkbox\"> Згоден</label><p id=\"out\">—</p>"
@@ -328,7 +328,7 @@
         {
           "id": "7-11-2",
           "level": "Середнє",
-          "description": "Жива підказка.\n1. На #text повісь input: записуй у #out рядок \"Довжина: N\" (довжина value).\n2. На #chk повісь change: виводь в #out \"Згоден\" або \"Не згоден\" залежно від checked.\n3. На #sel повісь change: записуй в #out вибраний value.\n4. Перевір усе у вікні сторінки.",
+          "description": "Жива підказка.\nНа сторінці є: <input id=\"text\">, <select id=\"sel\">, чекбокс <input id=\"chk\">, і <p id=\"out\">.\nЩо робимо: тримаємо підказку в #out, яка оновлюється на льоту.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядок: const out = document.querySelector(\"#out\");\n2. Слухач: document.querySelector(\"#text\").addEventListener(\"input\", (event) => { out.textContent = `Довжина: ${event.target.value.length}`; }); Косі лапки.\n3. Слухач: document.querySelector(\"#chk\").addEventListener(\"change\", (event) => { out.textContent = event.target.checked ? \"Згоден\" : \"Не згоден\"; });\n4. Слухач: document.querySelector(\"#sel\").addEventListener(\"change\", (event) => { out.textContent = event.target.value; });\n5. Запусти. Перевір усі три елементи у вікні «Сторінка».\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\nconst o = document.querySelector('p');\ni.addEventListener('input', (e) => {\n  o.textContent = e.target.value.toUpperCase();\n});",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\nconst o = document.querySelector('p');\ni.addEventListener('input', (e) => {\n  o.textContent = e.target.value.toUpperCase();\n});",
           "html": "<input id=\"text\" type=\"text\" placeholder=\"Пиши тут\"><select id=\"sel\"><option value=\"uk\">Українська</option><option value=\"en\">English</option></select><label><input id=\"chk\" type=\"checkbox\"> Згоден</label><p id=\"out\">—</p>"
@@ -351,7 +351,7 @@
         {
           "id": "7-12-1",
           "level": "Легке",
-          "description": "1. На #field повісь keydown, що виводить event.key.\n2. Клікни в поле і тисни різні клавіші: літери, Enter, Backspace, стрілки.\n3. Запиши в коментарі, що виводить пробіл (подивись у консолі).",
+          "description": "Клавіші.\nНа сторінці є: <input id=\"field\">, <p id=\"out\">, <div id=\"box\">.\nНагадую: keydown — натиснули клавішу. event.key — яка саме клавіша: \"a\", \"Enter\", \"Backspace\", \"ArrowLeft\", \" \" (пробіл).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Слухач: document.querySelector(\"#field\").addEventListener(\"keydown\", (event) => { console.log(event.key); });\n2. Запусти. Клікни в поле у вікні «Сторінка» і тисни літери, Enter, Backspace, стрілки. Дивись консоль.\n3. Коментарем запиши, що виводить пробіл.\n\nПриклад тієї самої форми:\nconst i = document.querySelector('input');\ni.addEventListener('keydown', (e) => console.log(e.key));",
           "starter": "// Твій код тут",
           "example": "const i = document.querySelector('input');\ni.addEventListener('keydown', (e) => console.log(e.key));",
           "html": "<input id=\"field\" type=\"text\" placeholder=\"Натискай клавіші\"><p id=\"out\">—</p><div id=\"box\" style=\"width:40px;height:40px;background:tomato;position:relative;left:0\"></div>"
@@ -359,7 +359,7 @@
         {
           "id": "7-12-2",
           "level": "Середнє",
-          "description": "1. На document повісь keydown. Якщо event.key === \"Enter\", виводь \"Enter!\".\n2. Якщо \"Escape\", очищай поле #field (value = \"\").\n3. Записуй у #out останню натиснуту клавішу.\n4. Перевір у вікні (спершу клікни у вікно сторінки, щоб воно було в фокусі).",
+          "description": "Реакція на окремі клавіші.\nНа сторінці є: <input id=\"field\">, <p id=\"out\">.\nЩо робимо: слухаємо клавіші на всьому документі (не лише в полі).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядки: const field = document.querySelector(\"#field\"); const out = document.querySelector(\"#out\");\n2. Слухач: document.addEventListener(\"keydown\", (event) => { });\n3. ВСЕРЕДИНІ { } перший: if (event.key === \"Enter\") { console.log(\"Enter!\"); }\n4. Другий: if (event.key === \"Escape\") { field.value = \"\"; }\n5. Третій: out.textContent = event.key; (запис останньої клавіші).\n6. Запусти. Спершу клікни у вікно «Сторінка», щоб воно було в фокусі, тоді тисни клавіші.\n\nПриклад тієї самої форми:\ndocument.addEventListener('keydown', (e) => {\n  if (e.key === 'a') console.log('літера a');\n});",
           "starter": "// Твій код тут",
           "example": "document.addEventListener('keydown', (e) => {\n  if (e.key === 'a') console.log('літера a');\n});",
           "html": "<input id=\"field\" type=\"text\" placeholder=\"Натискай клавіші\"><p id=\"out\">—</p><div id=\"box\" style=\"width:40px;height:40px;background:tomato;position:relative;left:0\"></div>"
@@ -367,7 +367,7 @@
         {
           "id": "7-12-3",
           "level": "Складніше",
-          "description": "Рух по стрілках.\n1. Оголоси let x = 0.\n2. На document повісь keydown: на ArrowRight збільшуй x на 10, на ArrowLeft зменшуй на 10 (не менше 0).\n3. Після кожної зміни записуй box.style.left = x + \"px\".\n4. Додай #out текст \"x = ...\".\n5. Передбач у коментарі, що буде з x, якщо натиснути вправо 3 рази, вліво 5 разів.\n6. Перевір.",
+          "description": "Рух по стрілках.\nНа сторінці є: <div id=\"box\"> (червоний квадрат) і <p id=\"out\">.\nЩо робимо: стрілками вправо і вліво двигаємо квадрат. Позицію тримаємо в змінній x (як число в коробці).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядки: let x = 0; const box = document.querySelector(\"#box\"); const out = document.querySelector(\"#out\");\n2. Слухач: document.addEventListener(\"keydown\", (event) => { });\n3. ВСЕРЕДИНІ { }: if (event.key === \"ArrowRight\") { x += 10; }\n4. Далі: if (event.key === \"ArrowLeft\") { x -= 10; if (x < 0) { x = 0; } } (не лишаємо менше 0).\n5. Далі: box.style.left = x + \"px\"; (квадрат рухається).\n6. Далі: out.textContent = \"x = \" + x;\n7. НЕ запускай. Коментарем запиши, що буде з x після 3 натискань вправо і 5 вліво.\n8. Запусти і перевір у вікні «Сторінка» (спершу клікни у вікно).\n\nПриклад тієї самої форми:\nlet pos = 0;\ndocument.addEventListener('keydown', (e) => {\n  if (e.key === 'ArrowDown') pos += 5;\n  console.log(pos);\n});",
           "starter": "// Твій код тут",
           "example": "let pos = 0;\ndocument.addEventListener('keydown', (e) => {\n  if (e.key === 'ArrowDown') pos += 5;\n  console.log(pos);\n});",
           "html": "<input id=\"field\" type=\"text\" placeholder=\"Натискай клавіші\"><p id=\"out\">—</p><div id=\"box\" style=\"width:40px;height:40px;background:tomato;position:relative;left:0\"></div>"
@@ -382,7 +382,7 @@
         {
           "id": "7-13-1",
           "level": "Легке",
-          "description": "1. Повісь на #card слухач click із параметром event.\n2. Виведи event.type, event.target.tagName, event.currentTarget.id.\n3. Клікай по різних частинах картки: заголовок, кнопки, порожнє місце.\n4. Запиши в коментарі, чим target відрізняється від currentTarget.",
+          "description": "Об'єкт події.\nНа сторінці є: <div id=\"card\"> з заголовком і двома кнопками.\nНагадую: event.type — тип події. event.target — на чому САМЕ клікнули (заголовок, кнопка...). event.currentTarget — де повішено слухач (тут card).\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Слухач: document.querySelector(\"#card\").addEventListener(\"click\", (event) => { });\n2. ВСЕРЕДИНІ { }: console.log(event.type, event.target.tagName, event.currentTarget.id);\n3. Запусти. Клікай по заголовку, по кнопках і по порожньому місцю картки. Дивись консоль.\n4. Коментарем одним реченням запиши різницю між target і currentTarget.\n\nПриклад тієї самої форми:\nconst c = document.querySelector('div');\nc.addEventListener('click', (e) => {\n  console.log(e.type, e.target.tagName);\n});",
           "starter": "// Твій код тут",
           "example": "const c = document.querySelector('div');\nc.addEventListener('click', (e) => {\n  console.log(e.type, e.target.tagName);\n});",
           "html": "<div id=\"card\" class=\"card\" style=\"padding:12px;background:#e2e8f0\"><h3 id=\"title\">Картка</h3><button class=\"btn\" data-id=\"1\">Кнопка 1</button><button class=\"btn\" data-id=\"2\">Кнопка 2</button></div>"
@@ -390,7 +390,7 @@
         {
           "id": "7-13-2",
           "level": "Середнє",
-          "description": "Яка кнопка.\n1. Повісь на кожну .btn окремий слухач (через querySelectorAll і for...of) один і той самий колбек onBtn(event).\n2. У onBtn виведи event.target.dataset.id і event.target.textContent.\n3. Зміни у onBtn колір кнопки на \"tomato\" через event.target.style.backgroundColor.\n4. Клікай різні кнопки.",
+          "description": "Яка кнопка.\nНа сторінці є: дві кнопки з класом btn, у кожної data-id (1 і 2).\nНагадую: Атрибут data-id читається як event.target.dataset.id. Одну функцію можна повісити на багато елементів.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Функція: function onBtn(event) { }\n2. ВСЕРЕДИНІ { }: console.log(event.target.dataset.id, event.target.textContent);\n3. Ще рядок усередині: event.target.style.backgroundColor = \"tomato\";\n4. Під функцією: for (const b of document.querySelectorAll(\".btn\")) { b.addEventListener(\"click\", onBtn); } (кожній кнопці вішаємо ту саму функцію; без дужок після onBtn).\n5. Запусти. Клікай кнопки.\n\nПриклад тієї самої форми:\nfunction onClick(e) {\n  console.log(e.target.dataset.id);\n}\nfor (const b of document.querySelectorAll('button')) {\n  b.addEventListener('click', onClick);\n}",
           "starter": "// Твій код тут",
           "example": "function onClick(e) {\n  console.log(e.target.dataset.id);\n}\nfor (const b of document.querySelectorAll('button')) {\n  b.addEventListener('click', onClick);\n}",
           "html": "<div id=\"card\" class=\"card\" style=\"padding:12px;background:#e2e8f0\"><h3 id=\"title\">Картка</h3><button class=\"btn\" data-id=\"1\">Кнопка 1</button><button class=\"btn\" data-id=\"2\">Кнопка 2</button></div>"
@@ -413,7 +413,7 @@
         {
           "id": "7-14-1",
           "level": "Легка",
-          "description": "Лічильник.\n1. Є #minus, #plus, #reset і #value з числом 0.\n2. Повісь слухачі: plus збільшує значення на 1, minus зменшує, reset обнуляє. Записуй у #value через textContent.\n3. Якщо значення більше 0, колір #value зелений, менше 0 червоний, 0 чорний.",
+          "description": "Лічильник.\nНа сторінці є: кнопки #minus, #plus, #reset і число #value (спочатку 0).\nЩо робимо: робимо справжній лічильник. Число тримаємо в змінній count, а в #value показуємо.\nКод пиши в порожньому редакторі зверху вниз. Кожен console.log видно в консолі справа.\n1. Рядки: let count = 0; const value = document.querySelector(\"#value\");\n2. Функція показу:\n   function render() {\n     value.textContent = count;\n     if (count > 0) { value.style.color = \"green\"; }\n     else if (count < 0) { value.style.color = \"red\"; }\n     else { value.style.color = \"black\"; }\n   }\n3. Слухач: document.querySelector(\"#plus\").addEventListener(\"click\", () => { count++; render(); });\n4. Слухач: document.querySelector(\"#minus\").addEventListener(\"click\", () => { count--; render(); });\n5. Слухач: document.querySelector(\"#reset\").addEventListener(\"click\", () => { count = 0; render(); });\n6. Запусти. Клікай: більше нуля зелене, менше червоне, нуль чорне.\n\nПриклад тієї самої форми:\nconst b = document.querySelector('button');\nb.addEventListener('click', () => console.log('hi'));",
           "starter": "// Твій код тут",
           "example": "const b = document.querySelector('button');\nb.addEventListener('click', () => console.log('hi'));",
           "html": "<button id=\"minus\">-</button> <span id=\"value\">0</span> <button id=\"plus\">+</button> <button id=\"reset\">Скинути</button>"
