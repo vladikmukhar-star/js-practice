@@ -10,7 +10,7 @@
     {
      "id": "3-1-1",
      "level": "Легке",
-     "description": "Список гостей.\n1. Оголоси через const масив guests зі значеннями \"Анна\", \"Богдан\", \"Віка\", \"Гліб\".\n2. Виведи перший елемент.\n3. Виведи третій елемент.\n4. Виведи довжину масиву.\n5. Виведи елемент з індексом 10.\n6. Перед кожним виведенням у коментарі запиши, що очікуєш.",
+     "description": "Список гостей.\nНагадую: елементи масиву мають номери з 0. Перший — [0], другий — [1], третій — [2]. Якщо номера немає, вийде undefined («нічого»), помилки не буде.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const guests = [\"Анна\", \"Богдан\", \"Віка\", \"Гліб\"];\n2. Рядок: console.log(guests[0]); (перший).\n3. Рядок: console.log(guests[2]); (третій: номер 2).\n4. Рядок: console.log(guests.length); (скільки всього елементів).\n5. Рядок: console.log(guests[10]); (такого місця немає).\n6. НЕ запускай. Перед кожним console.log допиши коментарем, що, на твою думку, виведеться.\n7. Запусти. Очікується: Анна, Віка, 4, undefined.\n\nПриклад тієї самої форми:\nconst colors = ['red', 'green', 'blue'];\nconsole.log(colors[1]);       // green\nconsole.log(colors.length);   // 3\nconsole.log(colors[9]);       // undefined",
      "starter": "// Твій код тут",
      "example": "const colors = ['red', 'green', 'blue'];\nconsole.log(colors[1]);       // green\nconsole.log(colors.length);   // 3\nconsole.log(colors[9]);       // undefined"
     },
@@ -38,14 +38,14 @@
     {
      "id": "3-2-1",
      "level": "Легке",
-     "description": "Виправлення в списку.\n1. Оголоси через const масив cities зі значеннями \"Київ\", \"Львів\", \"Одеса\".\n2. Заміни \"Львів\" на \"Харків\" через індекс.\n3. Виведи весь масив.\n4. Заміни останній елемент на \"Дніпро\" через cities.length.\n5. Виведи масив ще раз.",
+     "description": "Виправлення в списку.\nНагадую: щоб замінити елемент, пиши масив[номер] = нове_значення. Останній елемент має номер length - 1.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const cities = [\"Київ\", \"Львів\", \"Одеса\"];\n2. Рядок: cities[1] = \"Харків\"; (Львів стоїть на місці 1).\n3. Рядок: console.log(cities);\n4. Рядок: cities[cities.length - 1] = \"Дніпро\"; (останнє місце).\n5. Рядок: console.log(cities);\n6. Запусти. Очікується [Київ, Харків, Одеса] і [Київ, Харків, Дніпро].\n\nПриклад тієї самої форми:\nconst items = ['a', 'b', 'c'];\nitems[0] = 'z';\nconsole.log(items);   // z, b, c",
      "starter": "// Твій код тут",
      "example": "const items = ['a', 'b', 'c'];\nitems[0] = 'z';\nconsole.log(items);   // z, b, c"
     },
     {
      "id": "3-2-2",
      "level": "Середнє",
-     "description": "Лічильник у масиві.\n1. Оголоси через const масив scores зі значеннями 10, 20, 30.\n2. Збільш перший елемент на 5 (одним рядком, використай +=).\n3. Подвій другий елемент (*=).\n4. Заміни третій елемент на суму перших двох.\n5. Виведи масив.\n6. Запиши в коментарі, що очікував, до запуску.",
+     "description": "Лічильник у масиві.\nНагадую: arr[0] += 5 те саме, що arr[0] = arr[0] + 5. *= множить.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const scores = [10, 20, 30];\n2. Рядок: scores[0] += 5; (10 стане 15).\n3. Рядок: scores[1] *= 2; (20 стане 40).\n4. Рядок: scores[2] = scores[0] + scores[1]; (третій стане сумою двох перших).\n5. НЕ запускай. Коментарем запиши, що очікуєш у масиві.\n6. Рядок: console.log(scores);\n7. Запусти і порівняй. Очікується [15, 40, 55].\n\nПриклад тієї самої форми:\nconst arr = [1, 2, 3];\narr[0] += 9;\narr[1] *= 4;\narr[2] = arr[0] + arr[1];\nconsole.log(arr);   // 10, 8, 18",
      "starter": "// Твій код тут",
      "example": "const arr = [1, 2, 3];\narr[0] += 9;\narr[1] *= 4;\narr[2] = arr[0] + arr[1];\nconsole.log(arr);   // 10, 8, 18"
     },
@@ -66,21 +66,21 @@
     {
      "id": "3-3-1",
      "level": "Легке",
-     "description": "Число проти масиву.\n1. Оголоси через let змінну n1 зі значенням 10.\n2. Оголоси через let змінну n2 і запиши в неї n1.\n3. Зміни n2 на 50.\n4. Виведи n1 і n2.\n5. Оголоси через const масив a1 зі значеннями 1, 2, 3.\n6. Оголоси через const масив a2 і запиши в нього a1.\n7. Зміни a2[0] на 50.\n8. Виведи a1 і a2.\n9. Перед запуском у коментарі запиши, що очікуєш в обох випадках.",
+     "description": "Число проти масиву.\nЩо робимо: порівнюємо, як копіюється просте число і як копіюється масив.\nНагадую: число копіюється як значення, і друга змінна живе окремо. Масив не копіюється: друга змінна просто дає друге ім'я тому самому масиву.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: let n1 = 10; і let n2 = n1;\n2. Рядок: n2 = 50;\n3. Рядок: console.log(n1, n2);\n4. Рядки: const a1 = [1, 2, 3]; і const a2 = a1;\n5. Рядок: a2[0] = 50;\n6. Рядок: console.log(a1, a2);\n7. НЕ запускай. Коментарем запиши, що очікуєш в обох випадках (10 50? і що в масивах?).\n8. Запусти і порівняй.\n\nПриклад тієї самої форми:\nlet p = 1;\nlet q = p;\nq = 7;\nconsole.log(p, q);   // 1  7\nconst m = ['a'];\nconst n = m;\nn[0] = 'b';\nconsole.log(m, n);   // [b]  [b]",
      "starter": "// Твій код тут",
      "example": "let p = 1;\nlet q = p;\nq = 7;\nconsole.log(p, q);   // 1  7\nconst m = ['a'];\nconst n = m;\nn[0] = 'b';\nconsole.log(m, n);   // [\"b\"]  [\"b\"]"
     },
     {
      "id": "3-3-2",
      "level": "Середнє",
-     "description": "Порівняння масивів.\n1. Оголоси через const масиви first = [1, 2] та second = [1, 2] (окремо, двічі напиши літерал).\n2. Оголоси const third = first.\n3. Виведи first === second.\n4. Виведи first === third.\n5. Запиши в коментарі до запуску передбачення і поясни, чому саме так.",
+     "description": "Порівняння масивів.\nНагадую: === для масивів питає «це той самий масив?», а не «там однакове?». Два окремо написані масиви завжди різні, навіть якщо вміст однаковий.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const first = [1, 2]; і const second = [1, 2]; (двічі написав окремо).\n2. Рядок: const third = first;\n3. Рядки: console.log(first === second); і console.log(first === third);\n4. НЕ запускай. Коментарем запиши передбачення і чому так.\n5. Запусти і порівняй. Очікується false і true.\n\nПриклад тієї самої форми:\nconst u = [3];\nconst v = [3];\nconst w = u;\nconsole.log(u === v);   // false, два різних масиви\nconsole.log(u === w);   // true, той самий масив",
      "starter": "// Твій код тут",
      "example": "const u = [3];\nconst v = [3];\nconst w = u;\nconsole.log(u === v);   // false, два різні масиви\nconsole.log(u === w);   // true, той самий масив"
     },
     {
      "id": "3-3-3",
      "level": "Складніше",
-     "description": "Функція змінює масив.\n1. Оголоси функцію addZero(list), яка робить list[0] = 0 (нічого не повертає).\n2. Оголоси const масив data зі значеннями 5, 6, 7.\n3. Не запускаючи, запиши в коментарі: що буде в data після addZero(data)?\n4. Виклич addZero(data) і виведи data.\n5. Оголоси функцію resetNumber(num), яка робить num = 0.\n6. Оголоси let score зі значенням 9, виклич resetNumber(score) і виведи score.\n7. Коментарем поясни різницю між п.4 і п.6.",
+     "description": "Функція змінює масив.\nНагадую: у функцію масив потрапляє як те саме ім'я, тож зміна всередині чіпає справжній масив. А число копіюється, і зміна всередині на справжнє число не діє.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function addZero(list) { list[0] = 0; }\n2. Рядок: const data = [5, 6, 7];\n3. НЕ запускай. Коментарем запиши, що буде в data після addZero(data).\n4. Рядки: addZero(data); і console.log(data);\n5. Функція: function resetNumber(num) { num = 0; }\n6. Рядки: let score = 9; resetNumber(score); console.log(score);\n7. Запусти. Очікується [0, 6, 7] і 9.\n8. Коментарем одним реченням поясни різницю між п.4 і п.6.\n\nПриклад тієї самої форми:\nfunction setFirst(arr) {\n  arr[0] = 'X';\n}\nconst letters = ['a', 'b'];\nsetFirst(letters);\nconsole.log(letters);   // X, b",
      "starter": "// Твій код тут",
      "example": "function setFirst(arr) {\n  arr[0] = 'X';\n}\nconst letters = ['a', 'b'];\nsetFirst(letters);\nconsole.log(letters);   // X, b"
     }
@@ -94,21 +94,21 @@
     {
      "id": "3-4a-1",
      "level": "Легке",
-     "description": "Додаємо в кінець.\n1. Оголоси через const масив books зі значеннями \"Кобзар\", \"Мойсей\".\n2. Додай у кінець через push \"Лісова пісня\".\n3. Виведи масив books.\n4. Виведи books.length.",
+     "description": "Додаємо в кінець.\nНагадую: масив.push(значення) кладе значення в кінець масиву. Сам масив при цьому змінюється.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const books = [\"Кобзар\", \"Мойсей\"];\n2. Рядок: books.push(\"Лісова пісня\");\n3. Рядок: console.log(books);\n4. Рядок: console.log(books.length);\n5. Запусти. Очікується [Кобзар, Мойсей, Лісова пісня] і 3.\n\nПриклад тієї самої форми:\nconst toys = ['м’яч'];\ntoys.push('лялька');\nconsole.log(toys);          // м’яч, лялька\nconsole.log(toys.length);   // 2",
      "starter": "// Твій код тут",
      "example": "const toys = ['м’яч'];\ntoys.push('лялька');\nconsole.log(toys);          // м’яч, лялька\nconsole.log(toys.length);   // 2"
     },
     {
      "id": "3-4a-2",
      "level": "Середнє",
-     "description": "Що повертає push.\n1. Оголоси через const масив nums зі значеннями 5, 6.\n2. Оголоси const result і запиши в неї nums.push(7).\n3. Виведи result.\n4. Виведи nums.",
+     "description": "Що повертає push.\nНагадую: push не лише додає, а й повертає нову довжину масиву (число).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const nums = [5, 6];\n2. Рядок: const result = nums.push(7); (у result піде те, що повернув push).\n3. Рядок: console.log(result);\n4. Рядок: console.log(nums);\n5. Запусти. Очікується 3 і [5, 6, 7].\n\nПриклад тієї самої форми:\nconst letters = ['a'];\nconst answer = letters.push('b');\nconsole.log(answer);    // 2\nconsole.log(letters);   // a, b",
      "starter": "// Твій код тут",
      "example": "const letters = ['a'];\nconst answer = letters.push('b');\nconsole.log(answer);    // число\nconsole.log(letters);   // масив"
     },
     {
      "id": "3-4a-3",
      "level": "Складніше",
-     "description": "Додаємо за умовою.\n1. Оголоси через const масив cart зі значенням \"хліб\".\n2. Оголоси через let змінну money зі значенням 50.\n3. Якщо money >= 30, додай у cart через push \"молоко\".\n4. Якщо money >= 100, додай у cart через push \"сир\".\n5. Виведи cart.\n6. Виведи cart.length.",
+     "description": "Додаємо за умовою.\nЩо робимо: кладемо в кошик товар, тільки якщо вистачає грошей.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const cart = [\"хліб\"]; і let money = 50;\n2. Рядок: if (money >= 30) { cart.push(\"молоко\"); }\n3. Рядок: if (money >= 100) { cart.push(\"сир\"); } (50 менше за 100, тож сир не додасться).\n4. Рядки: console.log(cart); і console.log(cart.length);\n5. Запусти. Очікується [хліб, молоко] і 2.\n\nПриклад тієї самої форми:\nconst bag = ['ручка'];\nlet coins = 20;\nif (coins >= 10) {\n  bag.push('зошит');\n}\nif (coins >= 50) {\n  bag.push('пенал');\n}\nconsole.log(bag);   // ручка, зошит",
      "starter": "// Твій код тут",
      "example": "const bag = ['ручка'];\nlet coins = 20;\nif (coins >= 10) {\n  bag.push('зошит');\n}\nif (coins >= 50) {\n  bag.push('пенал');\n}\nconsole.log(bag);          // що лежить у bag\nconsole.log(bag.length);"
     }
@@ -122,21 +122,21 @@
     {
      "id": "3-4b-1",
      "level": "Легке",
-     "description": "Є чи нема.\n1. Оголоси через const масив pets зі значеннями \"кіт\", \"пес\", \"риба\".\n2. Виведи pets.includes(\"пес\").\n3. Виведи pets.includes(\"слон\").\n4. Виведи pets.includes(\"Пес\") (з великої літери).",
+     "description": "Є чи нема.\nНагадую: масив.includes(значення) повертає true, якщо таке значення є в масиві, інакше false. Порівнюється точно, велика і мала літера різні.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const pets = [\"кіт\", \"пес\", \"риба\"];\n2. Рядок: console.log(pets.includes(\"пес\"));\n3. Рядок: console.log(pets.includes(\"слон\"));\n4. Рядок: console.log(pets.includes(\"Пес\")); (з великої літери).\n5. Запусти. Очікується true, false, false.\n\nПриклад тієї самої форми:\nconst tools = ['ніж', 'ложка'];\nconsole.log(tools.includes('ложка'));   // true\nconsole.log(tools.includes('вилка'));   // false",
      "starter": "// Твій код тут",
      "example": "const tools = ['ніж', 'ложка'];\nconsole.log(tools.includes('ложка'));   // true або false\nconsole.log(tools.includes('вилка'));"
     },
     {
      "id": "3-4b-2",
      "level": "Середнє",
-     "description": "Заборонені паролі.\n1. Оголоси через const масив banned зі значеннями \"1234\", \"qwerty\", \"password\".\n2. Оголоси const pass1 = \"qwerty\".\n3. Якщо banned.includes(pass1), виведи \"Заборонений пароль\", інакше \"Пароль прийнято\".\n4. Оголоси const pass2 = \"Zx9kLm\".\n5. Зроби ту саму перевірку для pass2 (ще один if...else).",
+     "description": "Заборонені паролі.\nЩо робимо: перевіряємо, чи пароль у списку заборонених.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const banned = [\"1234\", \"qwerty\", \"password\"];\n2. Рядок: const pass1 = \"qwerty\";\n3. Рядок: if (banned.includes(pass1)) { console.log(\"Заборонений пароль\"); } else { console.log(\"Пароль прийнято\"); }\n4. Рядок: const pass2 = \"Zx9kLm\";\n5. Така сама перевірка для pass2: ще один if...else, тільки з pass2 замість pass1.\n6. Запусти. Очікується: Заборонений пароль, Пароль прийнято.\n\nПриклад тієї самої форми:\nconst stop = ['aaa', 'bbb'];\nconst word = 'bbb';\nif (stop.includes(word)) {\n  console.log('стоп');\n} else {\n  console.log('ок');\n}",
      "starter": "// Твій код тут",
      "example": "const stop = ['aaa', 'bbb'];\nconst word = 'bbb';\nif (stop.includes(word)) {\n  console.log('стоп');\n} else {\n  console.log('ок');\n}"
     },
     {
      "id": "3-4b-3",
      "level": "Складніше",
-     "description": "Рядок і масив.\n1. Оголоси через const рядок word зі значенням \"javascript\".\n2. Виведи word.includes(\"script\").\n3. Оголоси через const масив letters зі значеннями \"j\", \"a\", \"v\".\n4. Виведи letters.includes(\"script\").\n5. Виведи letters.includes(\"a\").\n6. Виведи word.includes(\"Java\").",
+     "description": "Рядок і масив.\nНагадую: рядок.includes(\"шматок\") питає, чи є шматок десь у тексті. масив.includes(\"елемент\") питає, чи є цілий елемент у масиві.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const word = \"javascript\";\n2. Рядок: console.log(word.includes(\"script\")); (шматок у рядку).\n3. Рядок: const letters = [\"j\", \"a\", \"v\"];\n4. Рядок: console.log(letters.includes(\"script\")); (у масиві немає такого цілого елемента).\n5. Рядок: console.log(letters.includes(\"a\"));\n6. Рядок: console.log(word.includes(\"Java\")); (велика J, не збігається).\n7. Запусти. Очікується true, false, true, false.\n\nПриклад тієї самої форми:\nconst text = 'hello';\nconsole.log(text.includes('ell'));     // true, шматок у рядку\nconst arr = ['h', 'e'];\nconsole.log(arr.includes('he'));       // false, цілого елемента 'he' немає",
      "starter": "// Твій код тут",
      "example": "const text = 'hello';\nconsole.log(text.includes('ell'));     // шматок у рядку\nconst arr = ['h', 'e'];\nconsole.log(arr.includes('he'));       // цілий елемент у масиві"
     }
@@ -150,21 +150,21 @@
     {
      "id": "3-4c-1",
      "level": "Легке",
-     "description": "Розрізаємо за комою.\n1. Оголоси через const рядок text зі значенням \"кіт,пес,риба\".\n2. Розріж його через split(\",\") у const масив animals.\n3. Виведи animals.\n4. Виведи animals.length.",
+     "description": "Розрізаємо за комою.\nНагадую: рядок.split(\",\") розрізає рядок у місцях, де стоїть кома, і дає масив шматків. Сам рядок не змінюється.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const text = \"кіт,пес,риба\";\n2. Рядок: const animals = text.split(\",\");\n3. Рядки: console.log(animals); і console.log(animals.length);\n4. Запусти. Очікується [кіт, пес, риба] і 3.\n\nПриклад тієї самої форми:\nconst line = 'x,y,z';\nconst letters = line.split(',');\nconsole.log(letters);          // x, y, z\nconsole.log(letters.length);   // 3",
      "starter": "// Твій код тут",
      "example": "const line = 'x,y,z';\nconst letters = line.split(',');\nconsole.log(letters);          // масив із трьох елементів\nconsole.log(letters.length);"
     },
     {
      "id": "3-4c-2",
      "level": "Середнє",
-     "description": "Розрізаємо за пробілом.\n1. Оголоси через const рядок sentence зі значенням \"я вчу JavaScript щодня\".\n2. Розріж його через split(\" \") у const масив words.\n3. Виведи words.\n4. Виведи words[2].\n5. Виведи words.length.",
+     "description": "Розрізаємо за пробілом.\nНагадую: у split можна вказати будь-який роздільник, у дужках у лапках. Тут це пробіл \" \".\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const sentence = \"я вчу JavaScript щодня\";\n2. Рядок: const words = sentence.split(\" \");\n3. Рядки: console.log(words); console.log(words[2]); console.log(words.length);\n4. Запусти. Очікується масив із 4 слів, потім JavaScript, потім 4.\n\nПриклад тієї самої форми:\nconst phrase = 'one two three';\nconst items = phrase.split(' ');\nconsole.log(items);\nconsole.log(items[1]);   // two (номер 1, бо рахунок з 0)",
      "starter": "// Твій код тут",
      "example": "const phrase = 'one two three';\nconst items = phrase.split(' ');\nconsole.log(items);\nconsole.log(items[1]);   // другий елемент (номер 1)"
     },
     {
      "id": "3-4c-3",
      "level": "Складніше",
-     "description": "Рядок на літери.\n1. Оголоси через const рядок word зі значенням \"кава\".\n2. Розріж його через split(\"\") (порожні лапки) у const масив letters.\n3. Виведи letters.\n4. Виведи letters.length.\n5. Виведи останню літеру через letters.length - 1.",
+     "description": "Рядок на літери.\nНагадую: split(\"\") з порожніми лапками розрізає рядок на окремі літери. Остання літера має номер length - 1.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const word = \"кава\";\n2. Рядок: const letters = word.split(\"\");\n3. Рядки: console.log(letters); і console.log(letters.length);\n4. Рядок: console.log(letters[letters.length - 1]); (остання літера).\n5. Запусти. Очікується [к, а, в, а], 4, а.\n\nПриклад тієї самої форми:\nconst name = 'сік';\nconst chars = name.split('');\nconsole.log(chars);                    // с, і, к\nconsole.log(chars[chars.length - 1]);  // к",
      "starter": "// Твій код тут",
      "example": "const name = 'сік';\nconst chars = name.split('');\nconsole.log(chars);                   // масив літер\nconsole.log(chars[chars.length - 1]); // остання літера"
     }
@@ -178,21 +178,21 @@
     {
      "id": "3-4d-1",
      "level": "Легке",
-     "description": "Склеюємо.\n1. Оголоси через const масив days зі значеннями \"пн\", \"вт\", \"ср\".\n2. Виведи days.join(\", \").\n3. Виведи days.join(\"\") (порожні лапки).\n4. Виведи days (чи змінився масив?).",
+     "description": "Склеюємо.\nНагадую: масив.join(\" роздільник \") склеює елементи масиву в ОДИН рядок, вставляючи роздільник між ними. Сам масив не змінюється.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const days = [\"пн\", \"вт\", \"ср\"];\n2. Рядок: console.log(days.join(\", \")); (роздільник: кома і пробіл).\n3. Рядок: console.log(days.join(\"\")); (порожні лапки: без роздільника).\n4. Рядок: console.log(days); (масив лишився як був).\n5. Запусти. Очікується пн, вт, ср / пнвтср / [пн, вт, ср].\n\nПриклад тієї самої форми:\nconst nums = ['1', '2', '3'];\nconsole.log(nums.join('+'));   // 1+2+3\nconsole.log(nums);             // масив лишився",
      "starter": "// Твій код тут",
      "example": "const nums = ['1', '2', '3'];\nconsole.log(nums.join('+'));   // рядок\nconsole.log(nums);             // масив"
     },
     {
      "id": "3-4d-2",
      "level": "Середнє",
-     "description": "Дата з частин.\n1. Оголоси через const масив parts зі значеннями \"2026\", \"11\", \"27\".\n2. Оголоси const date і запиши в неї parts.join(\"-\").\n3. Виведи date.\n4. Виведи typeof date.",
+     "description": "Дата з частин.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const parts = [\"2026\", \"11\", \"27\"];\n2. Рядок: const date = parts.join(\"-\"); (склеюємо через дефіс).\n3. Рядок: console.log(date);\n4. Рядок: console.log(typeof date); (який це тип: join повертає рядок).\n5. Запусти. Очікується 2026-11-27 і string.\n\nПриклад тієї самої форми:\nconst items = ['a', 'b'];\nconst result = items.join('/');\nconsole.log(result);          // a/b\nconsole.log(typeof result);   // string",
      "starter": "// Твій код тут",
      "example": "const items = ['a', 'b'];\nconst result = items.join('/');\nconsole.log(result);          // рядок\nconsole.log(typeof result);   // який тип?"
     },
     {
      "id": "3-4d-3",
      "level": "Складніше",
-     "description": "Міняємо роздільник.\n1. Оголоси через const рядок phone зі значенням \"050-123-45-67\".\n2. Розріж його через split(\"-\") у const масив digits.\n3. Склей digits через join(\" \") у const result.\n4. Виведи result.\n5. Виведи phone (чи змінився початковий рядок?).",
+     "description": "Міняємо роздільник.\nЩо робимо: розрізаємо рядок по дефісу, склеюємо назад через пробіл.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const phone = \"050-123-45-67\";\n2. Рядок: const digits = phone.split(\"-\");\n3. Рядок: const result = digits.join(\" \");\n4. Рядки: console.log(result); і console.log(phone);\n5. Запусти. Очікується 050 123 45 67 і 050-123-45-67 (початковий рядок не змінився).\n\nПриклад тієї самої форми:\nconst code = 'a.b.c';\nconst parts = code.split('.');\nconst fixed = parts.join('_');\nconsole.log(fixed);   // a_b_c\nconsole.log(code);    // a.b.c",
      "starter": "// Твій код тут",
      "example": "const code = 'a.b.c';\nconst parts = code.split('.');\nconst fixed = parts.join('_');\nconsole.log(fixed);\nconsole.log(code);"
     }
@@ -206,21 +206,21 @@
     {
      "id": "3-4e-1",
      "level": "Легке",
-     "description": "Склеїти два масиви.\n1. Оголоси через const масиви a = [1, 2] та b = [3].\n2. Оголоси const c = a.concat(b).\n3. Виведи c.\n4. Виведи a (чи змінився a?).",
+     "description": "Склеїти два масиви.\nНагадую: a.concat(b) створює НОВИЙ масив з елементів a і потім b. Старі масиви не змінюються.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const a = [1, 2]; і const b = [3];\n2. Рядок: const c = a.concat(b);\n3. Рядки: console.log(c); і console.log(a);\n4. Запусти. Очікується [1, 2, 3] і [1, 2] (a не змінився).\n\nПриклад тієї самої форми:\nconst p = ['x'];\nconst q = ['y'];\nconst r = p.concat(q);\nconsole.log(r);   // x, y\nconsole.log(p);   // x",
      "starter": "// Твій код тут",
      "example": "const p = ['x'];\nconst q = ['y'];\nconst r = p.concat(q);\nconsole.log(r);\nconsole.log(p);"
     },
     {
      "id": "3-4e-2",
      "level": "Середнє",
-     "description": "Склеїти три масиви.\n1. Оголоси через const масиви first = [\"a\"], second = [\"b\", \"c\"], third = [\"d\"].\n2. Оголоси const all = first.concat(second, third).\n3. Виведи all.\n4. Виведи all.length.",
+     "description": "Склеїти три масиви.\nНагадую: concat приймає кілька масивів через кому: first.concat(second, third).\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const first = [\"a\"]; const second = [\"b\", \"c\"]; const third = [\"d\"];\n2. Рядок: const all = first.concat(second, third);\n3. Рядки: console.log(all); і console.log(all.length);\n4. Запусти. Очікується [a, b, c, d] і 4.\n\nПриклад тієї самої форми:\nconst one = [1];\nconst two = [2, 3];\nconst three = [4];\nconst sum = one.concat(two, three);\nconsole.log(sum);          // 1, 2, 3, 4\nconsole.log(sum.length);   // 4",
      "starter": "// Твій код тут",
      "example": "const one = [1];\nconst two = [2, 3];\nconst three = [4];\nconst sum = one.concat(two, three);\nconsole.log(sum);\nconsole.log(sum.length);"
     },
     {
      "id": "3-4e-3",
      "level": "Складніше",
-     "description": "concat проти push.\n1. Оголоси через const масиви x = [1] та y = [2, 3].\n2. Оголоси const z = x.concat(y) і виведи z.\n3. Не запускаючи, у коментарі запиши, що буде в x після x.push(y).\n4. Зроби x.push(y) і виведи x.\n5. У коментарі одним реченням напиши, чим результат push відрізняється від concat.",
+     "description": "concat проти push.\nНагадую: concat розкладає масив на елементи і дає новий масив. push кладе в кінець те, що дали, ЯК ОДИН елемент. Якщо дати масив, він ляже всередину цілим.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const x = [1]; і const y = [2, 3];\n2. Рядки: const z = x.concat(y); і console.log(z);\n3. НЕ запускай. Коментарем запиши, що буде в x після x.push(y).\n4. Рядки: x.push(y); і console.log(x);\n5. Запусти. Очікується [1, 2, 3] і [1, [2, 3]].\n6. Коментарем одним реченням: чим push відрізняється від concat.\n\nПриклад тієї самої форми:\nconst m = ['a'];\nconst n = ['b', 'c'];\nconsole.log(m.concat(n));   // a, b, c\nm.push(n);\nconsole.log(m);             // [a, [b, c]]",
      "starter": "// Твій код тут",
      "example": "const m = ['a'];\nconst n = ['b', 'c'];\nconsole.log(m.concat(n));  // елементи розкладені\nm.push(n);\nconsole.log(m);            // подивись, що вийшло тут"
     }
@@ -234,14 +234,14 @@
     {
      "id": "3-4-1",
      "level": "Легке",
-     "description": "Покупки.\n1. Оголоси через const масив cart зі значеннями \"хліб\", \"молоко\".\n2. Додай через push \"сир\".\n3. Виведи масив.\n4. Виведи cart.includes(\"молоко\").\n5. Виведи cart.includes(\"масло\").\n6. Виведи cart.join(\", \").",
+     "description": "Покупки.\nЩо робимо: збираємо кошик з трьох вивчених методів: push, includes, join.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const cart = [\"хліб\", \"молоко\"];\n2. Рядок: cart.push(\"сир\");\n3. Рядок: console.log(cart);\n4. Рядок: console.log(cart.includes(\"молоко\"));\n5. Рядок: console.log(cart.includes(\"масло\"));\n6. Рядок: console.log(cart.join(\", \"));\n7. Запусти. Очікується [хліб, молоко, сир], true, false, хліб, молоко, сир.\n\nПриклад тієї самої форми:\nconst bag = ['ручка'];\nbag.push('зошит');\nconsole.log(bag.includes('зошит'));   // true\nconsole.log(bag.join(' + '));         // ручка + зошит",
      "starter": "// Твій код тут",
      "example": "const bag = ['ручка'];\nbag.push('зошит');\nconsole.log(bag.includes('зошит'));   // true\nconsole.log(bag.join(' + '));         // ручка + зошит"
     },
     {
      "id": "3-4-2",
      "level": "Середнє",
-     "description": "Рядок у масив і назад.\n1. Оголоси через const рядок tags зі значенням \"js,html,css\".\n2. Розріж його через split(\",\") у const масив list.\n3. Виведи list і list.length.\n4. Додай у list через push \"git\".\n5. Склей list назад у рядок через join(\" | \") і виведи.\n6. Виведи tags (чи змінився початковий рядок?).",
+     "description": "Рядок у масив і назад.\nЩо робимо: рядок розрізаємо, дописуємо елемент, склеюємо назад з іншим роздільником.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const tags = \"js,html,css\";\n2. Рядок: const list = tags.split(\",\");\n3. Рядок: console.log(list, list.length); (масив і скільки в ньому).\n4. Рядок: list.push(\"git\");\n5. Рядок: console.log(list.join(\" | \"));\n6. Рядок: console.log(tags); (початковий рядок не змінився).\n7. Запусти. Очікується [js, html, css] 3, потім js | html | css | git, потім js,html,css.\n\nПриклад тієї самої форми:\nconst word = 'a-b-c';\nconst parts = word.split('-');\nparts.push('d');\nconsole.log(parts.join(''));   // abcd\nconsole.log(word);             // a-b-c",
      "starter": "// Твій код тут",
      "example": "const word = 'a-b-c';\nconst parts = word.split('-');\nparts.push('d');\nconsole.log(parts.join(''));   // abcd\nconsole.log(word);             // a-b-c, рядок не змінився"
     },
@@ -262,7 +262,7 @@
     {
      "id": "3-5-1",
      "level": "Легке",
-     "description": "Вивід усіх.\n1. Оголоси через const масив days зі значеннями \"пн\", \"вт\", \"ср\", \"чт\", \"пт\".\n2. Напиши for від 0 до days.length.\n3. На кожному кроці виведи days[i].\n4. Перед запуском у коментарі запиши, скільки рядків буде в консолі.",
+     "description": "Вивід усіх.\nЩо робимо: for проходить по масиву і виводить кожен елемент.\nУяви i як номер місця в коробці: спершу 0, потім 1, 2... Умова i < days.length зупиняє цикл, коли номери закінчились.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const days = [\"пн\", \"вт\", \"ср\", \"чт\", \"пт\"];\n2. Рядок: for (let i = 0; i < days.length; i++) { }\n3. ВСЕРЕДИНІ { }: console.log(days[i]);\n4. НЕ запускай. Коментарем запиши, скільки рядків буде в консолі.\n5. Запусти і порівняй. Має бути 5 рядків: пн, вт, ср, чт, пт.\n\nПриклад тієї самої форми:\nconst xs = ['a', 'b'];\nfor (let i = 0; i < xs.length; i++) {\n  console.log(xs[i]);   // a, потім b\n}",
      "starter": "// Твій код тут",
      "example": "const xs = ['a', 'b'];\nfor (let i = 0; i < xs.length; i++) {\n  console.log(xs[i]);   // a, потім b\n}"
     },
@@ -290,14 +290,14 @@
     {
      "id": "3-6-1",
      "level": "Легке",
-     "description": "Те саме, але коротше.\n1. Оголоси через const масив animals зі значеннями \"кіт\", \"пес\", \"лис\".\n2. Напиши for...of і виведи кожну тварину.\n3. Виведи перед кожною тваринкою слово \"Тварина:\" (одним console.log, через шаблонний рядок).",
+     "description": "Те саме, але коротше.\nЩо робимо: for...of — коротший цикл, коли номер тобі не потрібен. Він одразу дає значення.\nНагадую: for (const animal of animals) { } — animal на кожному колі це поточний елемент.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const animals = [\"кіт\", \"пес\", \"лис\"];\n2. Рядок: for (const animal of animals) { }\n3. ВСЕРЕДИНІ { }: console.log(`Тварина: ${animal}`); Косі лапки (бектіки): зі звичайними не підставиться.\n4. Запусти. Очікується: Тварина: кіт, Тварина: пес, Тварина: лис.\n\nПриклад тієї самої форми:\nconst fr = ['a', 'b'];\nfor (const f of fr) {\n  console.log(`Літера: ${f}`);   // Літера: a, Літера: b\n}",
      "starter": "// Твій код тут",
      "example": "const fr = ['a', 'b'];\nfor (const f of fr) {\n  console.log(`Літера: ${f}`);   // Літера: a, Літера: b\n}"
     },
     {
      "id": "3-6-2",
      "level": "Середнє",
-     "description": "Підрахунок.\n1. Оголоси через const масив words зі значеннями \"js\", \"html\", \"css\", \"git\", \"npm\".\n2. Оголоси let longCount = 0.\n3. У for...of: якщо довжина слова більша за 2, збільш longCount на 1.\n4. Виведи longCount.\n5. Перед запуском запиши передбачення в коментарі.",
+     "description": "Підрахунок.\nЩо робимо: лічильник у коробці: на кожному довгому слові додаємо 1.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const words = [\"js\", \"html\", \"css\", \"git\", \"npm\"];\n2. Рядок: let longCount = 0;\n3. Рядок: for (const word of words) { }\n4. ВСЕРЕДИНІ { }: if (word.length > 2) { longCount += 1; } (length пиши точно: l-e-n-g-t-h).\n5. Після циклу: console.log(longCount);\n6. ПЕРЕД запуском коментарем запиши передбачення: у скількох словах букв більше за 2?\n7. Запусти і порівняй.\n\nПриклад тієї самої форми:\nconst w = ['ab', 'abc', 'abcd'];\nlet c = 0;\nfor (const x of w) {\n  if (x.length > 2) c++;\n}\nconsole.log(c);   // 2",
      "starter": "// Твій код тут",
      "example": "const w = ['ab', 'abc', 'abcd'];\nlet c = 0;\nfor (const x of w) {\n  if (x.length > 2) c++;\n}\nconsole.log(c);   // 2"
     },
@@ -318,14 +318,14 @@
     {
      "id": "3-7-1",
      "level": "Легке",
-     "description": "Скільки аргументів.\n1. Оголоси звичайну функцію countArgs без параметрів, яка виводить arguments.length.\n2. Виклич її: countArgs(); countArgs(1); countArgs(1, 2, 3, 4).\n3. Перед запуском у коментарі запиши три очікувані числа.",
+     "description": "Скільки аргументів.\nНагадую: усередині звичайної функції є arguments — усі значення, які передали при виклику. Навіть якщо в дужках біля імені порожньо. arguments.length — скільки їх.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function countArgs() { console.log(arguments.length); }\n2. Три виклики під нею: countArgs(); countArgs(1); countArgs(1, 2, 3, 4);\n3. НЕ запускай. Коментарем запиши три очікувані числа.\n4. Запусти і порівняй: 0, 1, 4.\n\nПриклад тієї самої форми:\nfunction howMany() {\n  console.log(arguments.length);\n}\nhowMany('x', 'y');   // 2",
      "starter": "// Твій код тут",
      "example": "function howMany() {\n  console.log(arguments.length);\n}\nhowMany('x', 'y');   // 2"
     },
     {
      "id": "3-7-2",
      "level": "Середнє",
-     "description": "Сума будь-якої кількості.\n1. Оголоси звичайну функцію sumAll без параметрів.\n2. Усередині оголоси let total = 0.\n3. У циклі for пройди arguments і додай кожен до total.\n4. Поверни total (return).\n5. Виклич і виведи: sumAll(1, 2), sumAll(10, 20, 30), sumAll().",
+     "description": "Сума будь-якої кількості.\nЩо робимо: функція без параметрів, яка додає все, що їй передали, скільки б не було.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function sumAll() { }\n2. ВСЕРЕДИНІ { }: let total = 0;\n3. ВСЕРЕДИНІ під ним: for (let i = 0; i < arguments.length; i++) { total += arguments[i]; }\n4. ВСЕРЕДИНІ в кінці: return total;\n5. Під функцією: console.log(sumAll(1, 2)); console.log(sumAll(10, 20, 30)); console.log(sumAll());\n6. Запусти. Очікується 3, 60, 0.\n\nПриклад тієї самої форми:\nfunction multiplyAll() {\n  let result = 1;\n  for (let i = 0; i < arguments.length; i++) {\n    result *= arguments[i];\n  }\n  return result;\n}\nconsole.log(multiplyAll(2, 3, 4));   // 24",
      "starter": "// Твій код тут",
      "example": "function multiplyAll() {\n  let result = 1;\n  for (let i = 0; i < arguments.length; i++) {\n    result *= arguments[i];\n  }\n  return result;\n}\nconsole.log(multiplyAll(2, 3, 4));   // 24"
     },
@@ -346,21 +346,21 @@
     {
      "id": "3-8-1",
      "level": "Легке",
-     "description": "Привітання.\n1. Оголоси функцію greet(name) без значення за замовчуванням.\n2. Усередині виведи `Привіт, ${name}`.\n3. Виклич greet(\"Влад\") і greet().\n4. Подивись, що вийшло для greet(), і запиши в коментар.\n5. Додай значення за замовчуванням \"гість\" і запусти ще раз.",
+     "description": "Привітання.\nНагадую: параметр зі значенням за замовчуванням: function greet(name = \"гість\"). Якщо при виклику нічого не дали, береться це значення.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function greet(name) { console.log(`Привіт, ${name}`); } Косі лапки.\n2. Рядки: greet(\"Влад\"); і greet();\n3. Запусти. Подивись на другий рядок (name нічого не отримав, вийшло undefined). Запиши в коментар.\n4. Зміни першу строку функції: function greet(name = \"гість\") {\n5. Запусти ще раз. Тепер для greet() має вийти Привіт, гість.\n\nПриклад тієї самої форми:\nfunction bye(who = 'всім') {\n  console.log(`Бувай, ${who}`);\n}\nbye();        // Бувай, всім\nbye('Макс');  // Бувай, Макс",
      "starter": "// Твій код тут",
      "example": "function bye(who = 'всім') {\n  console.log(`Бувай, ${who}`);\n}\nbye();        // Бувай, всім\nbye('Макс');  // Бувай, Макс"
     },
     {
      "id": "3-8-2",
      "level": "Середнє",
-     "description": "Ціна з податком.\n1. Оголоси функцію withTax(price, rate = 20), яка повертає price + price * rate / 100.\n2. Виклич і виведи: withTax(100), withTax(100, 10), withTax(200, 0).\n3. Передбач три результати в коментарі до запуску.",
+     "description": "Ціна з податком.\nНагадую: rate = 20 означає: якщо другий аргумент не дали, rate дорівнює 20.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function withTax(price, rate = 20) { return price + price * rate / 100; }\n2. НЕ запускай. Коментарем запиши три передбачення: withTax(100), withTax(100, 10), withTax(200, 0).\n3. Рядки: console.log(withTax(100)); console.log(withTax(100, 10)); console.log(withTax(200, 0));\n4. Запусти. Очікується 120, 110, 200.\n\nПриклад тієї самої форми:\nfunction area(w, h = w) {\n  return w * h;\n}\nconsole.log(area(3));      // 9\nconsole.log(area(3, 5));   // 15",
      "starter": "// Твій код тут",
      "example": "function area(w, h = w) {\n  return w * h;\n}\nconsole.log(area(3));      // 9\nconsole.log(area(3, 5));   // 15"
     },
     {
      "id": "3-8-3",
      "level": "Складніше",
-     "description": "Пастка з нулем і undefined.\n1. Оголоси функцію power(base, exp = 2), яка повертає base ** exp.\n2. Виведи power(3), power(3, 3), power(3, 0), power(3, undefined).\n3. Запиши в коментарі передбачення до запуску.\n4. Запусти і порівняй.\n5. Коментарем поясни, чому power(3, 0) не використало значення за замовчуванням.",
+     "description": "Пастка з нулем і undefined.\nНагадую: значення за замовчуванням береться ТІЛЬКИ коли аргумента немає або він undefined. Нуль чи порожній рядок — це справжні значення, їх не підміняють.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function power(base, exp = 2) { return base ** exp; } (** — степінь).\n2. НЕ запускай. Коментарем запиши передбачення для power(3), power(3, 3), power(3, 0), power(3, undefined).\n3. Рядки: console.log(power(3)); console.log(power(3, 3)); console.log(power(3, 0)); console.log(power(3, undefined));\n4. Запусти і порівняй. Очікується 9, 27, 1, 9.\n5. Коментарем поясни: чому в power(3, 0) не взялося значення за замовчуванням.\n\nПриклад тієї самої форми:\nfunction pad(text, ch = '*') {\n  return ch + text + ch;\n}\nconsole.log(pad('a'));        // *a*\nconsole.log(pad('a', ''));    // a, порожній рядок теж значення",
      "starter": "// Твій код тут",
      "example": "function pad(text, ch = '*') {\n  return ch + text + ch;\n}\nconsole.log(pad('a'));        // *a*\nconsole.log(pad('a', ''));    // a, порожній рядок теж значення"
     }
@@ -374,7 +374,7 @@
     {
      "id": "3-9-1",
      "level": "Легке",
-     "description": "Перший вираз.\n1. Оголоси через const змінну square, в яку запиши функцію (function expression) з параметром n, що повертає n * n.\n2. Виведи square(5) та square(12).\n3. Запиши в коментарі до запуску очікувані числа.",
+     "description": "Перший вираз.\nЩо робимо: функцію кладемо в змінну. Це «функціональний вираз».\nНагадую: const імя = function (параметр) { ... }; — після } ставимо крапку з комою. Викликається так само: імя(значення).\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const square = function (n) { return n * n; };\n2. НЕ запускай. Коментарем запиши очікувані числа для square(5) і square(12).\n3. Рядки: console.log(square(5)); console.log(square(12));\n4. Запусти. Очікується 25 і 144.\n\nПриклад тієї самої форми:\nconst minus = function (a, b) {\n  return a - b;\n};\nconsole.log(minus(10, 3));   // 7",
      "starter": "// Твій код тут",
      "example": "const minus = function (a, b) {\n  return a - b;\n};\nconsole.log(minus(10, 3));   // 7"
     },
@@ -388,7 +388,7 @@
     {
      "id": "3-9-3",
      "level": "Складніше",
-     "description": "Функція в змінній, змінній у масиві.\n1. Оголоси через const два функціональні вирази: add (a + b) та mul (a * b).\n2. Оголоси const масив tools = [add, mul].\n3. Через цикл for пройди tools і для кожного виведи результат виклику tools[i](3, 4).\n4. Запиши в коментарі до запуску, які два числа очікуєш.\n5. Запусти і порівняй.",
+     "description": "Функція в змінній, змінна в масиві.\nЩо робимо: кладемо дві функції в масив і викликаємо по черзі циклом.\nНагадую: tools[i] — функція на місці i. tools[i](3, 4) — і одразу викликали її з аргументами 3 і 4.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const add = function (a, b) { return a + b; };\n2. Рядок: const mul = function (a, b) { return a * b; };\n3. Рядок: const tools = [add, mul]; (імена БЕЗ дужок: кладемо самі функції).\n4. Цикл: for (let i = 0; i < tools.length; i++) { console.log(tools[i](3, 4)); }\n5. НЕ запускай. Коментарем запиши, які два числа очікуєш.\n6. Запусти. Очікується 7, потім 12.\n\nПриклад тієї самої форми:\nconst inc = function (x) { return x + 1; };\nconst dec = function (x) { return x - 1; };\nconst fns = [inc, dec];\nfor (let i = 0; i < fns.length; i++) {\n  console.log(fns[i](10));   // 11, потім 9\n}",
      "starter": "// Твій код тут",
      "example": "const inc = function (x) { return x + 1; };\nconst dec = function (x) { return x - 1; };\nconst fns = [inc, dec];\nfor (let i = 0; i < fns.length; i++) {\n  console.log(fns[i](10));   // 11, потім 9\n}"
     }
@@ -409,7 +409,7 @@
     {
      "id": "3-10-2",
      "level": "Середнє",
-     "description": "Однакові імена.\n1. Оголоси глобальну const name зі значенням \"глобальне\".\n2. Оголоси функцію test(), яка має свою const name зі значенням \"локальне\" і виводить її.\n3. Виклич test().\n4. Поза функцією виведи name.\n5. Передбач обидва виводи у коментарі до запуску.",
+     "description": "Однакові імена.\nНагадую: якщо всередині функції є змінна з тим самим іменем, що й зовні, функція бачить свою.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const name = \"глобальне\";\n2. Функція: function test() { const name = \"локальне\"; console.log(name); }\n3. Рядок: test();\n4. Рядок: console.log(name); (поза функцією).\n5. НЕ запускай. Коментарем запиши передбачення обох виводів.\n6. Запусти. Очікується локальне, потім глобальне.\n\nПриклад тієї самої форми:\nconst v = 1;\nfunction f() {\n  const v = 2;\n  console.log(v);   // 2\n}\nf();\nconsole.log(v);     // 1",
      "starter": "// Твій код тут",
      "example": "const v = 1;\nfunction f() {\n  const v = 2;\n  console.log(v);   // 2\n}\nf();\nconsole.log(v);     // 1"
     },
@@ -430,21 +430,21 @@
     {
      "id": "3-11-1",
      "level": "Легке",
-     "description": "Порядок.\n1. Скопіюй код нижче.\n2. Не запускаючи, запиши в коментарі повний порядок рядків у консолі.\n3. Запусти і порівняй.",
+     "description": "Порядок.\nЩо робимо: гадаємо порядок рядків у консолі, коли одна функція викликає іншу.\nНагадую: коли функція a викликає b, a «призупиняється», виконується b до кінця, і тільки потім a продовжує з того місця.\n1. Скопіюй код нижче в редактор.\n2. НЕ запускай. У «Мій порядок» запиши всі рядки консолі по порядку.\n3. Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction p() {\n  console.log(1);\n  q();\n  console.log(3);\n}\nfunction q() {\n  console.log(2);\n}\np();   // 1, 2, 3",
      "starter": "function a() {\n  console.log('a1');\n  b();\n  console.log('a2');\n}\nfunction b() {\n  console.log('b');\n}\na();\nconsole.log('кінець');\n\n// Мій порядок:",
      "example": "function p() {\n  console.log(1);\n  q();\n  console.log(3);\n}\nfunction q() {\n  console.log(2);\n}\np();   // 1, 2, 3"
     },
     {
      "id": "3-11-2",
      "level": "Середнє",
-     "description": "Власний ланцюжок.\n1. Оголоси три функції: one(), two(), three().\n2. one виводить \"one start\", викликає two, виводить \"one end\".\n3. two виводить \"two start\", викликає three, виводить \"two end\".\n4. three виводить \"three\".\n5. Запиши в коментарі до запуску порядок із 5 рядків.\n6. Виклич one() і порівняй.",
+     "description": "Власний ланцюжок.\nЩо робимо: три функції, кожна викликає наступну. Дивимось, у якому порядку виводяться рядки.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function three() { console.log(\"three\"); }\n2. Функція: function two() { console.log(\"two start\"); three(); console.log(\"two end\"); }\n3. Функція: function one() { console.log(\"one start\"); two(); console.log(\"one end\"); }\n4. НЕ запускай. Коментарем запиши порядок п'яти рядків.\n5. Рядок після всіх функцій: one();\n6. Запусти і порівняй. Очікується: one start, two start, three, two end, one end.\n\nПриклад тієї самої форми:\nfunction x() {\n  console.log('x1');\n  y();\n  console.log('x2');\n}\nfunction y() {\n  console.log('y');\n}\nx();   // x1, y, x2",
      "starter": "// Твій код тут",
      "example": "function x() {\n  console.log('x1');\n  y();\n  console.log('x2');\n}\nfunction y() {\n  console.log('y');\n}\nx();   // x1, y, x2"
     },
     {
      "id": "3-11-3",
      "level": "Складніше",
-     "description": "Повернення значень по ланцюжку.\n1. Оголоси функцію inc(n), що повертає n + 1.\n2. Оголоси функцію twice(n), що повертає inc(inc(n)).\n3. Оголоси функцію four(n), що повертає twice(twice(n)).\n4. Не запускаючи, запиши в коментарі, що поверне four(10) і скільки разів всього викликалась inc.\n5. Виведи four(10) і порівняй.\n6. Додай console.log('inc', n) у inc, щоб побачити кожен виклик, і порівняй з передбаченням.",
+     "description": "Повернення значень по ланцюжку.\nНагадую: return віддає значення тому, хто викликав. inc(inc(n)) — спершу внутрішній inc, його результат іде в зовнішній.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function inc(n) { return n + 1; }\n2. Функція: function twice(n) { return inc(inc(n)); }\n3. Функція: function four(n) { return twice(twice(n)); }\n4. НЕ запускай. Коментарем запиши: що поверне four(10) і скільки разів усього викликається inc.\n5. Рядок: console.log(four(10));\n6. Додай першим рядком усередині inc: console.log('inc', n); Запусти ще раз і порівняй зі своїм передбаченням.\n\nПриклад тієї самої форми:\nfunction plus2(n) { return n + 2; }\nfunction plus4(n) { return plus2(plus2(n)); }\nconsole.log(plus4(1));   // 5",
      "starter": "// Твій код тут",
      "example": "function plus2(n) { return n + 2; }\nfunction plus4(n) { return plus2(plus2(n)); }\nconsole.log(plus4(1));   // 5"
     }
@@ -458,7 +458,7 @@
     {
      "id": "3-12-1",
      "level": "Легка",
-     "description": "Кошик магазину.\n1. Оголоси const масив cart = [] (порожній).\n2. Додай через push три товари: \"чай\", \"цукор\", \"хліб\".\n3. Оголоси функцію hasItem(list, item), що повертає list.includes(item).\n4. Виведи hasItem(cart, \"чай\") і hasItem(cart, \"сіль\").\n5. Виведи cart.join(\", \").\n6. Заміни перший товар на \"кава\" і виведи cart.",
+     "description": "Кошик магазину.\nЩо робимо: усе вивчене про масиви разом: push, includes у функції, join, заміна за номером.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const cart = [];\n2. Три рядки: cart.push(\"чай\"); cart.push(\"цукор\"); cart.push(\"хліб\");\n3. Функція: function hasItem(list, item) { return list.includes(item); }\n4. Рядки: console.log(hasItem(cart, \"чай\")); console.log(hasItem(cart, \"сіль\"));\n5. Рядок: console.log(cart.join(\", \"));\n6. Рядки: cart[0] = \"кава\"; і console.log(cart);\n7. Запусти. Очікується true, false, чай, цукор, хліб, потім [кава, цукор, хліб].\n\nПриклад тієї самої форми:\nconst bag = [];\nbag.push('a');\nbag.push('b');\nfunction has(l, x) { return l.includes(x); }\nconsole.log(has(bag, 'a'), has(bag, 'z'));   // true false",
      "starter": "// Твій код тут",
      "example": "const bag = [];\nbag.push('a');\nbag.push('b');\nfunction has(l, x) { return l.includes(x); }\nconsole.log(has(bag, 'a'), has(bag, 'z'));   // true false"
     },
