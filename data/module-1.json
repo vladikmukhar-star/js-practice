@@ -17,14 +17,14 @@
         {
           "id": "1-1-2",
           "level": "Середнє",
-          "description": "Значення const змінити не вийде. Подивимось на помилку.\n1. Оголоси через const змінну city зі значенням \"Київ\".\n2. Спробуй записати в city значення \"Львів\".\n3. Запусти код. Перепиши текст помилки з консолі в коментар під кодом.\n4. Виправ код: заміни const на let.\n5. Виведи city у консоль.\nОчікується у консолі:\n  після виправлення: Львів",
+          "description": "Помилка const.\nЩо робимо: спеціально ламаємо код, щоб побачити помилку, і виправляємо.\nНагадую: const — значення змінити не можна. let — можна.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const city = \"Київ\";\n2. Рядок: city = \"Львів\"; (спроба змінити).\n3. Запусти. Вилізе червона помилка. Скопіюй її текст у коментар під кодом (// помилка: ...).\n4. Виправ: у першому рядку заміни const на let.\n5. Додай рядок: console.log(city);\n6. Запусти. Має вивести Львів.\n\nПриклад тієї самої форми:\nconst country = 'Польща';\ncountry = 'Чехія';    // помилка: Assignment to constant variable.\n// виправлення: let country = 'Польща'; country = 'Чехія'; console.log(country);   // Чехія",
           "starter": "// Твій код тут",
           "example": "const country = 'Польща';\ncountry = 'Чехія';    // помилка: TypeError: Assignment to constant variable.\n\n// виправлення: заміни const на let\n// let country = 'Польща';\n// country = 'Чехія';\n// console.log(country);   // Чехія"
         },
         {
           "id": "1-1-3",
           "level": "Складніше",
-          "description": "Лічильник лайків під постом збільшується на 1.\n1. Оголоси через let змінну likes зі значенням 10.\n2. Збільш likes на 1: likes = likes + 1.\n3. Збільш likes на 1 ще раз.\n4. Виведи likes у консоль.\n5. Перед запуском у коментарі запиши, що виведеться.\n6. Запусти код і порівняй.\n7. У коментарі своїми словами поясни, що робить рядок likes = likes + 1.",
+          "description": "Лічильник лайків.\nНагадую: likes = likes + 1 читається так: візьми старе значення likes, додай 1, поклади назад у likes.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: let likes = 10;\n2. Рядок: likes = likes + 1;\n3. Ще раз той самий рядок: likes = likes + 1;\n4. Рядок: console.log(likes);\n5. НЕ запускай. Коментарем запиши, що виведеться.\n6. Запусти і порівняй. Має бути 12.\n7. Коментарем своїми словами поясни, що робить рядок likes = likes + 1.\n\nПриклад тієї самої форми:\nlet coins = 3;\ncoins = coins + 1;\ncoins = coins + 1;\nconsole.log(coins);   // 5",
           "starter": "// Твій код тут",
           "example": "let coins = 3;\ncoins = coins + 1;\ncoins = coins + 1;\nconsole.log(coins);   // 5\n// у рядку coins = coins + 1: праворуч беремо старе значення, додаємо 1, кладемо назад"
         }
@@ -52,7 +52,7 @@
         {
           "id": "1-2-3",
           "level": "Складніше",
-          "description": "Перевіримо чотири пари значень.\n1. Оголоси через let змінні a і b зі значеннями першої пари: 1 і \"1\".\n2. Виведи один рядок у форматі strict: ..., loose: ... (після strict: результат a === b, після loose: результат a == b). Скористайся шаблонним рядком, як у прикладі нижче.\n3. Присвой a і b значення другої пари: 0 і false. Виведи той самий рядок.\n4. Те саме для третьої пари: \"a\" і \"a\".\n5. Те саме для четвертої пари: null і undefined.\n6. Перед запуском для кожної пари запиши в коментарі своє передбачення.\nОчікується у консолі:\n  чотири рядки у форматі strict: ..., loose: ...",
+          "description": "Чотири пари значень.\nЩо робимо: для кожної пари дивимось, що дає === і що дає ==.\nНагадую: === порівнює значення і тип. == порівнює значення, а тип приводить сам. Тому 1 == \"1\" правда, а 1 === \"1\" ні.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: let a = 1; і let b = \"1\";\n2. Рядок: console.log(`strict: ${a === b}, loose: ${a == b}`); Косі лапки (бектіки).\n3. Далі: a = 0; b = false; і той самий console.log ще раз.\n4. Далі: a = \"a\"; b = \"a\"; і той самий console.log.\n5. Далі: a = null; b = undefined; і той самий console.log.\n6. ПЕРЕД запуском у коментарі запиши передбачення для кожної з чотирьох пар.\n7. Запусти. Буде чотири рядки у форматі strict: ..., loose: .... Порівняй.\n\nПриклад тієї самої форми:\nlet a = 'x';\nlet b = 'x';\nconsole.log(`strict: ${a === b}, loose: ${a == b}`);   // strict: true, loose: true\na = 5;\nb = '5';\nconsole.log(`strict: ${a === b}, loose: ${a == b}`);   // strict: false, loose: true",
           "starter": "// Твій код тут",
           "example": "let a = 'x';\nlet b = 'x';\nconsole.log(`strict: ${a === b}, loose: ${a == b}`);   // strict: true, loose: true\na = 5;\nb = '5';\nconsole.log(`strict: ${a === b}, loose: ${a == b}`);   // strict: false, loose: true"
         }
@@ -80,7 +80,7 @@
         {
           "id": "1-3-3",
           "level": "Складніше",
-          "description": "Складаємо рядок про товар через +.\n1. Оголоси через const змінну product зі значенням \"Хліб\".\n2. Оголоси через const змінну price зі значенням 25.\n3. Оголоси через const змінну qty зі значенням 3.\n4. Виведи в консоль один рядок, склеєний через +: product, \": \", price, \" грн x \", qty, \" = \", price * qty, \" грн\".\n5. Суму не пиши числом: її має рахувати price * qty.\nОчікується у консолі:\n  Хліб: 25 грн x 3 = 75 грн",
+          "description": "Рядок про товар через +.\nНагадую: + склеює тексти і змінні. Число теж склеюється в текст. Суму рахуємо виразом price * qty прямо в рядку.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const product = \"Хліб\"; const price = 25; const qty = 3;\n2. Рядок: console.log(product + \": \" + price + \" грн x \" + qty + \" = \" + price * qty + \" грн\");\n   (поміть пробіли всередині лапок: вони теж частина тексту; price * qty рахується до склеювання).\n3. Запусти. Має вийти: Хліб: 25 грн x 3 = 75 грн\n\nПриклад тієї самої форми:\nconst item = 'Яблука';\nconst kg = 4;\nconst priceKg = 10;\nconsole.log(item + ': ' + priceKg + ' грн x ' + kg + ' = ' + priceKg * kg + ' грн');\n// Яблука: 10 грн x 4 = 40 грн",
           "starter": "// Твій код тут",
           "example": "const item = 'Яблука';\nconst kg = 4;\nconst priceKg = 10;\nconsole.log(item + ': ' + priceKg + ' грн x ' + kg + ' = ' + priceKg * kg + ' грн');\n// Яблука: 10 грн x 4 = 40 грн"
         }
@@ -94,21 +94,21 @@
         {
           "id": "1-4-1",
           "level": "Легке",
-          "description": "Той самий рядок про товар, але шаблонним рядком.\n1. Оголоси через const змінні product (\"Хліб\"), price (25) і qty (3).\n2. Виведи в консоль рядок \"Хліб: 25 грн x 3 = 75 грн\" шаблонним рядком (у зворотних лапках).\n3. Значення вставляй через ${product}, ${price}, ${qty}.\n4. Суму вставляй виразом ${price * qty}.\nОчікується у консолі:\n  Хліб: 25 грн x 3 = 75 грн",
+          "description": "Той самий рядок, шаблонним рядком.\nНагадую: шаблонний рядок пишеться в косих лапках (бектіки, клавіша ліворуч від 1). Усередині змінні вставляються так: ${змінна}, а рахувати можна прямо там: ${a * b}.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const product = \"Хліб\"; const price = 25; const qty = 3;\n2. Рядок: console.log(`${product}: ${price} грн x ${qty} = ${price * qty} грн`);\n3. Запусти. Має вийти: Хліб: 25 грн x 3 = 75 грн\n\nПриклад тієї самої форми:\nconst item = 'Яблука';\nconst kg = 4;\nconst priceKg = 10;\nconsole.log(`${item}: ${priceKg} грн x ${kg} = ${priceKg * kg} грн`);\n// Яблука: 10 грн x 4 = 40 грн",
           "starter": "// Твій код тут",
           "example": "const item = 'Яблука';\nconst kg = 4;\nconst priceKg = 10;\nconsole.log(`${item}: ${priceKg} грн x ${kg} = ${priceKg * kg} грн`);\n// Яблука: 10 грн x 4 = 40 грн"
         },
         {
           "id": "1-4-2",
           "level": "Середнє",
-          "description": "Фраза про людину з обчисленням усередині рядка.\n1. Оголоси через const змінну name зі значенням \"Оля\".\n2. Оголоси через const змінну age зі значенням 20.\n3. Виведи шаблонним рядком фразу: Мене звати Оля, мені 20 років. Через 5 років мені буде 25.\n4. name і age вставляй через ${}.\n5. Число 25 порахуй усередині ${}: ${age + 5}.\nОчікується у консолі:\n  Мене звати Оля, мені 20 років. Через 5 років мені буде 25.",
+          "description": "Фраза про людину.\nНагадую: у ${ } можна не лише змінну, а й вираз: ${age + 5}.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const name = \"Оля\"; const age = 20;\n2. Рядок: console.log(`Мене звати ${name}, мені ${age} років. Через 5 років мені буде ${age + 5}.`); Косі лапки.\n3. Запусти. Має вийти: Мене звати Оля, мені 20 років. Через 5 років мені буде 25.\n\nПриклад тієї самої форми:\nconst name = 'Іра';\nconst age = 30;\nconsole.log(`Мене звати ${name}, мені ${age} років. Через 2 роки мені буде ${age + 2}.`);",
           "starter": "// Твій код тут",
           "example": "const name = 'Іра';\nconst age = 30;\nconsole.log(`Мене звати ${name}, мені ${age} років. Через 2 роки мені буде ${age + 2}.`);\n// Мене звати Іра, мені 30 років. Через 2 роки мені буде 32."
         },
         {
           "id": "1-4-3",
           "level": "Складніше",
-          "description": "Чек із чотирьох рядків одним шаблонним рядком.\n1. Оголоси через const змінні product (\"Хліб\"), price (25) і qty (3).\n2. Одним console.log із шаблонним рядком виведи чотири рядки: Товар, Ціна, Кількість, Разом.\n3. Переноси рядків роби прямо всередині зворотних лапок.\n4. У рядку Разом порахуй суму всередині ${}: ${price * qty}.\nОчікується у консолі:\n  Товар: Хліб\n  Ціна: 25\n  Кількість: 3\n  Разом: 75",
+          "description": "Чек із чотирьох рядків.\nНагадую: у косих лапках можна переносити рядок клавішею Enter, і в консолі перенос теж буде.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const product = \"Хліб\"; const price = 25; const qty = 3;\n2. Один console.log, який починається `Товар: ${product} і далі на НОВОМУ рядку редактора (Enter) пишеш наступні:\n   console.log(`Товар: ${product}\n   Ціна: ${price}\n   Кількість: ${qty}\n   Разом: ${price * qty}`);\n   Усі чотири рядки між двома косими лапками.\n3. Запусти. У консолі чотири рядки: Товар: Хліб, Ціна: 25, Кількість: 3, Разом: 75.\n\nПриклад тієї самої форми:\nconst title = 'Книга';\nconst cost = 15;\nconsole.log(`Товар: ${title}\nЦіна: ${cost}\nРазом: ${cost * 2}`);   // три рядки",
           "starter": "// Твій код тут",
           "example": "const title = 'Книга';\nconst cost = 15;\nconsole.log(`Товар: ${title}\nЦіна: ${cost}\nРазом: ${cost * 2}`);\n// у консолі три рядки"
         }
@@ -129,7 +129,7 @@
         {
           "id": "1-5-2",
           "level": "Середнє",
-          "description": "Показуємо тип кожної змінної.\n1. Оголоси через const змінну age зі значенням 25.\n2. Оголоси через const змінну userName зі значенням \"Оля\".\n3. Оголоси через const змінну isStudent зі значенням true.\n4. Для кожної змінної виведи шаблонним рядком її назву і тип, наприклад: age: number.\n5. Перед запуском запиши в коментарі, який тип очікуєш для кожної змінної.\n6. Запусти код і порівняй.",
+          "description": "Тип кожної змінної.\nНагадую: typeof змінна — який це тип: number, string, boolean.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const age = 25; const userName = \"Оля\"; const isStudent = true;\n2. Рядок: console.log(`age: ${typeof age}`); Косі лапки.\n3. Рядок: console.log(`userName: ${typeof userName}`);\n4. Рядок: console.log(`isStudent: ${typeof isStudent}`);\n5. НЕ запускай. Коментарем запиши, який тип очікуєш для кожної.\n6. Запусти і порівняй: number, string, boolean.\n\nПриклад тієї самої форми:\nconst city = 'Київ';\nconsole.log(`city: ${typeof city}`);   // city: string",
           "starter": "// Твій код тут",
           "example": "const city = 'Київ';\nconst temp = 12;\nconst isRain = true;\nconsole.log(`city: ${typeof city}`);       // city: string\nconsole.log(`temp: ${typeof temp}`);       // temp: number\nconsole.log(`isRain: ${typeof isRain}`);   // isRain: boolean"
         },
@@ -164,7 +164,7 @@
         {
           "id": "1-6-3",
           "level": "Складніше",
-          "description": "Перший символ, останній і довжина.\n1. Оголоси через const змінну text зі значенням \"JavaScript\".\n2. Виведи перший символ (індекс 0).\n3. Виведи останній символ. Номер останнього це довжина мінус 1. Число 9 писати не можна, лише через length.\n4. Виведи довжину text.\n5. Перед запуском запиши в коментарі, що виведеться трьома рядками.\n6. Запусти код і порівняй.\n7. Заміни значення text на \"Привіт\", передбач нові три значення, запусти ще раз. Код не має ламатись.",
+          "description": "Перший символ, останній і довжина.\nНагадую: text[0] — перший символ. text.length — скільки символів. Останній має номер length - 1. Так код працює для будь-якого слова, а не лише для одного.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const text = \"JavaScript\";\n2. Рядок: console.log(text[0]);\n3. Рядок: console.log(text[text.length - 1]); (число 9 не пиши!).\n4. Рядок: console.log(text.length);\n5. НЕ запускай. Коментарем запиши, що виведеться трьома рядками.\n6. Запусти і порівняй: J, t, 10.\n7. Зміни слово в першому рядку на \"Привіт\". Запиши нові три значення, запусти ще раз. Код ламатись не має.\n\nПриклад тієї самої форми:\nconst text = 'Київ';\nconsole.log(text[0]);                 // К\nconsole.log(text[text.length - 1]);   // в\nconsole.log(text.length);             // 4",
           "starter": "// Твій код тут",
           "example": "const text = 'Київ';\nconsole.log(text[0]);                 // К\nconsole.log(text[text.length - 1]);   // в\nconsole.log(text.length);             // 4"
         }
@@ -178,7 +178,7 @@
         {
           "id": "1-7-1",
           "level": "Легке",
-          "description": "Перетворюємо значення явно й дивимось новий тип.\n1. Виведи в одному console.log String(123) і typeof String(123).\n2. Виведи в одному console.log Number(\"42\") і typeof Number(\"42\").\n3. Виведи в одному console.log Boolean(1) і typeof Boolean(1).\n4. Перед запуском біля кожного рядка запиши в коментарі, що виведеться.\n5. Запусти код і порівняй.",
+          "description": "Явні перетворення.\nНагадую: String(x) робить текст, Number(x) число, Boolean(x) true/false. Тип після перетворення видно через typeof.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: console.log(String(123), typeof String(123));\n2. Рядок: console.log(Number(\"42\"), typeof Number(\"42\"));\n3. Рядок: console.log(Boolean(1), typeof Boolean(1));\n4. НЕ запускай. Біля кожного рядка коментарем запиши, що очікуєш.\n5. Запусти і порівняй: 123 string, 42 number, true boolean.\n\nПриклад тієї самої форми:\nconsole.log(String(5), typeof String(5));       // 5 string\nconsole.log(Number('8'), typeof Number('8'));   // 8 number",
           "starter": "// Твій код тут",
           "example": "console.log(String(5), typeof String(5));       // 5 string\nconsole.log(Number('8'), typeof Number('8'));   // 8 number\nconsole.log(Boolean(0), typeof Boolean(0));     // false boolean"
         },
@@ -220,7 +220,7 @@
         {
           "id": "1-8-3",
           "level": "Складніше",
-          "description": "Визначаємо стани за температурою.\n1. Оголоси через const змінну temperature зі значенням 25.\n2. Оголоси через const змінну isWarm: чи температура 20 і вище.\n3. Оголоси через const змінну isHot: чи температура строго більше 30.\n4. Оголоси через const змінну isFreezing: чи температура менше 0.\n5. Виведи isWarm, isHot, isFreezing одним console.log (через кому).\n6. Перед запуском запиши в коментарі, що виведеться.\n7. Запусти код і порівняй.\n8. Заміни 25 на 35 у temperature, передбач результат і запусти ще раз.",
+          "description": "Стани за температурою.\nЩо робимо: з одного числа робимо три відповіді «так/ні» через порівняння.\nПиши в порожньому редакторі зверху вниз.\n1. Рядок: const temperature = 25;\n2. Рядок: const isWarm = temperature >= 20;\n3. Рядок: const isHot = temperature > 30;\n4. Рядок: const isFreezing = temperature < 0;\n5. Рядок: console.log(isWarm, isHot, isFreezing);\n6. НЕ запускай. Коментарем запиши, що виведеться.\n7. Запусти і порівняй: true false false.\n8. Зміни число в першому рядку з 25 на 35 (просто перепиши його там). Запиши передбачення, запусти ще раз.\n\nПриклад тієї самої форми:\nconst balance = 50;\nconst hasMoney = balance > 0;\nconst isRich = balance > 1000;\nconsole.log(hasMoney, isRich);   // true false",
           "starter": "// Твій код тут",
           "example": "let balance = 50;\nconst hasMoney = balance > 0;\nconst isRich = balance > 1000;\nconsole.log(hasMoney, isRich);   // true false\nbalance = 5000;\nconsole.log(balance > 1000);     // true"
         }
@@ -248,7 +248,7 @@
         {
           "id": "1-9-3",
           "level": "Складніше",
-          "description": "Рахуємо суму й округлюємо трьома способами.\n1. Оголоси через const змінну price зі значенням 19.5.\n2. Оголоси через const змінну qty зі значенням 3.\n3. Оголоси через const змінну total: ціна, помножена на кількість.\n4. Виведи total.\n5. Виведи total, округлений вниз.\n6. Виведи total, округлений вгору.\n7. Виведи total, округлений до найближчого.\n8. Окремо виведи Math.floor(-1.5) і Math.ceil(-1.5).\n9. Перед запуском біля кожного рядка запиши в коментарі, що виведеться.\n10. Запусти код і порівняй. Біля розходжень напиши, чому так.",
+          "description": "Сума і три способи округлення.\nНагадую: Math.floor — вниз, Math.ceil — вгору, Math.round — до найближчого цілого. З мінусом «вниз» означає ще мінусовіше: Math.floor(-1.5) дає -2.\nПиши в порожньому редакторі зверху вниз.\n1. Рядки: const price = 19.5; const qty = 3;\n2. Рядок: const total = price * qty;\n3. Рядки: console.log(total); console.log(Math.floor(total)); console.log(Math.ceil(total)); console.log(Math.round(total));\n4. Рядок: console.log(Math.floor(-1.5), Math.ceil(-1.5));\n5. НЕ запускай. Біля кожного рядка коментарем запиши, що очікуєш.\n6. Запусти і порівняй. Де не збіглося, допиши коментарем чому.\n\nПриклад тієї самої форми:\nconst price = 12.5;\nconst qty = 5;\nconst total = price * qty;\nconsole.log(total, Math.floor(total), Math.ceil(total), Math.round(total));   // 62.5 62 63 63",
           "starter": "// Твій код тут",
           "example": "const price = 12.5;\nconst qty = 5;\nconst total = price * qty;\nconsole.log(total, Math.floor(total), Math.ceil(total), Math.round(total));   // 62.5 62 63 63"
         }
@@ -304,7 +304,7 @@
         {
           "id": "1-11-3",
           "level": "Складніше",
-          "description": "Що буде, якщо передати менше аргументів, ніж параметрів.\n1. Оголоси функцію showInfo з параметрами name, age, city.\n2. У тілі виведи шаблонним рядком: <name>, <age> років, місто: <city>.\n3. Виклич showInfo(\"Оля\", 20, \"Київ\").\n4. Виклич showInfo(\"Оля\", 20) без третього аргументу.\n5. Перед запуском запиши в коментарі, що виведе другий виклик.\n6. Запусти код і порівняй.\n7. Коментарем поясни результат другого виклику.",
+          "description": "Менше аргументів, ніж параметрів.\nНагадую: якщо аргумент не передали, параметр отримує undefined («нічого»).\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function showInfo(name, age, city) { console.log(`${name}, ${age} років, місто: ${city}`); } Косі лапки.\n2. Рядок: showInfo(\"Оля\", 20, \"Київ\");\n3. Рядок: showInfo(\"Оля\", 20); (третього аргумента немає).\n4. НЕ запускай. Коментарем запиши, що виведе другий виклик.\n5. Запусти і порівняй.\n6. Коментарем поясни результат другого виклику.\n\nПриклад тієї самої форми:\nfunction showTrip(country, days, city) {\n  console.log(`${country}, ${days} днів, місто: ${city}`);\n}\nshowTrip('Італія', 7, 'Рим');   // Італія, 7 днів, місто: Рим\nshowTrip('Італія', 7);          // ..., місто: undefined",
           "starter": "// Твій код тут",
           "example": "function showTrip(country, days, city) {\n  console.log(`${country}, ${days} днів, місто: ${city}`);\n}\nshowTrip('Італія', 7, 'Рим');   // Італія, 7 днів, місто: Рим\nshowTrip('Італія', 7);          // Італія, 7 днів, місто: undefined (третій аргумент не передали)"
         }
@@ -332,7 +332,7 @@
         {
           "id": "1-12-3",
           "level": "Складніше",
-          "description": "Використовуємо результат однієї функції в іншій.\n1. Оголоси функцію fullPrice(price, qty), яка повертає price * qty.\n2. Оголоси функцію receipt(name, price, qty), яка повертає шаблонний рядок: <name>: <сума> грн.\n3. Суму всередині receipt візьми з виклику fullPrice(price, qty).\n4. Виведи receipt(\"Хліб\", 25, 3).\nОчікується у консолі:\n  Хліб: 75 грн",
+          "description": "Результат однієї функції в іншій.\nЩо робимо: друга функція викликає першу і використовує її результат.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function fullPrice(price, qty) { return price * qty; }\n2. Функція: function receipt(name, price, qty) { return `${name}: ${fullPrice(price, qty)} грн`; } Косі лапки.\n3. Рядок: console.log(receipt(\"Хліб\", 25, 3));\n4. Запусти. Має вийти: Хліб: 75 грн\n\nПриклад тієї самої форми:\nfunction area(w, h) {\n  return w * h;\n}\nfunction describe(name, w, h) {\n  return `${name}: ${area(w, h)} м²`;\n}\nconsole.log(describe('Кімната', 4, 5));   // Кімната: 20 м²",
           "starter": "// Твій код тут",
           "example": "function area(w, h) {\n  return w * h;\n}\nfunction describe(name, w, h) {\n  return `${name}: ${area(w, h)} м²`;\n}\nconsole.log(describe('Кімната', 4, 5));   // Кімната: 20 м²"
         }
@@ -381,14 +381,14 @@
         {
           "id": "1-14-2",
           "level": "Середня",
-          "description": "Опис значення.\n1. Оголоси функцію describeNumber(value).\n2. Усередині оголоси через const змінну n: value, перетворене на число через Number.\n3. Поверни шаблонний рядок: Значення: <n>, тип: <typeof n>, більше 10: <n > 10>.\n4. Виведи результати для \"15\", \"7\" і \"abc\".\n5. Перед запуском запиши в коментарі, що виведеться для кожного з трьох викликів.\n6. Запусти код і порівняй.\n7. Коментарем поясни результат для \"abc\".",
+          "description": "Опис значення.\nНагадую: Number(\"abc\") дає NaN («не число»). typeof NaN — це number. NaN > 10 це false.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function describeNumber(value) { }\n2. ВСЕРЕДИНІ { }: const n = Number(value);\n3. ВСЕРЕДИНІ { } під ним: return `Значення: ${n}, тип: ${typeof n}, більше 10: ${n > 10}`; Косі лапки.\n4. Рядки: console.log(describeNumber(\"15\")); console.log(describeNumber(\"7\")); console.log(describeNumber(\"abc\"));\n5. НЕ запускай. Коментарем запиши очікуване для кожного з трьох.\n6. Запусти і порівняй.\n7. Коментарем поясни результат для \"abc\".\n\nПриклад тієї самої форми:\nfunction describeText(value) {\n  const n = Number(value);\n  return `Значення: ${n}, тип: ${typeof n}, довше 2: ${String(value).length > 2}`;\n}\nconsole.log(describeText('123'));",
           "starter": "// Твій код тут",
           "example": "function describeText(value) {\n  const n = Number(value);\n  return `Значення: ${n}, тип: ${typeof n}, довше 2: ${String(value).length > 2}`;\n}\nconsole.log(describeText('123'));   // Значення: 123, тип: number, довше 2: true"
         },
         {
           "id": "1-14-3",
           "level": "Складніша",
-          "description": "Чек.\n1. Оголоси функцію makeReceipt(name, price, qty, discount).\n2. Усередині: const total = price * qty.\n3. Усередині: const toPay = total мінус знижка у відсотках від total, округлена вниз (Math.floor).\n4. Усередині: const freeDelivery = чи toPay 100 або більше.\n5. Поверни багаторядковий шаблонний рядок: Товар, Довжина назви (name.length), Кількість, Разом, Знижка (з символом %), До сплати, Безкоштовна доставка.\n6. Виведи makeReceipt(\"Хліб\", 25, 3, 10).\n7. Виведи makeReceipt(\"Ноутбук\", 500, 1, 20).\n8. Перед запуском порахуй вручну на папері До сплати для обох викликів.\n9. Запусти код і порівняй.",
+          "description": "Чек.\nЩо робимо: функція, яка рахує суму, знижку, суму до сплати і чи безкоштовна доставка, і збирає це в багаторядковий чек.\nНагадую: знижка у відсотках: toPay = total - total * discount / 100. Math.floor округлює вниз.\nПиши в порожньому редакторі зверху вниз.\n1. Функція: function makeReceipt(name, price, qty, discount) { }\n2. ВСЕРЕДИНІ { }: const total = price * qty;\n3. Далі: const toPay = Math.floor(total - total * discount / 100);\n4. Далі: const freeDelivery = toPay >= 100;\n5. Далі: return `Товар: ${name} (${name.length} літер)\nКількість: ${qty}\nРазом: ${total}\nЗнижка: ${discount}%\nДо сплати: ${toPay}\nБезкоштовна доставка: ${freeDelivery}`; (багаторядковий рядок у косих лапках; закрий функцію }).\n6. Рядки під функцією: console.log(makeReceipt(\"Хліб\", 25, 3, 10)); console.log(makeReceipt(\"Ноутбук\", 500, 1, 20));\n7. НЕ запускай. Порахуй на папері До сплати для обох. Очікується 67 і 400.\n8. Запусти і порівняй.\n\nПриклад тієї самої форми:\nfunction makeLabel(title, price, qty) {\n  const total = price * qty;\n  return `Назва: ${title}\nРазом: ${total} грн\nДорого: ${total > 100}`;\n}\nconsole.log(makeLabel('Лампа', 30, 2));",
           "starter": "// Твій код тут",
           "example": "function makeLabel(title, price, qty) {\n  const total = price * qty;\n  return `Назва: ${title}\nРазом: ${total} грн\nДорого: ${total > 100}`;\n}\nconsole.log(makeLabel('Лампа', 30, 2));\n// Назва: Лампа\n// Разом: 60 грн\n// Дорого: false"
         }
